@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools &amp; software · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="tools" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="mind-maps.html" data-id="mind-maps"><span class="n">§</span><span class="t">All mind maps</span></a><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><h4>About</h4><a href="sources.html" data-id="sources"><span class="n">i</span><span class="t">Sources & acknowledgements</span></a><a href="tools.html" data-id="tools" class="on"><span class="n">i</span><span class="t">Tools & software</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">About</div><h1>Tools & software</h1><p>Everything that was used to make this website, and what each thing was for. Versions are the ones used for this build.</p>
+<h2 id="what-runs-in-your-browser">What runs in your browser</h2>
+<p>The finished site is static. It has no server code, no database, no trackers and makes no requests to external services.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Purpose</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML5</td>
+<td></td>
+<td>Structure of every page</td>
+<td>Open standard</td>
+</tr>
+<tr>
+<td>CSS3</td>
+<td></td>
+<td>Layout, typography, light and dark themes, responsive design</td>
+<td>Open standard</td>
+</tr>
+<tr>
+<td>JavaScript (no framework)</td>
+<td>ES2020</td>
+<td>Navigation, search, slide viewer, progress tracking, text size, theme switch</td>
+<td>Open standard</td>
+</tr>
+<tr>
+<td><a href="https://katex.org">KaTeX</a> and its auto-render extension</td>
+<td>0.16.47</td>
+<td>Typesets all equations and mathematical symbols. Bundled with the site, so it works offline</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>Canvas 2D API</td>
+<td></td>
+<td>Draws the interactive figures. No charting library is used</td>
+<td>Browser built-in</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td></td>
+<td>Draws the chapter mind maps</td>
+<td>Open standard</td>
+</tr>
+<tr>
+<td>Web Storage (localStorage)</td>
+<td></td>
+<td>Remembers your theme, text size and which units you have marked as studied, in your browser only</td>
+<td>Browser built-in</td>
+</tr>
+<tr>
+<td>WebP</td>
+<td></td>
+<td>Image format for the 596 slides, chosen for small file size</td>
+<td>Open format</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fonts">Fonts</h2>
+<table>
+<thead>
+<tr>
+<th>Font</th>
+<th>Package</th>
+<th>Purpose</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://rsms.me/inter/">Inter</a></td>
+<td>@fontsource-variable/inter 5.3.2</td>
+<td>Interface text: navigation, labels, tables, mind maps</td>
+<td>SIL Open Font License 1.1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/adobe-fonts/source-serif">Source Serif 4</a></td>
+<td>@fontsource-variable/source-serif-4 5.3.2</td>
+<td>Body text and headings</td>
+<td>SIL Open Font License 1.1</td>
+</tr>
+<tr>
+<td>KaTeX fonts</td>
+<td>included in KaTeX 0.16.47</td>
+<td>Mathematical glyphs</td>
+<td>Distributed with KaTeX</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-was-used-to-build-it">What was used to build it</h2>
+<p>These ran once, while the site was being made. You do not need any of them to use or host it.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.python.org">Python</a></td>
+<td>3.13.18</td>
+<td>Language of the build script that assembles the pages, search index and mind maps</td>
+</tr>
+<tr>
+<td><a href="https://python-markdown.github.io">Python-Markdown</a></td>
+<td>3.11</td>
+<td>Converts the chapter text from Markdown to HTML (with the tables, md_in_html and sane_lists extensions)</td>
+</tr>
+<tr>
+<td><a href="https://python-pillow.org">Pillow</a></td>
+<td>13.0.0</td>
+<td>Converts rendered slides to WebP and makes contact sheets for visual checking</td>
+</tr>
+<tr>
+<td><a href="https://poppler.freedesktop.org">Poppler</a> (pdftoppm, pdftotext, pdfinfo)</td>
+<td>24.02.0</td>
+<td>Renders the PDF slides as images and extracts their text and metadata</td>
+</tr>
+<tr>
+<td>Python standard library</td>
+<td>3.13</td>
+<td>File handling, regular expressions, JSON for the search index, and a local web server for testing</td>
+</tr>
+<tr>
+<td>Bash, zip</td>
+<td></td>
+<td>Running the steps and packaging the download</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-was-used-to-test-it">What was used to test it</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://nodejs.org">Node.js</a> and npm</td>
+<td>22.23.5</td>
+<td>Runs the test scripts and fetches KaTeX and the fonts</td>
+</tr>
+<tr>
+<td><a href="https://pptr.dev">puppeteer-core</a></td>
+<td>23.11.1</td>
+<td>Automates a browser to check every page for equation errors, broken links, missing slides and mobile layout</td>
+</tr>
+<tr>
+<td>Google Chrome for Testing (headless)</td>
+<td>158.0.8127.107</td>
+<td>The browser used for those checks and for screenshots</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ai-assistance">AI assistance</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude, by Anthropic</td>
+<td>Read the lecture slides, wrote the explanatory text, mind maps and code, and ran the build and tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hosting">Hosting</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pages.github.com">GitHub Pages</a></td>
+<td>The intended free host for the site. The <code>.nojekyll</code> file tells it to serve the files unmodified</td>
+</tr>
+<tr>
+<td>Git or <a href="https://desktop.github.com">GitHub Desktop</a></td>
+<td>Uploading the site to a GitHub repository</td>
+</tr>
+</tbody>
+</table><nav class="pager"><a href="sources.html"><small>← Previous</small>Sources & acknowledgements</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#what-runs-in-your-browser">What runs in your browser</a><a class="h2" href="#fonts">Fonts</a><a class="h2" href="#what-was-used-to-build-it">What was used to build it</a><a class="h2" href="#what-was-used-to-test-it">What was used to test it</a><a class="h2" href="#ai-assistance">AI assistance</a><a class="h2" href="#hosting">Hosting</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

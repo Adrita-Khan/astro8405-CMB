@@ -154,3 +154,28 @@ body.home .toc{display:none}
 @media (max-width:520px){.fsbtn{display:none}.topbar{gap:6px;padding:0 9px}.brand i{display:none}}
 @media print{.topbar,.sidebar,.toc,.pager,.donebtn,.widget,.gallery{display:none}.wrap{margin:0;display:block;padding:0}details .in{display:block}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* mind maps */
+.mindmap{margin:1.2em 0 1.8em;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.mm-scroll{overflow-x:auto;padding:10px 6px}
+.mindmap svg{display:block;width:100%;min-width:780px;height:auto;font-family:var(--sans)}
+@media (min-width:1251px){article .mindmap{width:calc(100% + 60px);margin-left:-30px}}
+.mm-b.c0{--m:var(--accent)}.mm-b.c1{--m:var(--warm)}.mm-b.c2{--m:var(--green)}.mm-b.c3{--m:var(--violet)}.mm-b.c4{--m:var(--red)}.mm-b.c5{--m:#8a7415}
+[data-theme=dark] .mm-b.c5{--m:#d8c05c}
+.mm-e{fill:none;stroke:var(--m);stroke-width:3;opacity:.55}
+.mm-t{fill:none;stroke:var(--m);stroke-width:1.5;opacity:.5}
+.mm-d{fill:var(--m)}
+.mm-l{fill:var(--text);font-size:14.5px}
+.mm-n{fill:var(--surface);stroke:var(--m);stroke-width:2.2;transition:fill .15s}
+.mindmap a:hover .mm-n,.mindmap a:focus .mm-n{fill:var(--surface2)}
+.mm-bt{fill:var(--m);font-size:16px;font-weight:600}
+.mm-r{fill:#2f4b9b}
+.mm-rt{fill:#fff;font-size:18px;font-weight:600}
+.mm-rel{border-top:1px solid var(--line);padding:12px 18px 10px;font:13px/1.5 var(--sans)}
+.mm-h{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.mm-rel ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mm-rel li{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.mm-rel b{font-weight:600;background:var(--surface2);border-radius:7px;padding:2px 8px}
+.mm-rel i{color:var(--muted)}
+.mm-rel i::after{content:" →"}
+.cite{margin:2.4em 0 0;padding:13px 17px;border-radius:12px;background:var(--surface2);font:13px/1.6 var(--sans);color:var(--muted)}
+.cite b{color:var(--text)}

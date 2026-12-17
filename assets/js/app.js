@@ -26,6 +26,7 @@
     throwOnError: false, ignoredClasses: ['results']
   });
   $$('article table').forEach(t => { const w = document.createElement('div'); w.className = 'tablewrap'; t.replaceWith(w); w.appendChild(t) });
+  $$('.mm-scroll').forEach(e => e.scrollLeft = (e.scrollWidth - e.clientWidth) / 2);
   // progress
   const id = document.body.dataset.page;
   let done = store.get('done', {});
