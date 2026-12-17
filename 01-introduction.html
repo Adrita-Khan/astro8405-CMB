@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History, context &amp; experiments · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="01-introduction" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track class="on"><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 1 of 14</div><h1>History, context & experiments</h1><p class="lede">Discovery, COBE to Planck, and where the field is going</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>say what the CMB is, when it was released and why it matters</li>
+<li>tell the story of its prediction and discovery</li>
+<li>place COBE, WMAP and Planck (and the main balloon and ground experiments) on a timeline and say what each achieved</li>
+<li>name the open frontiers that the rest of the course leads up to</li>
+</ul></div>
+<h2 id="what-the-cmb-is">What the CMB is</h2>
+<p>For its first few hundred thousand years the universe was filled with a hot plasma of protons, electrons and photons. Free electrons scatter light very efficiently, so the plasma was opaque. As expansion cooled the gas to about 3000 K, electrons and protons combined into neutral hydrogen, the number of free electrons collapsed, and photons could travel freely. Those photons, stretched in wavelength by a factor of about 1100 since then, are the <strong>cosmic microwave background</strong>.</p>
+<p>The surface from which they last scattered is the <strong>last-scattering surface</strong>. It works like the visible surface of a cloud or of the Sun: we see the place where the medium changes from opaque to transparent.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/01/07.webp" alt="The CMB as the light released when the universe became transparent."><figcaption>The CMB as the light released when the universe became transparent. <span>· Lecture 1, slide 7</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/01/11.webp" alt="Looking out in distance is looking back in time, up to the last-scattering surface."><figcaption>Looking out in distance is looking back in time, up to the last-scattering surface. <span>· Lecture 1, slide 11</span></figcaption></figure></div>
+<h2 id="the-numbers-to-know">The numbers to know</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Symbol</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature today</td>
+<td>$T_0$</td>
+<td>$2.7255$ K</td>
+<td>temperature of the best-fitting blackbody</td>
+</tr>
+<tr>
+<td>Peak frequency</td>
+<td>$\nu_{\max}$</td>
+<td>$\approx160$ GHz</td>
+<td>where $B_\nu(T_0)$ is largest, in the microwave band</td>
+</tr>
+<tr>
+<td>Photon number density</td>
+<td>$n_\gamma$</td>
+<td>$\approx410$ cm⁻³</td>
+<td>relic photons in every cubic centimetre</td>
+</tr>
+<tr>
+<td>Share of cosmic radiation energy</td>
+<td></td>
+<td>$\approx93\%$</td>
+<td>the CMB dominates all other backgrounds combined</td>
+</tr>
+<tr>
+<td>Redshift of release</td>
+<td>$z_*$</td>
+<td>$\approx1090$</td>
+<td>the universe has grown $\sim1100$ times since</td>
+</tr>
+<tr>
+<td>Age at release</td>
+<td>$t_*$</td>
+<td>$\approx380\,000$ yr</td>
+<td>about 0.003% of the present age</td>
+</tr>
+<tr>
+<td>Dipole anisotropy</td>
+<td>$\Delta T/T$</td>
+<td>$\sim10^{-3}$</td>
+<td>caused by our motion</td>
+</tr>
+<tr>
+<td>Primary anisotropies</td>
+<td>$\Delta T/T$</td>
+<td>$\sim10^{-5}$</td>
+<td>seeds of cosmic structure</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig"><img loading="lazy" src="slides/01/12.webp" alt="The cosmic backgrounds across the electromagnetic spectrum. The microwave background carries most of the energy."><figcaption>The cosmic backgrounds across the electromagnetic spectrum. The microwave background carries most of the energy. <span>· Lecture 1, slide 12</span></figcaption></figure>
+<h2 id="three-kinds-of-information">Three kinds of information</h2>
+<p>The course is organised around the three ways in which light can carry information.</p>
+<ol>
+<li><strong>Its spectrum</strong>: how much light there is at each frequency. A near-perfect blackbody proves a hot, dense, equilibrated past, and small distortions would record later energy injection (<a href="03-thermal-spectrum-1.html">Lectures 3–4</a>).</li>
+<li><strong>Its anisotropies</strong>: how the temperature varies with direction. These encode the geometry, contents and initial conditions of the universe (<a href="05-temperature-anisotropies-1.html">Lectures 5–7</a>).</li>
+<li><strong>Its polarisation</strong>: the orientation of its electric field. This gives independent information and a possible window on gravitational waves from inflation (<a href="08-polarization-1.html">Lectures 8–9</a>).</li>
+</ol>
+<p>On top of these sit the practical problem of extracting the signal (<a href="10-component-separation.html">Lectures 10–11</a>) and the <strong>secondary</strong> effects imprinted on the way to us: lensing and Sunyaev–Zeldovich scattering (<a href="12-gravitational-lensing.html">Lectures 12–14</a>).</p>
+<figure class="fig"><img loading="lazy" src="slides/01/08.webp" alt="The CMB as a snapshot of the early universe."><figcaption>The CMB as a snapshot of the early universe. <span>· Lecture 1, slide 8</span></figcaption></figure>
+<h2 id="prediction-and-discovery">Prediction and discovery</h2>
+<p>The discovery is a lesson in how evidence can exist before anyone knows how to read it.</p>
+<ul>
+<li><strong>1940–41.</strong> Andrew McKellar measured absorption lines from interstellar cyanogen (CN). The population of the excited rotational level implied that the molecules were bathed in radiation at about 2.3 K. Nobody connected this to cosmology.</li>
+<li><strong>1948–50s.</strong> Ralph Alpher and Robert Herman, building on Gamow's hot Big Bang work, predicted a relic radiation at around 5 K. The prediction was largely forgotten.</li>
+<li><strong>1964.</strong> A. G. Doroshkevich and I. D. Novikov pointed out that the relic radiation should be detectable as a blackbody in the microwave band.</li>
+<li><strong>1965.</strong> Arno Penzias and Robert Wilson, calibrating a horn antenna at Bell Labs at 4080 MHz, found an excess antenna temperature of about 3.5 K that did not vary with direction or season. Dicke, Peebles, Roll and Wilkinson at Princeton supplied the interpretation.</li>
+</ul>
+<div class="box def"><div class="lab">Definition · Antenna temperature</div><p>The power received by a radio antenna, expressed as the temperature of a resistor that would deliver the same power per unit bandwidth. An "excess of 3.5 K" means power left over after atmosphere, ground and receiver contributions were subtracted. See <a href="02-detectors-radiation.html">Lecture 2</a>.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/01/22.webp" alt="McKellar&#x27;s CN measurement: molecules as an interstellar thermometer."><figcaption>McKellar's CN measurement: molecules as an interstellar thermometer. <span>· Lecture 1, slide 22</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/01/26.webp" alt="Penzias and Wilson and the Holmdel horn antenna."><figcaption>Penzias and Wilson and the Holmdel horn antenna. <span>· Lecture 1, slide 26</span></figcaption></figure></div>
+<h2 id="nobel-prizes-connected-to-the-cmb">Nobel prizes connected to the CMB</h2>
+<ul>
+<li><strong>1978</strong>: Penzias and Wilson, for the discovery.</li>
+<li><strong>2006</strong>: John Mather and George Smoot, for the blackbody spectrum (COBE-FIRAS) and the anisotropies (COBE-DMR).</li>
+<li><strong>2019</strong>: Jim Peebles (shared), for theoretical discoveries in physical cosmology.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="slides/01/14.webp" alt="Nobel recognition of CMB science."><figcaption>Nobel recognition of CMB science. <span>· Lecture 1, slide 14</span></figcaption></figure>
+<h2 id="fifty-years-of-sharper-maps">Fifty years of sharper maps</h2>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Years</th>
+<th>Platform</th>
+<th>Angular resolution</th>
+<th>Main achievement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relikt-1</td>
+<td>1983–84</td>
+<td>Satellite (USSR)</td>
+<td>several degrees</td>
+<td>early full-sky anisotropy search</td>
+</tr>
+<tr>
+<td><strong>COBE</strong></td>
+<td>1989–93</td>
+<td>Satellite (NASA)</td>
+<td>$7^\circ$</td>
+<td>blackbody spectrum (FIRAS) and first detection of anisotropies (DMR, 1992)</td>
+</tr>
+<tr>
+<td>BOOMERanG</td>
+<td>1998, 2003</td>
+<td>Antarctic balloon</td>
+<td>$\sim10'$</td>
+<td>resolved the first acoustic peak: space is close to flat</td>
+</tr>
+<tr>
+<td><strong>WMAP</strong></td>
+<td>2001–10</td>
+<td>Satellite at L2</td>
+<td>$\sim13'$ at best</td>
+<td>precision $\Lambda$CDM: age, composition, geometry</td>
+</tr>
+<tr>
+<td><strong>Planck</strong></td>
+<td>2009–13</td>
+<td>Satellite at L2</td>
+<td>$\sim5'$</td>
+<td>cosmic-variance-limited TT to $\ell\sim1600$, lensing, SZ cluster catalogue</td>
+</tr>
+<tr>
+<td>ACT, SPT</td>
+<td>2007 onwards</td>
+<td>Ground (Chile, South Pole)</td>
+<td>$\sim1'$</td>
+<td>damping tail, lensing, thousands of SZ clusters</td>
+</tr>
+<tr>
+<td>BICEP/Keck</td>
+<td>2006 onwards</td>
+<td>Ground (South Pole)</td>
+<td>$\sim0.5^\circ$</td>
+<td>tightest limits on primordial B-modes</td>
+</tr>
+</tbody>
+</table>
+<p>($1^\circ=60'$; the prime denotes arcminutes.)</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/01/38.webp" alt="The COBE satellite and its three instruments."><figcaption>The COBE satellite and its three instruments. <span>· Lecture 1, slide 38</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/01/43.webp" alt="BOOMERanG: a balloon-borne view of the first acoustic peak."><figcaption>BOOMERanG: a balloon-borne view of the first acoustic peak. <span>· Lecture 1, slide 43</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/01/45.webp" alt="WMAP results."><figcaption>WMAP results. <span>· Lecture 1, slide 45</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/01/47.webp" alt="Planck: the reference full-sky measurement."><figcaption>Planck: the reference full-sky measurement. <span>· Lecture 1, slide 47</span></figcaption></figure></div>
+<h2 id="the-central-plot">The central plot</h2>
+<p>Compress a map into its <strong>angular power spectrum</strong> and you get the curve below: the variance of temperature fluctuations as a function of angular scale. Large angles (low multipole $\ell$) are on the left, small angles on the right. Its peaks are sound waves in the primordial plasma, frozen at the moment of last scattering. Much of Lectures 5–7 is about understanding this one curve.</p>
+<figure class="fig"><img loading="lazy" src="slides/01/50.webp" alt="The temperature power spectrum, measured over three orders of magnitude in angular scale."><figcaption>The temperature power spectrum, measured over three orders of magnitude in angular scale. <span>· Lecture 1, slide 50</span></figcaption></figure>
+<h2 id="where-the-field-is-going">Where the field is going</h2>
+<ul>
+<li><strong>Primordial B-mode polarisation</strong> as evidence for gravitational waves from inflation: LiteBIRD, BICEP Array, Simons Observatory.</li>
+<li><strong>Spectral distortions</strong>, a $\sim10^4$-fold improvement over FIRAS being needed for the smallest guaranteed signals: PIXIE-like concepts, BISOU, FOSSIL.</li>
+<li><strong>High-resolution secondaries</strong>: lensing, thermal and kinetic SZ, Rayleigh scattering: Simons Observatory, CCAT/FYST.</li>
+<li><strong>Light relics, neutrino masses and tensions</strong> such as the disagreement over $H_0$.</li>
+</ul>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/01/17.webp" alt="Open frontiers in CMB research."><figcaption>Open frontiers in CMB research. <span>· Lecture 1, slide 17</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/01/51.webp" alt="LiteBIRD, a satellite designed for large-scale polarisation."><figcaption>LiteBIRD, a satellite designed for large-scale polarisation. <span>· Lecture 1, slide 51</span></figcaption></figure></div>
+<div class="box link"><div class="lab">Maths connection · Before you continue</div><p>If $\ell$, "power spectrum" or "$10^{-5}$ rms" feel unfamiliar, work through <a href="p3-statistics.html">Probability &amp; statistics</a> and <a href="p4-fourier-harmonics.html">Fourier analysis &amp; spherical harmonics</a> first. They pay for themselves from Lecture 5 onwards.</p></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>The CMB is thermal radiation from $z\approx1090$, when neutral hydrogen formed and the universe became transparent.</li>
+<li>It is a 2.7255 K blackbody, isotropic apart from a $10^{-3}$ dipole and $10^{-5}$ primordial fluctuations.</li>
+<li>Spectrum, anisotropy and polarisation are three largely independent channels of information.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>Why do we see a "surface" of last scattering if the whole universe was filled with plasma?</span></summary><div class="in"><p>The optical depth changed from very large to very small in a relatively short time. Photons reaching us today last scattered within a narrow range of redshift, so they appear to come from a thin spherical shell centred on us.</p></div></details>
+<details class="qa"><summary><span>Why is the CMB in microwaves today if it was emitted at about 3000 K?</span></summary><div class="in"><p>Expansion stretches all wavelengths by $1+z\approx1091$ and preserves the blackbody form, so a 2970 K spectrum peaking in the near infrared has become a 2.7 K spectrum peaking in the microwave band.</p></div></details>
+<details class="qa"><summary><span>What did BOOMERanG's first peak at $\ell\approx200$ tell us?</span></summary><div class="in"><p>The physical size of the peak (the sound horizon) is calculable. The angle it subtends therefore measures the geometry of space, and $\ell\approx200$ (about $1^\circ$) is what a nearly flat universe predicts.</p></div></details><h2 id="all-63-slides-from-this-lecture">All 63 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/01/01.webp" alt="Lecture 1 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/01/02.webp" alt="Lecture 1 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/01/03.webp" alt="Lecture 1 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/01/04.webp" alt="Lecture 1 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/01/05.webp" alt="Lecture 1 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/01/06.webp" alt="Lecture 1 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/01/07.webp" alt="Lecture 1 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/01/08.webp" alt="Lecture 1 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/01/09.webp" alt="Lecture 1 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/01/10.webp" alt="Lecture 1 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/01/11.webp" alt="Lecture 1 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/01/12.webp" alt="Lecture 1 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/01/13.webp" alt="Lecture 1 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/01/14.webp" alt="Lecture 1 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/01/15.webp" alt="Lecture 1 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/01/16.webp" alt="Lecture 1 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/01/17.webp" alt="Lecture 1 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/01/18.webp" alt="Lecture 1 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/01/19.webp" alt="Lecture 1 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/01/20.webp" alt="Lecture 1 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/01/21.webp" alt="Lecture 1 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/01/22.webp" alt="Lecture 1 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/01/23.webp" alt="Lecture 1 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/01/24.webp" alt="Lecture 1 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/01/25.webp" alt="Lecture 1 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/01/26.webp" alt="Lecture 1 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/01/27.webp" alt="Lecture 1 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/01/28.webp" alt="Lecture 1 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/01/29.webp" alt="Lecture 1 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/01/30.webp" alt="Lecture 1 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/01/31.webp" alt="Lecture 1 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/01/32.webp" alt="Lecture 1 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/01/33.webp" alt="Lecture 1 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/01/34.webp" alt="Lecture 1 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/01/35.webp" alt="Lecture 1 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/01/36.webp" alt="Lecture 1 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/01/37.webp" alt="Lecture 1 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/01/38.webp" alt="Lecture 1 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/01/39.webp" alt="Lecture 1 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/01/40.webp" alt="Lecture 1 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/01/41.webp" alt="Lecture 1 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/01/42.webp" alt="Lecture 1 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/01/43.webp" alt="Lecture 1 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/01/44.webp" alt="Lecture 1 slide 44"><span>44</span></button><button aria-label="Slide 45"><img loading="lazy" src="slides/01/45.webp" alt="Lecture 1 slide 45"><span>45</span></button><button aria-label="Slide 46"><img loading="lazy" src="slides/01/46.webp" alt="Lecture 1 slide 46"><span>46</span></button><button aria-label="Slide 47"><img loading="lazy" src="slides/01/47.webp" alt="Lecture 1 slide 47"><span>47</span></button><button aria-label="Slide 48"><img loading="lazy" src="slides/01/48.webp" alt="Lecture 1 slide 48"><span>48</span></button><button aria-label="Slide 49"><img loading="lazy" src="slides/01/49.webp" alt="Lecture 1 slide 49"><span>49</span></button><button aria-label="Slide 50"><img loading="lazy" src="slides/01/50.webp" alt="Lecture 1 slide 50"><span>50</span></button><button aria-label="Slide 51"><img loading="lazy" src="slides/01/51.webp" alt="Lecture 1 slide 51"><span>51</span></button><button aria-label="Slide 52"><img loading="lazy" src="slides/01/52.webp" alt="Lecture 1 slide 52"><span>52</span></button><button aria-label="Slide 53"><img loading="lazy" src="slides/01/53.webp" alt="Lecture 1 slide 53"><span>53</span></button><button aria-label="Slide 54"><img loading="lazy" src="slides/01/54.webp" alt="Lecture 1 slide 54"><span>54</span></button><button aria-label="Slide 55"><img loading="lazy" src="slides/01/55.webp" alt="Lecture 1 slide 55"><span>55</span></button><button aria-label="Slide 56"><img loading="lazy" src="slides/01/56.webp" alt="Lecture 1 slide 56"><span>56</span></button><button aria-label="Slide 57"><img loading="lazy" src="slides/01/57.webp" alt="Lecture 1 slide 57"><span>57</span></button><button aria-label="Slide 58"><img loading="lazy" src="slides/01/58.webp" alt="Lecture 1 slide 58"><span>58</span></button><button aria-label="Slide 59"><img loading="lazy" src="slides/01/59.webp" alt="Lecture 1 slide 59"><span>59</span></button><button aria-label="Slide 60"><img loading="lazy" src="slides/01/60.webp" alt="Lecture 1 slide 60"><span>60</span></button><button aria-label="Slide 61"><img loading="lazy" src="slides/01/61.webp" alt="Lecture 1 slide 61"><span>61</span></button><button aria-label="Slide 62"><img loading="lazy" src="slides/01/62.webp" alt="Lecture 1 slide 62"><span>62</span></button><button aria-label="Slide 63"><img loading="lazy" src="slides/01/63.webp" alt="Lecture 1 slide 63"><span>63</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="p6-derivations.html"><small>← Previous</small>Derivations workbook</a><a href="02-detectors-radiation.html"><small>Next →</small>Detectors & radiation fundamentals</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#what-the-cmb-is">What the CMB is</a><a class="h2" href="#the-numbers-to-know">The numbers to know</a><a class="h2" href="#three-kinds-of-information">Three kinds of information</a><a class="h2" href="#prediction-and-discovery">Prediction and discovery</a><a class="h2" href="#nobel-prizes-connected-to-the-cmb">Nobel prizes connected to the CMB</a><a class="h2" href="#fifty-years-of-sharper-maps">Fifty years of sharper maps</a><a class="h2" href="#the-central-plot">The central plot</a><a class="h2" href="#where-the-field-is-going">Where the field is going</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-63-slides-from-this-lecture">All 63 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

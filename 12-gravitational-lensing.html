@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravitational lensing of the CMB · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="12-gravitational-lensing" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track class="on"><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 12 of 14</div><h1>Gravitational lensing of the CMB</h1><p class="lede">Deflection, lensing potential, B-modes from lensing, cluster lensing</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>derive the lensing remapping and define the lensing potential and convergence</li>
+<li>estimate the typical deflection angle and its coherence scale</li>
+<li>describe what lensing does to T, E and B maps and to their power spectra</li>
+<li>explain how the lensing potential is reconstructed with a quadratic estimator</li>
+<li>describe cluster lensing of the CMB and the moving-lens effect</li>
+</ul></div>
+<h2 id="the-idea">The idea</h2>
+<p>Between last scattering and us, CMB photons pass clumps of matter whose gravity bends their paths. Lensing creates no light and, to leading order, changes no temperatures. It <strong>moves</strong> the pattern around:
+$$\boxed{T_{\rm lensed}(\hat{\mathbf n})=T_{\rm unlensed}(\hat{\mathbf n}+\boldsymbol\alpha),\qquad\boldsymbol\alpha=\nabla\phi}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\hat{\mathbf n}$</td>
+<td>observed direction on the sky</td>
+</tr>
+<tr>
+<td>$\boldsymbol\alpha$</td>
+<td>deflection angle: how far away from $\hat{\mathbf n}$ the light originally came from</td>
+</tr>
+<tr>
+<td>$\phi$</td>
+<td><strong>lensing potential</strong>, a scalar field on the sky (not the azimuthal angle)</td>
+</tr>
+<tr>
+<td>$\nabla$</td>
+<td>angular gradient on the sphere</td>
+</tr>
+</tbody>
+</table>
+<p>The same remapping applies to $Q$ and $U$.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/04.webp" alt="Progress in measuring CMB power at small angular scales, where lensing matters."><figcaption>Progress in measuring CMB power at small angular scales, where lensing matters. <span>· Lecture 12, slide 4</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/07.webp" alt="Lensing as a remapping of the CMB by the gradient of a potential."><figcaption>Lensing as a remapping of the CMB by the gradient of a potential. <span>· Lecture 12, slide 7</span></figcaption></figure></div>
+<h2 id="from-a-point-lens-to-the-lensing-potential">From a point lens to the lensing potential</h2>
+<p>General relativity gives the deflection of light passing a mass $M$ at impact parameter $b$:
+$$\hat\alpha=\frac{4GM}{c^2b},$$
+twice the Newtonian value. For an extended lens that is thin compared with the path length, project its density along the line of sight to get the <strong>surface mass density</strong> $\Sigma=\int\rho\,dz$ and add up the deflections.</p>
+<p>The dimensionless projected density is the <strong>convergence</strong>
+$$\kappa=\frac{\Sigma}{\Sigma_{\rm crit}},\qquad\Sigma_{\rm crit}=\frac{c^2}{4\pi G}\frac{D_s}{D_dD_{ds}},$$
+where $D_d,D_s,D_{ds}$ are the angular diameter distances observer–lens, observer–source and lens–source. It is related to the lensing potential by a 2D Poisson equation, $\nabla^2\phi=-2\kappa$ with the sign convention $\boldsymbol\alpha=\nabla\phi$ used above (some texts define $\psi=-\phi$, giving $\nabla^2\psi=2\kappa$).</p>
+<p>For structure distributed all along the line of sight, in the <strong>Born approximation</strong> (integrate along the undeflected path) and flat space,
+$$\phi(\hat{\mathbf n})=-\frac2{c^2}\int_0^{\chi_*}d\chi\,\frac{\chi_*-\chi}{\chi_*\chi}\,\Phi(\chi\hat{\mathbf n},\eta_0-\chi).$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\chi$</td>
+<td>comoving distance to a point along the path; $\chi_*$ is the distance to last scattering</td>
+</tr>
+<tr>
+<td>$\Phi$</td>
+<td>Newtonian gravitational potential there, at the time the photon passed (conformal time $\eta_0-\chi$)</td>
+</tr>
+<tr>
+<td>$\dfrac{\chi_*-\chi}{\chi_*\chi}$</td>
+<td>geometric <strong>lensing kernel</strong></td>
+</tr>
+</tbody>
+</table>
+<p>For the CMB, the efficiency for lensing structure peaks around $z\approx2$, roughly halfway in distance.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/08.webp" alt="Deflection by a thin lens."><figcaption>Deflection by a thin lens. <span>· Lecture 12, slide 8</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/09.webp" alt="The effective lensing potential and the convergence."><figcaption>The effective lensing potential and the convergence. <span>· Lecture 12, slide 9</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/10.webp" alt="The generalised lens equation for distributed structure in the Born approximation."><figcaption>The generalised lens equation for distributed structure in the Born approximation. <span>· Lecture 12, slide 10</span></figcaption></figure></div>
+<h2 id="how-big-is-it">How big is it?</h2>
+<div class="box ex"><div class="lab">Worked example · A random walk past fifty lenses</div><p>Potential wells are typically $\lvert\Phi\rvert/c^2\sim2\times10^{-5}$ deep, so a single encounter deflects light by $\sim4\lvert\Phi\rvert/c^2\approx10^{-4}$ rad. The wells are $\sim300$ Mpc apart and the path is $\sim14\,000$ Mpc long, so there are $N\approx50$ roughly independent encounters. The deflections add as a random walk:
+$$\alpha_{\rm rms}\sim\sqrt{50}\times10^{-4}\ \mathrm{rad}\approx7\times10^{-4}\ \mathrm{rad}\approx2.4'.$$
+A structure 300 Mpc across at a distance of 7000 Mpc subtends about $2^\circ$, so deflections are <strong>coherent over a couple of degrees</strong>.</p></div>
+<p>So lensing shifts features by about 2 arcminutes, and neighbouring features shift together. The power spectrum of the deflection field, $C_\ell^{\alpha\alpha}=\ell(\ell+1)C_\ell^{\phi\phi}$, peaks at large scales, around $\ell\sim60$.</p>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>See <a href="p3-statistics.html#random-walks">Random walks</a> for why the factor is $\sqrt N$ and <a href="p1-mathematics.html#vector-calculus">Vector calculus</a> for gradients and Laplacians.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/13.webp" alt="Power spectrum of the deflection field."><figcaption>Power spectrum of the deflection field. <span>· Lecture 12, slide 13</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/16.webp" alt="Estimating the rms deflection as a random walk through about 50 lenses."><figcaption>Estimating the rms deflection as a random walk through about 50 lenses. <span>· Lecture 12, slide 16</span></figcaption></figure></div>
+<div class="widget" data-widget="lens"></div>
+<h2 id="effects-on-temperature-and-polarisation-maps">Effects on temperature and polarisation maps</h2>
+<ul>
+<li><strong>Temperature</strong>: hot and cold spots are magnified, demagnified and sheared.</li>
+<li><strong>E modes</strong>: distorted in the same way.</li>
+<li><strong>B modes</strong>: created. The remapping moves each polarisation measurement to a new position without rotating it, so a pattern that was perfectly aligned with its wavevectors no longer is. Part of the E signal reappears as <strong>lensing B modes</strong>, with an amplitude of about 5 μK·arcmin, acting like white noise on large scales.</li>
+</ul>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/14.webp" alt="An unlensed CMB temperature map, for comparison with the lensed version in the deck below."><figcaption>An unlensed CMB temperature map, for comparison with the lensed version in the deck below. <span>· Lecture 12, slide 14</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/19.webp" alt="Before lensing: temperature and E-mode fluctuations, with no B modes at all."><figcaption>Before lensing: temperature and E-mode fluctuations, with no B modes at all. <span>· Lecture 12, slide 19</span></figcaption></figure></div>
+<h2 id="effects-on-the-power-spectra">Effects on the power spectra</h2>
+<p>Because different regions are magnified by different amounts, the angular sizes of acoustic features are smeared over a range of roughly $\Delta\ell\sim60$. Mathematically, the lensed spectrum is a <strong>convolution</strong> of the unlensed spectrum with the lensing power. The consequences are:</p>
+<ol>
+<li>acoustic peaks are <strong>lower</strong> and troughs are <strong>higher</strong>;</li>
+<li>power is transferred into the damping tail, where the unlensed spectrum is tiny: the change is about 20% or more at $\ell\gtrsim3000$;</li>
+<li>a <strong>BB</strong> spectrum appears where there was none.</li>
+</ol>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/22.webp" alt="The effect of lensing on the temperature power spectrum."><figcaption>The effect of lensing on the temperature power spectrum. <span>· Lecture 12, slide 22</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/24.webp" alt="On small scales, lensing adds power to the damping tail."><figcaption>On small scales, lensing adds power to the damping tail. <span>· Lecture 12, slide 24</span></figcaption></figure></div>
+<h2 id="measuring-the-lensing-potential">Measuring the lensing potential</h2>
+<p>In the unlensed sky, different Fourier modes are uncorrelated:
+$$\langle T(\boldsymbol\ell)T^*(\boldsymbol\ell')\rangle=0\quad(\boldsymbol\ell\neq\boldsymbol\ell').$$
+A fixed lensing field breaks statistical isotropy locally and <strong>couples</strong> modes separated by $\mathbf L=\boldsymbol\ell-\boldsymbol\ell'$, with a coupling proportional to $\phi(\mathbf L)$. So one can average suitable <strong>products of pairs of modes</strong> to estimate $\phi$:
+$$\hat\phi(\mathbf L)=N(\mathbf L)\int\frac{d^2\ell}{(2\pi)^2}\,T(\boldsymbol\ell)\,T^*(\boldsymbol\ell-\mathbf L)\,g(\boldsymbol\ell,\mathbf L).$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\hat\phi(\mathbf L)$</td>
+<td>estimated lensing potential at multipole $\mathbf L$</td>
+</tr>
+<tr>
+<td>$T(\boldsymbol\ell)$</td>
+<td>Fourier modes of the observed, lensed map</td>
+</tr>
+<tr>
+<td>$g(\boldsymbol\ell,\mathbf L)$</td>
+<td>weights chosen to minimise the variance of the estimate</td>
+</tr>
+<tr>
+<td>$N(\mathbf L)$</td>
+<td>normalisation chosen so that the estimate is unbiased</td>
+</tr>
+</tbody>
+</table>
+<p>This is the <strong>quadratic estimator</strong>, quadratic because it uses the map twice. Planck 2018 detected the lensing power spectrum at about $40\sigma$, and ACT and SPT have since made comparably precise or better measurements.</p>
+<p>The lensing spectrum is valuable because it measures the growth of <strong>all</strong> matter, dark matter included, with no galaxy bias. It constrains the amplitude of clustering $\sigma_8$, the sum of neutrino masses (massive neutrinos suppress small-scale growth) and, in combination with the primary CMB, curvature and dark energy.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/27.webp" alt="The lensing power spectrum measured by Planck and others."><figcaption>The lensing power spectrum measured by Planck and others. <span>· Lecture 12, slide 27</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/28.webp" alt="Maps of the matter distribution reconstructed from CMB lensing."><figcaption>Maps of the matter distribution reconstructed from CMB lensing. <span>· Lecture 12, slide 28</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/29.webp" alt="Cosmological information in CMB lensing and the redshifts it probes."><figcaption>Cosmological information in CMB lensing and the redshifts it probes. <span>· Lecture 12, slide 29</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/38.webp" alt="The quadratic estimator for lensing reconstruction."><figcaption>The quadratic estimator for lensing reconstruction. <span>· Lecture 12, slide 38</span></figcaption></figure></div>
+<h2 id="lensing-by-galaxy-clusters">Lensing by galaxy clusters</h2>
+<p>On arcminute scales, the primordial CMB is very smooth because of Silk damping. It looks locally like a uniform <strong>temperature gradient</strong>, typically about 13 μK per arcminute. A cluster in front of it then produces a distinctive <strong>dipole</strong> pattern aligned with the gradient. To first order in the deflection $\boldsymbol\delta$,
+$$\Delta T\approx\boldsymbol\delta\cdot\nabla T,$$
+where the sign depends on whether $\boldsymbol\delta$ is defined towards the source position or away from it. The signal is a few μK to $\sim10$ μK, buried under the primary CMB and the SZ effect for any single cluster, so it is measured by <strong>stacking</strong> many clusters. It gives cluster masses, including at high redshift where galaxy lensing runs out of background sources.</p>
+<div class="box ex"><div class="lab">Worked example · Order of magnitude</div><p>A cluster deflecting light by $0.5'$ against a gradient of 13 μK/arcmin produces $\Delta T\approx0.5\times13\approx6.5$ μK on one side and the opposite sign on the other.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/12/32.webp" alt="Lensing of a smooth CMB gradient by a galaxy cluster produces a dipole pattern."><figcaption>Lensing of a smooth CMB gradient by a galaxy cluster produces a dipole pattern. <span>· Lecture 12, slide 32</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/12/36.webp" alt="Modelling cluster lensing of the CMB."><figcaption>Modelling cluster lensing of the CMB. <span>· Lecture 12, slide 36</span></figcaption></figure></div>
+<h2 id="the-moving-lens-effect">The moving-lens effect</h2>
+<p>If a lens moves across the line of sight, the depth of the potential that a photon crosses changes during the crossing. This is a form of the <a href="06-temperature-anisotropies-2.html#the-integrated-sachs-wolfe-effect">ISW effect</a>. It produces a dipole aligned with the <strong>transverse velocity</strong>, of size
+$$\frac{\Delta T}T\sim-\boldsymbol\beta_\perp\cdot\boldsymbol\delta,$$
+where $\boldsymbol\beta_\perp=\mathbf v_\perp/c$ is the transverse velocity in units of $c$ and $\boldsymbol\delta$ is the deflection angle. For a massive cluster this is of order 0.1 μK. It has not yet been detected individually, but it offers a route to transverse velocities, which are otherwise very hard to measure.</p>
+<figure class="fig"><img loading="lazy" src="slides/12/44.webp" alt="The moving-lens effect."><figcaption>The moving-lens effect. <span>· Lecture 12, slide 44</span></figcaption></figure>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Lensing remaps the sky: $T(\hat{\mathbf n})\to T(\hat{\mathbf n}+\nabla\phi)$.</li>
+<li>Typical deflections are $2$–$3'$, coherent over $\sim2^\circ$.</li>
+<li>It smooths the peaks, adds power to the damping tail and creates B modes from E.</li>
+<li>Mode coupling allows $\phi$ to be reconstructed, giving a map of all matter out to last scattering.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>Can lensing produce anisotropies in a perfectly uniform CMB?</span></summary><div class="in"><p>No. Moving points around in a map that has the same value everywhere changes nothing. (Surface brightness is conserved.) Lensing needs pre-existing structure to act on.</p></div></details>
+<details class="qa"><summary><span>Why do lensing B modes matter for the search for inflationary gravitational waves?</span></summary><div class="in"><p>They are a B-mode signal that is present whatever the value of $r$, and their variance acts as noise in the search. Delensing uses an estimate of $\phi$ and the measured E modes to predict and subtract them.</p></div></details>
+<details class="qa"><summary><span>Why is stacking needed for cluster lensing of the CMB?</span></summary><div class="in"><p>The signal from one cluster is a few μK while primary CMB fluctuations are $\sim100$ μK and instrument noise is comparable to or larger than the signal. Averaging $N$ clusters, aligned by the local gradient direction, improves signal-to-noise by about $\sqrt N$.</p></div></details><h2 id="all-46-slides-from-this-lecture">All 46 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/12/01.webp" alt="Lecture 12 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/12/02.webp" alt="Lecture 12 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/12/03.webp" alt="Lecture 12 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/12/04.webp" alt="Lecture 12 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/12/05.webp" alt="Lecture 12 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/12/06.webp" alt="Lecture 12 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/12/07.webp" alt="Lecture 12 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/12/08.webp" alt="Lecture 12 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/12/09.webp" alt="Lecture 12 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/12/10.webp" alt="Lecture 12 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/12/11.webp" alt="Lecture 12 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/12/12.webp" alt="Lecture 12 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/12/13.webp" alt="Lecture 12 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/12/14.webp" alt="Lecture 12 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/12/15.webp" alt="Lecture 12 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/12/16.webp" alt="Lecture 12 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/12/17.webp" alt="Lecture 12 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/12/18.webp" alt="Lecture 12 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/12/19.webp" alt="Lecture 12 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/12/20.webp" alt="Lecture 12 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/12/21.webp" alt="Lecture 12 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/12/22.webp" alt="Lecture 12 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/12/23.webp" alt="Lecture 12 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/12/24.webp" alt="Lecture 12 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/12/25.webp" alt="Lecture 12 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/12/26.webp" alt="Lecture 12 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/12/27.webp" alt="Lecture 12 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/12/28.webp" alt="Lecture 12 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/12/29.webp" alt="Lecture 12 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/12/30.webp" alt="Lecture 12 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/12/31.webp" alt="Lecture 12 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/12/32.webp" alt="Lecture 12 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/12/33.webp" alt="Lecture 12 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/12/34.webp" alt="Lecture 12 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/12/35.webp" alt="Lecture 12 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/12/36.webp" alt="Lecture 12 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/12/37.webp" alt="Lecture 12 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/12/38.webp" alt="Lecture 12 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/12/39.webp" alt="Lecture 12 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/12/40.webp" alt="Lecture 12 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/12/41.webp" alt="Lecture 12 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/12/42.webp" alt="Lecture 12 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/12/43.webp" alt="Lecture 12 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/12/44.webp" alt="Lecture 12 slide 44"><span>44</span></button><button aria-label="Slide 45"><img loading="lazy" src="slides/12/45.webp" alt="Lecture 12 slide 45"><span>45</span></button><button aria-label="Slide 46"><img loading="lazy" src="slides/12/46.webp" alt="Lecture 12 slide 46"><span>46</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="11-map-making-anomalies.html"><small>← Previous</small>Map-making, anomalies & non-Gaussianity</a><a href="13-sz-effect-1.html"><small>Next →</small>Sunyaev–Zeldovich effect I: physics</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-idea">The idea</a><a class="h2" href="#from-a-point-lens-to-the-lensing-potential">From a point lens to the lensing potential</a><a class="h2" href="#how-big-is-it">How big is it?</a><a class="h2" href="#effects-on-temperature-and-polarisation-maps">Effects on temperature and polarisation maps</a><a class="h2" href="#effects-on-the-power-spectra">Effects on the power spectra</a><a class="h2" href="#measuring-the-lensing-potential">Measuring the lensing potential</a><a class="h2" href="#lensing-by-galaxy-clusters">Lensing by galaxy clusters</a><a class="h2" href="#the-moving-lens-effect">The moving-lens effect</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-46-slides-from-this-lecture">All 46 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

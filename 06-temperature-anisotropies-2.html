@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature anisotropies II: physical origin · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="06-temperature-anisotropies-2" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track class="on"><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 6 of 14</div><h1>Temperature anisotropies II: physical origin</h1><p class="lede">Sachs–Wolfe, ISW, acoustic oscillations, Silk damping</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>write down the primordial power spectrum and explain what $A_s$ and $n_s$ mean</li>
+<li>derive the Sachs–Wolfe result $\Delta T/T=\Phi/3c^2$</li>
+<li>explain the early and late integrated Sachs–Wolfe effects</li>
+<li>explain the acoustic peaks as standing sound waves caught at different phases</li>
+<li>explain Silk damping</li>
+</ul></div>
+<h2 id="the-cast-of-effects">The cast of effects</h2>
+<p>The observed anisotropy in a direction is a sum of effects, some imprinted at last scattering (<strong>primary</strong>) and some along the way (<strong>secondary</strong>).</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Physical cause</th>
+<th>Dominant scales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sachs–Wolfe</td>
+<td>gravitational redshift from potentials at last scattering</td>
+<td>$\ell\lesssim30$</td>
+</tr>
+<tr>
+<td>Intrinsic (acoustic)</td>
+<td>compression and rarefaction of the photon–baryon fluid</td>
+<td>$100\lesssim\ell\lesssim1500$</td>
+</tr>
+<tr>
+<td>Doppler</td>
+<td>velocity of the fluid at last scattering</td>
+<td>acoustic scales, out of phase with density</td>
+</tr>
+<tr>
+<td>Silk damping</td>
+<td>photon diffusion</td>
+<td>$\ell\gtrsim1000$ (suppression)</td>
+</tr>
+<tr>
+<td>Integrated Sachs–Wolfe</td>
+<td>time-varying potentials along the line of sight</td>
+<td>early: near first peak; late: $\ell\lesssim20$</td>
+</tr>
+<tr>
+<td>Lensing, SZ, reionisation</td>
+<td>structure between us and last scattering</td>
+<td>mostly small scales (<a href="12-gravitational-lensing.html">L12–14</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The organising question for any perturbation is whether its wavelength is <strong>larger or smaller than the horizon</strong> at last scattering. Larger modes have had no time to evolve and show the initial conditions almost directly. Smaller modes have been processed by pressure and gravity.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/06/03.webp" alt="Sources of temperature anisotropy, primary and secondary."><figcaption>Sources of temperature anisotropy, primary and secondary. <span>· Lecture 6, slide 3</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/06/05.webp" alt="The horizon at last scattering divides the power spectrum into regimes."><figcaption>The horizon at last scattering divides the power spectrum into regimes. <span>· Lecture 6, slide 5</span></figcaption></figure></div>
+<h2 id="the-primordial-power-spectrum">The primordial power spectrum</h2>
+<p>Scalar perturbations are described by the curvature perturbation $\mathcal R$. Its dimensionless power spectrum is parameterised as a power law:
+$$\boxed{\mathcal P_s(k)=A_s\left(\frac{k}{k_*}\right)^{n_s-1}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Measured value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$k$</td>
+<td>comoving wavenumber</td>
+<td></td>
+</tr>
+<tr>
+<td>$k_*$</td>
+<td><strong>pivot scale</strong> at which the amplitude is quoted; an arbitrary reference point</td>
+<td>$0.002$ or $0.05$ Mpc⁻¹</td>
+</tr>
+<tr>
+<td>$A_s$</td>
+<td>variance of curvature perturbations per $\ln k$ at the pivot</td>
+<td>$\approx2.1$–$2.5\times10^{-9}$, depending on dataset and pivot</td>
+</tr>
+<tr>
+<td>$n_s$</td>
+<td><strong>scalar spectral index</strong> or tilt; $n_s=1$ is exact scale invariance</td>
+<td>$\approx0.965$ (Planck 2018); the slide quotes WMAP5's $0.960\pm0.014$</td>
+</tr>
+</tbody>
+</table>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 6 (and slide 17 of Lecture 9) gives the pivot as $k_*=500$ Mpc⁻¹. The WMAP pivot is $k_*=0.002$ Mpc⁻¹, which is $1/(500\ \mathrm{Mpc})$.</p></div>
+<figure class="fig"><img loading="lazy" src="slides/06/06.webp" alt="The primordial power spectrum of curvature perturbations."><figcaption>The primordial power spectrum of curvature perturbations. <span>· Lecture 6, slide 6</span></figcaption></figure>
+<h2 id="why-the-spectrum-is-slightly-tilted">Why the spectrum is slightly tilted</h2>
+<p>If inflation were perfectly exponential, every scale would leave the horizon under identical conditions and $n_s$ would equal 1. But inflation has to end, so $H$ must slowly decrease and the field must slowly speed up. In terms of the <strong>slow-roll parameters</strong>
+$$\epsilon=\frac{M_{\rm Pl}^2}{2}\left(\frac{V'}{V}\right)^2,\qquad\eta_V=M_{\rm Pl}^2\frac{V''}{V},$$
+(where $V'$ and $V''$ are derivatives of the potential with respect to $\phi$ and $M_{\rm Pl}$ is the reduced Planck mass), the tilt is
+$$n_s-1=2\eta_V-6\epsilon .$$
+The tilt therefore acts as a <strong>timestamp</strong>. For many simple models $1-n_s\approx2/N$, where $N\approx50$–$60$ is the number of e-folds of expansion remaining when the observable scales left the horizon. $N=55$ gives $n_s\approx0.964$, in striking agreement with the measurement.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/06/08.webp" alt="The spectral tilt as a clock for inflation."><figcaption>The spectral tilt as a clock for inflation. <span>· Lecture 6, slide 8</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/06/10.webp" alt="Planck constraints on the tilt and the tensor-to-scalar ratio, with predictions of inflationary models."><figcaption>Planck constraints on the tilt and the tensor-to-scalar ratio, with predictions of inflationary models. <span>· Lecture 6, slide 10</span></figcaption></figure></div>
+<h2 id="the-sachs-wolfe-effect">The Sachs–Wolfe effect</h2>
+<p>On scales larger than the horizon at last scattering, two competing effects act on light from a potential well ($\Phi&lt;0$):</p>
+<ol>
+<li>The photon loses energy climbing out: $\Delta T/T=\Phi/c^2$ (colder).</li>
+<li>Time runs slow in the well, so we see that region at an earlier, hotter stage: $\Delta T/T=-\frac23\Phi/c^2$ (hotter).</li>
+</ol>
+<p>The sum is
+$$\boxed{\frac{\Delta T}{T}=\frac13\frac{\Phi}{c^2}}$$
+Gravity wins: <strong>overdense regions appear as cold spots</strong> on large scales. The step-by-step derivation is <a href="p6-derivations.html#7-the-sachs-wolfe-factor-of-1-3">workbook no. 7</a>.</p>
+<p>For a scale-invariant spectrum this produces a flat plateau at low multipoles,
+$$\frac{\ell(\ell+1)C_\ell}{2\pi}\approx\frac{A_s}{25},$$
+because in matter domination $\Phi=\frac35\mathcal R$ and hence $\Delta T/T=\mathcal R/5$, whose variance per log interval is $A_s/25$.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/06/11.webp" alt="The Sachs–Wolfe effect and the large-scale plateau."><figcaption>The Sachs–Wolfe effect and the large-scale plateau. <span>· Lecture 6, slide 11</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/06/13.webp" alt="Gravitational redshift and time dilation combine to give the factor of one third."><figcaption>Gravitational redshift and time dilation combine to give the factor of one third. <span>· Lecture 6, slide 13</span></figcaption></figure></div>
+<h2 id="the-integrated-sachs-wolfe-effect">The integrated Sachs–Wolfe effect</h2>
+<p>A photon falling into a well gains energy and climbing out loses it. If the well is static, the two cancel. If the potential <strong>changes while the photon crosses</strong>, they do not. In general
+$$\frac{\Delta T}{T}\bigg|_{\rm ISW}=\frac{2}{c^2}\int_{t_*}^{t_0}\frac{\partial\Phi}{\partial t}\,dt,$$
+where the integral runs along the photon path from last scattering ($t_*$) to today ($t_0$). (With $\Phi&lt;0$ in a well, a well that becomes shallower has $\partial\Phi/\partial t&gt;0$ and heats the photon. The factor 2 accounts for the equal contribution of the spatial-curvature potential.)</p>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 17 writes the integrand as $\partial\phi/\partial r$. The effect depends on the <strong>explicit time derivative</strong> of the potential along the path. A static potential gives no ISW signal, however large its spatial gradient.</p></div>
+<p>There are two epochs when potentials evolve:</p>
+<ul>
+<li><strong>Early ISW.</strong> Just after last scattering, radiation still makes a non-negligible contribution to the density and potentials decay. This boosts power around the first peak and is sensitive to $\Omega_mh^2$.</li>
+<li><strong>Late ISW.</strong> At $z\lesssim1$ dark energy slows structure growth. In an $\Omega_m=1$ universe $\delta\propto a$ and $\Phi$ is constant, but with $\Lambda$ the potentials decay. This adds power at $\ell\lesssim20$ and correlates the CMB with maps of nearby galaxies, which gives independent evidence for dark energy.</li>
+</ul>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/06/15.webp" alt="Power at very low multipoles: the Sachs–Wolfe plateau and the late ISW rise."><figcaption>Power at very low multipoles: the Sachs–Wolfe plateau and the late ISW rise. <span>· Lecture 6, slide 15</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/06/17.webp" alt="The late ISW effect and its dependence on dark energy."><figcaption>The late ISW effect and its dependence on dark energy. <span>· Lecture 6, slide 17</span></figcaption></figure></div>
+<h2 id="the-acoustic-peaks-the-physical-picture">The acoustic peaks: the physical picture</h2>
+<p>Before decoupling, photons and baryons move together as a single fluid. Gravity pulls the fluid into dark-matter potential wells. As it compresses, photon pressure rises and pushes back out. The result is an <strong>oscillation</strong>, a standing sound wave on every scale smaller than the sound horizon.</p>
+<p>Perturbations from inflation all start at rest at the same time, so all modes of the same wavelength are <strong>in phase</strong>. At last scattering we take a snapshot:</p>
+<ul>
+<li>a mode that has had time to compress once, fully, produces the <strong>1st peak</strong>;</li>
+<li>a smaller mode that has compressed and then fully rarefied produces the <strong>2nd peak</strong>;</li>
+<li>a mode that has compressed, rarefied and compressed again produces the <strong>3rd peak</strong>, and so on;</li>
+<li>modes caught passing through equilibrium produce the troughs (partly filled by the Doppler effect, since their velocity is then maximal).</li>
+</ul>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/06/22.webp" alt="The physical sources of the primary anisotropies, including the acoustic peaks."><figcaption>The physical sources of the primary anisotropies, including the acoustic peaks. <span>· Lecture 6, slide 22</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/06/25.webp" alt="Modes of different wavelength are caught at different phases of their oscillation at recombination."><figcaption>Modes of different wavelength are caught at different phases of their oscillation at recombination. <span>· Lecture 6, slide 25</span></figcaption></figure></div>
+<h2 id="the-acoustic-peaks-the-equations">The acoustic peaks: the equations</h2>
+<p>For a Fourier mode $\Theta_k=(\Delta T/T)_k$, ignoring gravity and baryon inertia for a moment, the fluid equations give
+$$\ddot\Theta_k+c_s^2k^2\Theta_k=0,\qquad c_s=\frac{c}{\sqrt3},$$
+so
+$$\Theta_k(\eta)=\Theta_k(0)\cos(kc_s\eta).$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\eta$</td>
+<td>conformal time</td>
+</tr>
+<tr>
+<td>$c_s$</td>
+<td>sound speed; $c/\sqrt3$ for a fluid whose pressure is dominated by photons</td>
+</tr>
+<tr>
+<td>$\omega=kc_s$</td>
+<td>angular frequency of the oscillation</td>
+</tr>
+<tr>
+<td>$r_s=\int c_s\,d\eta$</td>
+<td><strong>sound horizon</strong>: comoving distance sound has travelled</td>
+</tr>
+</tbody>
+</table>
+<p>Power is proportional to $\Theta^2$, so it is maximal when $\cos(kr_s)=\pm1$:
+$$k_nr_s(\eta_*)=n\pi,\qquad n=1,2,3,\dots$$
+The peaks are <strong>equally spaced</strong>. The full version with gravity and baryons is <a href="p6-derivations.html#8-acoustic-oscillations-and-the-sound-horizon">workbook no. 8</a>.</p>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>This is the <a href="p1-mathematics.html#differential-equations">simple harmonic oscillator</a>, applied independently to each Fourier mode, which is possible because the equations are linear and <a href="p4-fourier-harmonics.html#fourier-transforms-functions-on-a-line-or-in-space">derivatives become multiplication</a>.</p></div>
+<h2 id="projection-onto-the-sky">Projection onto the sky</h2>
+<p>A feature of comoving size $r_s$ at comoving distance $\chi_*$ subtends an angle
+$$\theta_s=\frac{r_s}{\chi_*}\approx\frac{145\ \mathrm{Mpc}}{14\,000\ \mathrm{Mpc}}\approx0.6^\circ,\qquad\ell_A=\frac{\pi}{\theta_s}\approx300.$$
+$\ell_A$ is the spacing of the peaks. Driving and projection effects shift the first peak down to $\ell\approx220$.</p>
+<figure class="fig"><img loading="lazy" src="slides/06/29.webp" alt="Projection of the sound horizon onto the sky."><figcaption>Projection of the sound horizon onto the sky. <span>· Lecture 6, slide 29</span></figcaption></figure>
+<h2 id="the-doppler-contribution">The Doppler contribution</h2>
+<p>The fluid is also moving at last scattering, and motion towards or away from us adds a Doppler shift. Velocity is the time derivative of density, so if $\Theta\propto\cos(kr_s)$ then $v\propto\sin(kr_s)$: the Doppler term is $90^\circ$ <strong>out of phase</strong>. It is largest where the density term is zero and so partly fills in the troughs. It is smaller than the density term, which is why peaks survive.</p>
+<figure class="fig"><img loading="lazy" src="slides/06/30.webp" alt="Density and Doppler contributions to the power spectrum."><figcaption>Density and Doppler contributions to the power spectrum. <span>· Lecture 6, slide 30</span></figcaption></figure>
+<h2 id="silk-damping">Silk damping</h2>
+<p>Tight coupling is not perfect. Between scatterings a photon travels a mean free path $\ell_{\rm mfp}=1/(n_e\sigma_T)$, and after $N$ scatterings it has random-walked a distance
+$$\lambda_D\sim\sqrt N\,\ell_{\rm mfp}.$$
+Photons diffuse out of hot regions and into cold ones, erasing fluctuations smaller than $\lambda_D$. In Fourier space the amplitude is multiplied by approximately
+$$\Theta_k\to\Theta_k\,e^{-k^2/k_D^2},$$
+where $k_D\sim2\pi/\lambda_D$ is the damping wavenumber. On the sky this produces an exponential fall-off, the <strong>damping tail</strong>, with characteristic multipole $\ell_D\sim1500$. The finite thickness of the last-scattering surface adds further smearing.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/06/31.webp" alt="The three regimes: Sachs–Wolfe plateau, acoustic peaks and the damping tail."><figcaption>The three regimes: Sachs–Wolfe plateau, acoustic peaks and the damping tail. <span>· Lecture 6, slide 31</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/06/33.webp" alt="The damping tail of the power spectrum."><figcaption>The damping tail of the power spectrum. <span>· Lecture 6, slide 33</span></figcaption></figure></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>$\mathcal P_s(k)=A_s(k/k_*)^{n_s-1}$, with $n_s$ slightly below 1 because inflation must end.</li>
+<li>Large scales: Sachs–Wolfe, $\Delta T/T=\Phi/3c^2$, a flat plateau in $\mathcal D_\ell$.</li>
+<li>Intermediate scales: standing sound waves, peaks at $kr_s=n\pi$.</li>
+<li>Small scales: exponential Silk damping.</li>
+<li>ISW responds to <strong>time-varying</strong> potentials, early (radiation) and late (dark energy).</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>Why do we see distinct peaks at all, rather than a smooth spectrum?</span></summary><div class="in"><p>Because all modes with a given $k$ began oscillating in phase. If each had a random starting phase, then at last scattering some would be at maximum and some at zero for every $k$, and averaging would wash the peaks out. The peaks are evidence for coherent, primordial initial conditions of the kind inflation produces.</p></div></details>
+<details class="qa"><summary><span>Is a large-scale cold spot in the CMB an overdensity or an underdensity?</span></summary><div class="in"><p>An overdensity. $\Delta T/T=\Phi/3c^2$ and $\Phi&lt;0$ in an overdense region, so $\Delta T&lt;0$.</p></div></details>
+<details class="qa"><summary><span>In a flat universe with $\Omega_m=1$ and no dark energy, what would happen to the late ISW signal?</span></summary><div class="in"><p>It would vanish. Density grows as $a$, which exactly compensates the dilution of the mean density in Poisson's equation, so linear potentials stay constant.</p></div></details><h2 id="all-35-slides-from-this-lecture">All 35 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/06/01.webp" alt="Lecture 6 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/06/02.webp" alt="Lecture 6 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/06/03.webp" alt="Lecture 6 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/06/04.webp" alt="Lecture 6 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/06/05.webp" alt="Lecture 6 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/06/06.webp" alt="Lecture 6 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/06/07.webp" alt="Lecture 6 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/06/08.webp" alt="Lecture 6 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/06/09.webp" alt="Lecture 6 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/06/10.webp" alt="Lecture 6 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/06/11.webp" alt="Lecture 6 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/06/12.webp" alt="Lecture 6 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/06/13.webp" alt="Lecture 6 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/06/14.webp" alt="Lecture 6 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/06/15.webp" alt="Lecture 6 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/06/16.webp" alt="Lecture 6 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/06/17.webp" alt="Lecture 6 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/06/18.webp" alt="Lecture 6 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/06/19.webp" alt="Lecture 6 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/06/20.webp" alt="Lecture 6 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/06/21.webp" alt="Lecture 6 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/06/22.webp" alt="Lecture 6 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/06/23.webp" alt="Lecture 6 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/06/24.webp" alt="Lecture 6 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/06/25.webp" alt="Lecture 6 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/06/26.webp" alt="Lecture 6 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/06/27.webp" alt="Lecture 6 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/06/28.webp" alt="Lecture 6 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/06/29.webp" alt="Lecture 6 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/06/30.webp" alt="Lecture 6 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/06/31.webp" alt="Lecture 6 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/06/32.webp" alt="Lecture 6 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/06/33.webp" alt="Lecture 6 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/06/34.webp" alt="Lecture 6 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/06/35.webp" alt="Lecture 6 slide 35"><span>35</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="05-temperature-anisotropies-1.html"><small>← Previous</small>Temperature anisotropies I: power spectrum</a><a href="07-temperature-anisotropies-3.html"><small>Next →</small>Temperature anisotropies III: cosmology</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-cast-of-effects">The cast of effects</a><a class="h2" href="#the-primordial-power-spectrum">The primordial power spectrum</a><a class="h2" href="#why-the-spectrum-is-slightly-tilted">Why the spectrum is slightly tilted</a><a class="h2" href="#the-sachs-wolfe-effect">The Sachs–Wolfe effect</a><a class="h2" href="#the-integrated-sachs-wolfe-effect">The integrated Sachs–Wolfe effect</a><a class="h2" href="#the-acoustic-peaks-the-physical-picture">The acoustic peaks: the physical picture</a><a class="h2" href="#the-acoustic-peaks-the-equations">The acoustic peaks: the equations</a><a class="h2" href="#projection-onto-the-sky">Projection onto the sky</a><a class="h2" href="#the-doppler-contribution">The Doppler contribution</a><a class="h2" href="#silk-damping">Silk damping</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-35-slides-from-this-lecture">All 35 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

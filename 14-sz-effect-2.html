@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunyaev–Zeldovich effect II: applications · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="14-sz-effect-2" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track class="on"><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 14 of 14</div><h1>Sunyaev–Zeldovich effect II: applications</h1><p class="lede">Cluster surveys, mass function, SZ + X-ray, H₀, WHIM, pairwise kSZ</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>explain why SZ surveys select clusters almost independently of redshift</li>
+<li>explain how cluster counts constrain cosmology through the halo mass function</li>
+<li>combine SZ and X-ray data to get gas density, temperature and angular diameter distance</li>
+<li>describe SZ searches for missing baryons and pairwise kSZ measurements</li>
+</ul></div>
+<h2 id="recap">Recap</h2>
+<p><a href="13-sz-effect-1.html">Lecture 13</a> gave the physics: thermal SZ measures integrated electron pressure and kinetic SZ measures gas density times line-of-sight velocity. This lecture is about what those measurements are used for.</p>
+<figure class="fig"><img loading="lazy" src="slides/14/03.webp" alt="Recap of the SZ effects and their spectra."><figcaption>Recap of the SZ effects and their spectra. <span>· Lecture 14, slide 3</span></figcaption></figure>
+<h2 id="finding-clusters">Finding clusters</h2>
+<p>SZ surveys have grown from targeted observations of known clusters to blind discovery of thousands.</p>
+<table>
+<thead>
+<tr>
+<th>Survey</th>
+<th>Clusters (approx.)</th>
+<th>Strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planck</td>
+<td>$\sim1600$ detections, of which $\sim1200$ confirmed</td>
+<td>full sky; massive, mostly lower-redshift clusters</td>
+</tr>
+<tr>
+<td>South Pole Telescope</td>
+<td>$\sim1000$ or more</td>
+<td>arcminute resolution; reaches high redshift</td>
+</tr>
+<tr>
+<td>Atacama Cosmology Telescope</td>
+<td>$4000+$</td>
+<td>arcminute resolution over a large area</td>
+</tr>
+<tr>
+<td>CMB-S4 (design forecast)</td>
+<td>$70\,000+$</td>
+<td>much deeper</td>
+</tr>
+</tbody>
+</table>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/14/05.webp" alt="The first clusters discovered through their SZ signal."><figcaption>The first clusters discovered through their SZ signal. <span>· Lecture 14, slide 5</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/14/06.webp" alt="SZ cluster catalogues from Planck, SPT and ACT."><figcaption>SZ cluster catalogues from Planck, SPT and ACT. <span>· Lecture 14, slide 6</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/14/08.webp" alt="Forecast cluster yield of a CMB-S4-class survey."><figcaption>Forecast cluster yield of a CMB-S4-class survey. <span>· Lecture 14, slide 8</span></figcaption></figure></div>
+<h2 id="why-the-sz-effect-does-not-fade-with-distance">Why the SZ effect does not fade with distance</h2>
+<p>For most emitting objects, surface brightness dims as $(1+z)^{-4}$. The SZ effect does not, and the reason is worth understanding properly.</p>
+<details class="deriv"><summary>Derivation: Redshift independence of SZ surface brightness</summary><div class="in"><ol>
+<li>The SZ effect is a <strong>fractional</strong> distortion of the CMB: at the cluster, $\Delta I_\nu/I_\nu=y\,h(x)$ for some function $h$.</li>
+<li>At the cluster's redshift the CMB itself was hotter, $T=T_0(1+z)$, and the observed photon had frequency $\nu(1+z)$. So $x=h\nu/kT$ is the same as today.</li>
+<li>After scattering, the distorted photons redshift exactly like all other CMB photons, so the fractional distortion is preserved.</li>
+<li>Therefore the observed $\Delta T/T_{\rm CMB}=y\,f(x)$ depends only on the gas properties through $y$, <strong>not on $z$</strong>.</li>
+</ol>
+<p>Put differently, the $(1+z)^{-4}$ dimming is exactly cancelled because the illuminating source was $(1+z)^4$ times brighter.</p></div></details>
+<p>The caveat is <strong>resolution</strong>. What is independent of $z$ is surface brightness. If the cluster is smaller than the telescope beam, the signal is <strong>beam diluted</strong> by roughly the ratio of cluster solid angle to beam solid angle. That is why Planck, with its $5'$–$10'$ beam, finds mostly nearby clusters, while SPT and ACT, with $\sim1'$ beams, reach $z&gt;1.5$.</p>
+<p>The integrated signal
+$$Y=\int y\,d\Omega\ \propto\ \frac1{D_A^2}\int n_eT_e\,dV$$
+measures the <strong>total thermal energy</strong> of the electrons and is a low-scatter proxy for cluster mass. Here $D_A$ is the angular diameter distance and $dV$ a volume element of the cluster.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/14/09.webp" alt="Redshift independence of the SZ signal, compared with X-ray dimming."><figcaption>Redshift independence of the SZ signal, compared with X-ray dimming. <span>· Lecture 14, slide 9</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/14/10.webp" alt="Beam dilution of the SZ signal for unresolved clusters."><figcaption>Beam dilution of the SZ signal for unresolved clusters. <span>· Lecture 14, slide 10</span></figcaption></figure></div>
+<h2 id="cluster-counts-and-cosmology">Cluster counts and cosmology</h2>
+<p>The number of dark-matter halos per unit comoving volume and per unit mass is the <strong>halo mass function</strong>. In the Press–Schechter picture it has the form
+$$\frac{dn}{dM}\sim\frac{\bar\rho_m}{M^2}\left\lvert\frac{d\ln\sigma}{d\ln M}\right\rvert\nu\,e^{-\nu^2/2},\qquad\nu=\frac{\delta_c}{\sigma(M,z)}.$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$n$</td>
+<td>comoving number density of halos</td>
+</tr>
+<tr>
+<td>$M$</td>
+<td>halo mass</td>
+</tr>
+<tr>
+<td>$\bar\rho_m$</td>
+<td>mean comoving matter density</td>
+</tr>
+<tr>
+<td>$\sigma(M,z)$</td>
+<td>rms of the linear density field smoothed on the scale containing mass $M$, at redshift $z$</td>
+</tr>
+<tr>
+<td>$\delta_c\approx1.686$</td>
+<td>linear overdensity at which a region collapses</td>
+</tr>
+<tr>
+<td>$\nu$</td>
+<td>how many standard deviations a fluctuation must be to form such a halo (not a frequency)</td>
+</tr>
+</tbody>
+</table>
+<p>Clusters are the most massive halos, so for them $\nu\gtrsim3$ and they form only from <strong>rare peaks</strong>, in the exponential tail of a Gaussian. A small change in $\sigma$ therefore changes their number enormously. Counting clusters as a function of mass and redshift measures $\Omega_m$, $\sigma_8$ (the value of $\sigma$ today on $8h^{-1}$ Mpc scales), dark energy and neutrino masses. The limiting uncertainty is usually the <strong>calibration of mass</strong> against the observable $Y$.</p>
+<div class="box ex"><div class="lab">Worked example · How steep is the tail?</div><p>Suppose clusters of some mass correspond to $\nu=4$. If $\sigma$ is 10% larger, $\nu$ drops to $3.64$, and the factor $\nu e^{-\nu^2/2}$ grows by
+$$\frac{3.64\,e^{-6.61}}{4\,e^{-8}}\approx3.6 .$$
+A 10% change in the fluctuation amplitude changes the number of clusters by more than a factor of three.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/14/12.webp" alt="The halo mass function."><figcaption>The halo mass function. <span>· Lecture 14, slide 12</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/14/14.webp" alt="Growth of structure and its imprint on cluster counts."><figcaption>Growth of structure and its imprint on cluster counts. <span>· Lecture 14, slide 14</span></figcaption></figure></div>
+<h2 id="combining-sz-with-x-rays">Combining SZ with X-rays</h2>
+<p>The same hot gas emits X-rays by bremsstrahlung. The two signals depend on density differently:
+$$\underbrace{S_{\rm SZ}\propto\int n_eT_e\,d\ell}_{\text{linear in density}},\qquad\qquad\underbrace{S_X\propto\frac1{(1+z)^4}\int n_e^2\Lambda(T_e)\,d\ell}_{\text{quadratic in density}},$$
+where $\Lambda(T_e)$ is the X-ray emissivity function (roughly $\propto T_e^{1/2}$; not the cosmological constant). Two observables with different dependences can be solved for $n_e$ and $T_e$, giving profiles of the intracluster medium even where X-ray spectroscopy is difficult.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/14/16.webp" alt="The intracluster medium."><figcaption>The intracluster medium. <span>· Lecture 14, slide 16</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/14/17.webp" alt="Combining SZ and X-ray measurements to obtain density and temperature profiles."><figcaption>Combining SZ and X-ray measurements to obtain density and temperature profiles. <span>· Lecture 14, slide 17</span></figcaption></figure></div>
+<h2 id="a-distance-and-hence-h">A distance, and hence H₀</h2>
+<p>The same combination yields an absolute distance, with no distance ladder.</p>
+<details class="deriv"><summary>Derivation: D_A from SZ and X-ray data</summary><div class="in"><ol>
+<li>Let the cluster have line-of-sight depth $L$. Then, schematically,
+$$\Delta T_{\rm SZ}\propto n_eT_eL,\qquad S_X\propto n_e^2\Lambda(T_e)L.$$</li>
+<li>Eliminate the unknown density by squaring the first and dividing by the second:
+$$\frac{(\Delta T_{\rm SZ})^2}{S_X}\propto\frac{T_e^2}{\Lambda(T_e)}\,L.$$</li>
+<li>With $T_e$ from X-ray spectroscopy, this gives the <strong>physical depth</strong> $L$.</li>
+<li>Assume the cluster is, on average, as deep as it is wide. Its angular size $\theta$ is observed, so $L=D_A\theta$ and
+$$\boxed{D_A\propto\frac{(\Delta T_{\rm SZ})^2}{S_X}\frac{\Lambda(T_e)}{T_e^2\,\theta}}$$</li>
+<li>$D_A$ at a known redshift gives $H_0$, because $D_A\approx cz/H_0$ at low $z$.</li>
+</ol></div></details>
+<p>The main systematics are departures from spherical symmetry, gas clumping (which biases $\langle n_e^2\rangle$ relative to $\langle n_e\rangle^2$) and calibration.</p>
+<figure class="fig"><img loading="lazy" src="slides/14/18.webp" alt="The Hubble constant from combined SZ and X-ray observations."><figcaption>The Hubble constant from combined SZ and X-ray observations. <span>· Lecture 14, slide 18</span></figcaption></figure>
+<h2 id="the-missing-baryons">The missing baryons</h2>
+<p>At low redshift a large fraction of the baryons predicted by nucleosynthesis and the CMB is not seen in stars, cold gas or cluster gas. Simulations place much of it in the <strong>warm–hot intergalactic medium (WHIM)</strong>, at $10^5$–$10^7$ K, in the filaments of the cosmic web. It is too diffuse to be bright in X-rays, since X-ray emission goes as $n_e^2$, but the SZ effect is <strong>linear</strong> in $n_e$. Stacked SZ measurements between pairs of galaxies or clusters and cross-correlations with other tracers have detected gas in such bridges and filaments.</p>
+<figure class="fig"><img loading="lazy" src="slides/14/19.webp" alt="Searching for the warm–hot intergalactic medium with the SZ effect."><figcaption>Searching for the warm–hot intergalactic medium with the SZ effect. <span>· Lecture 14, slide 19</span></figcaption></figure>
+<h2 id="temperatures-from-relativistic-sz">Temperatures from relativistic SZ</h2>
+<p>Because relativistic corrections change the spectral shape in a $T_e$-dependent way (<a href="13-sz-effect-1.html#relativistic-corrections">Lecture 13</a>), precise multi-frequency data on individual bright clusters or stacks of many clusters can measure the pressure-weighted gas temperature directly.</p>
+<figure class="fig"><img loading="lazy" src="slides/14/20.webp" alt="Measuring cluster temperatures with the relativistic SZ effect."><figcaption>Measuring cluster temperatures with the relativistic SZ effect. <span>· Lecture 14, slide 20</span></figcaption></figure>
+<h2 id="pairwise-ksz">Pairwise kSZ</h2>
+<p>The kSZ signal of a single cluster is small and has the same spectrum as the primary CMB. The way to extract it uses gravity: <strong>two nearby massive objects tend to fall towards each other</strong>. In a pair, the nearer object is on average moving away from us (colder) and the farther one towards us (hotter). Averaging the temperature difference over many thousands of pairs, weighted by their geometry, cancels the primary CMB and noise and leaves
+$$T_{\rm pairwise}(r)\approx-\bar\tau_e\,\frac{v_{12}(r)}c\,T_{\rm CMB},$$
+where $r$ is the comoving separation, $\bar\tau_e$ the mean optical depth and $v_{12}(r)$ the mean relative line-of-pair velocity (the sign depends on the convention for $v_{12}$). This was the basis of the first detection of the kSZ effect, with ACT in 2012, and it tests the growth rate $f$.</p>
+<figure class="fig"><img loading="lazy" src="slides/14/21.webp" alt="The pairwise kinetic SZ measurement."><figcaption>The pairwise kinetic SZ measurement. <span>· Lecture 14, slide 21</span></figcaption></figure>
+<h2 id="looking-ahead-non-thermal-sz">Looking ahead: non-thermal SZ</h2>
+<p>The non-thermal SZ effect from cosmic-ray electrons has not been securely detected. High-sensitivity, multi-frequency and high-resolution facilities are expected to target radio lobes and X-ray cavities in clusters, where such electrons should be concentrated.</p>
+<figure class="fig"><img loading="lazy" src="slides/14/22.webp" alt="Forecasts for detecting the non-thermal SZ effect."><figcaption>Forecasts for detecting the non-thermal SZ effect. <span>· Lecture 14, slide 22</span></figcaption></figure>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>SZ surface brightness is independent of redshift, so SZ surveys find clusters to high $z$, subject to beam dilution.</li>
+<li>Cluster abundance is exponentially sensitive to $\sigma_8$; mass calibration is the bottleneck.</li>
+<li>SZ $\propto n_e$ and X-rays $\propto n_e^2$: together they give densities and distances.</li>
+<li>Pairwise kSZ turns a signal hidden under the CMB into a measurement of cosmic velocities.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>Two identical clusters sit at $z=0.2$ and $z=1$. Compare their peak Compton-y and their X-ray surface brightness.</span></summary><div class="in"><p>The peak $y$ is the same, provided both are resolved. The X-ray surface brightness of the distant one is lower by $(2/1.2)^4\approx7.7$.</p></div></details>
+<details class="qa"><summary><span>Why is the SZ effect better than X-ray emission for finding diffuse filament gas?</span></summary><div class="in"><p>SZ is proportional to $n_e$ while X-ray emission is proportional to $n_e^2$. At the very low densities of filaments, the quadratic signal is suppressed far more strongly.</p></div></details>
+<details class="qa"><summary><span>In pairwise kSZ, why does the primary CMB average away?</span></summary><div class="in"><p>The primary anisotropy at the position of each cluster has no correlation with which member of the pair is nearer to us. Its contribution to the signed temperature difference is as often positive as negative.</p></div></details><h2 id="all-23-slides-from-this-lecture">All 23 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/14/01.webp" alt="Lecture 14 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/14/02.webp" alt="Lecture 14 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/14/03.webp" alt="Lecture 14 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/14/04.webp" alt="Lecture 14 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/14/05.webp" alt="Lecture 14 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/14/06.webp" alt="Lecture 14 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/14/07.webp" alt="Lecture 14 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/14/08.webp" alt="Lecture 14 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/14/09.webp" alt="Lecture 14 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/14/10.webp" alt="Lecture 14 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/14/11.webp" alt="Lecture 14 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/14/12.webp" alt="Lecture 14 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/14/13.webp" alt="Lecture 14 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/14/14.webp" alt="Lecture 14 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/14/15.webp" alt="Lecture 14 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/14/16.webp" alt="Lecture 14 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/14/17.webp" alt="Lecture 14 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/14/18.webp" alt="Lecture 14 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/14/19.webp" alt="Lecture 14 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/14/20.webp" alt="Lecture 14 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/14/21.webp" alt="Lecture 14 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/14/22.webp" alt="Lecture 14 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/14/23.webp" alt="Lecture 14 slide 23"><span>23</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="13-sz-effect-1.html"><small>← Previous</small>Sunyaev–Zeldovich effect I: physics</a><a href="formulas.html"><small>Next →</small>Formula sheet</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#recap">Recap</a><a class="h2" href="#finding-clusters">Finding clusters</a><a class="h2" href="#why-the-sz-effect-does-not-fade-with-distance">Why the SZ effect does not fade with distance</a><a class="h2" href="#cluster-counts-and-cosmology">Cluster counts and cosmology</a><a class="h2" href="#combining-sz-with-x-rays">Combining SZ with X-rays</a><a class="h2" href="#a-distance-and-hence-h">A distance, and hence H₀</a><a class="h2" href="#the-missing-baryons">The missing baryons</a><a class="h2" href="#temperatures-from-relativistic-sz">Temperatures from relativistic SZ</a><a class="h2" href="#pairwise-ksz">Pairwise kSZ</a><a class="h2" href="#looking-ahead-non-thermal-sz">Looking ahead: non-thermal SZ</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-23-slides-from-this-lecture">All 23 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

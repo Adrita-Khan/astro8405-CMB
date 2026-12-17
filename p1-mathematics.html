@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculus &amp; core mathematics · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="p1-mathematics" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track class="on"><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Prerequisite 1 of 6</div><h1>Calculus & core mathematics</h1><p class="lede">Taylor series, integrals, vector calculus, complex numbers, ODEs</p><p>Almost every calculation in this course uses a small set of mathematical moves, repeated in different physical settings. This page builds them from the beginning. Read each section, try the worked example on paper, then follow the <em>Maths connection</em> box to see where it reappears.</p>
+<h2 id="how-to-read-the-notation">How to read the notation</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Read as</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\propto$</td>
+<td>is proportional to</td>
+<td>$y\propto x$ means $y=kx$ for some constant $k$</td>
+</tr>
+<tr>
+<td>$\sim,\ \approx$</td>
+<td>is of order, is approximately</td>
+<td>$\sim$: right to within a factor of a few; $\approx$: right to within a few per cent</td>
+</tr>
+<tr>
+<td>$\ll,\ \gg$</td>
+<td>much less, much greater</td>
+<td>justifies dropping the smaller term</td>
+</tr>
+<tr>
+<td>$\equiv$</td>
+<td>is defined as</td>
+<td>introduces a new symbol</td>
+</tr>
+<tr>
+<td>$\dot a$</td>
+<td>a-dot</td>
+<td>time derivative $da/dt$</td>
+</tr>
+<tr>
+<td>$\hat{\mathbf n}$</td>
+<td>n-hat</td>
+<td>unit vector (length 1), usually a direction on the sky</td>
+</tr>
+<tr>
+<td>$\mathbf k$</td>
+<td>vector k</td>
+<td>bold letters are vectors; $k=\lvert\mathbf k\rvert$ is the length</td>
+</tr>
+<tr>
+<td>$\langle X\rangle$</td>
+<td>expectation of X</td>
+<td>average over realisations (or over time or space, when stated)</td>
+</tr>
+<tr>
+<td>$\nabla$</td>
+<td>del, nabla</td>
+<td>vector of spatial derivatives $(\partial_x,\partial_y,\partial_z)$</td>
+</tr>
+<tr>
+<td>$X^*$</td>
+<td>X-star</td>
+<td>complex conjugate</td>
+</tr>
+</tbody>
+</table>
+<h2 id="powers-exponentials-and-logarithms">Powers, exponentials and logarithms</h2>
+<p>The rules used constantly are
+$$x^a x^b=x^{a+b},\qquad (x^a)^b=x^{ab},\qquad e^{a}e^{b}=e^{a+b},\qquad \ln(ab)=\ln a+\ln b,\qquad \ln x^a=a\ln x .$$</p>
+<p>A <strong>power law</strong> $y=Ax^{n}$ becomes a straight line in log–log coordinates, $\ln y=\ln A+n\ln x$. Its slope is the exponent:
+$$n=\frac{d\ln y}{d\ln x}.$$
+Here $A$ is the amplitude (value of $y$ at $x=1$) and $n$ is the index or tilt.</p>
+<div class="box ex"><div class="lab">Worked example · Reading off a spectral index</div><p>A radio source has flux 10 Jy at 1 GHz and 2 Jy at 10 GHz. Assuming $S\propto\nu^{\alpha}$,
+$$\alpha=\frac{\ln(2/10)}{\ln(10/1)}=\frac{-1.609}{2.303}\approx-0.70,$$
+which is typical of synchrotron emission.</p></div>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>The primordial spectrum $\mathcal P(k)=A_s(k/k_*)^{n_s-1}$ is a power law, so $n_s-1=d\ln\mathcal P/d\ln k$ (<a href="06-temperature-anisotropies-2.html">Lecture 6</a>). Foreground spectra are power laws or modified power laws (<a href="10-component-separation.html">Lecture 10</a>).</p></div>
+<h2 id="differentiation">Differentiation</h2>
+<p>The derivative $f'(x)=\lim_{h\to0}[f(x+h)-f(x)]/h$ is the local slope. You need four rules.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product</td>
+<td>$(uv)'=u'v+uv'$</td>
+</tr>
+<tr>
+<td>Quotient</td>
+<td>$(u/v)'=(u'v-uv')/v^2$</td>
+</tr>
+<tr>
+<td>Chain</td>
+<td>$\dfrac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$</td>
+</tr>
+<tr>
+<td>Partial</td>
+<td>$\partial f/\partial x$: differentiate in $x$ while holding every other variable fixed</td>
+</tr>
+</tbody>
+</table>
+<p>A function of several variables changes by the <strong>total differential</strong>
+$$df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy .$$</p>
+<div class="box ex"><div class="lab">Worked example · How a blackbody responds to a small temperature change</div><p>Take $B_\nu(T)=\dfrac{2h\nu^3}{c^2}\dfrac{1}{e^x-1}$ with $x=h\nu/kT$. Only $x$ depends on $T$, and $\partial x/\partial T=-x/T$. By the chain rule
+$$\frac{\partial B_\nu}{\partial T}=\frac{2h\nu^3}{c^2}\cdot\frac{-e^x}{(e^x-1)^2}\cdot\left(-\frac{x}{T}\right)=\frac{B_\nu}{T}\,\frac{x e^x}{e^x-1}.$$
+This single formula converts a temperature anisotropy $\Delta T$ into the intensity change $\Delta I_\nu$ that a detector measures.</p></div>
+<h2 id="taylor-series-and-small-parameter-expansions">Taylor series and small-parameter expansions</h2>
+<p>Near $x=0$, a smooth function can be replaced by a polynomial:
+$$f(x)=f(0)+f'(0)\,x+\tfrac12 f''(0)\,x^2+\tfrac16 f'''(0)\,x^3+\dots$$
+The idea is that $f(0)$ gets the value right, the next term the slope, the next the curvature, and so on. The expansions worth memorising:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Expansion for $\lvert x\rvert\ll1$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$e^x$</td>
+<td>$1+x+x^2/2+\dots$</td>
+</tr>
+<tr>
+<td>$\ln(1+x)$</td>
+<td>$x-x^2/2+\dots$</td>
+</tr>
+<tr>
+<td>$(1+x)^n$</td>
+<td>$1+nx+\frac{n(n-1)}{2}x^2+\dots$</td>
+</tr>
+<tr>
+<td>$\sin x$</td>
+<td>$x-x^3/6+\dots$</td>
+</tr>
+<tr>
+<td>$\cos x$</td>
+<td>$1-x^2/2+\dots$</td>
+</tr>
+</tbody>
+</table>
+<p>In several dimensions, the first-order version is $f(\mathbf x+\boldsymbol\alpha)\approx f(\mathbf x)+\boldsymbol\alpha\cdot\nabla f(\mathbf x)$.</p>
+<div class="box ex"><div class="lab">Worked example · The Rayleigh–Jeans limit</div><p>When $h\nu\ll kT$ we have $x\ll1$, so $e^x-1\approx x$ and
+$$B_\nu=\frac{2h\nu^3}{c^2}\frac1{e^x-1}\approx\frac{2h\nu^3}{c^2}\frac{kT}{h\nu}=\frac{2kT\nu^2}{c^2}.$$
+Planck's constant has cancelled: the low-frequency limit is classical.</p></div>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Brightness temperature (<a href="02-detectors-radiation.html">L2</a>), the Doppler dipole expanded in $\beta=v/c$ (<a href="05-temperature-anisotropies-1.html">L5</a>), slow-roll approximations (<a href="06-temperature-anisotropies-2.html">L6</a>, <a href="09-polarization-2.html">L9</a>), and the gradient approximation for lensing (<a href="12-gravitational-lensing.html">L12</a>).</p></div>
+<h2 id="integration">Integration</h2>
+<p>An integral adds up infinitely many small contributions. The techniques needed are substitution, integration by parts $\int u\,dv=uv-\int v\,du$, and a few standard results:</p>
+<table>
+<thead>
+<tr>
+<th>Integral</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\int x^n dx$ $(n\neq-1)$</td>
+<td>$x^{n+1}/(n+1)$</td>
+</tr>
+<tr>
+<td>$\int dx/x$</td>
+<td>$\ln x$</td>
+</tr>
+<tr>
+<td>$\int_{-\infty}^{\infty}e^{-x^2/2\sigma^2}dx$</td>
+<td>$\sqrt{2\pi}\,\sigma$</td>
+</tr>
+<tr>
+<td>$\int_0^\infty \dfrac{x^2}{e^x-1}dx$</td>
+<td>$2\zeta(3)\approx2.404$</td>
+</tr>
+<tr>
+<td>$\int_0^\infty \dfrac{x^3}{e^x-1}dx$</td>
+<td>$\pi^4/15\approx6.494$</td>
+</tr>
+</tbody>
+</table>
+<p>Here $\zeta$ is the Riemann zeta function, $\zeta(s)=\sum_{n=1}^\infty n^{-s}$.</p>
+<details class="deriv"><summary>Derivation: Where π⁴/15 comes from</summary><div class="in"><p>Write the denominator as a geometric series, valid for $x&gt;0$:
+$$\frac{1}{e^x-1}=\frac{e^{-x}}{1-e^{-x}}=\sum_{n=1}^\infty e^{-nx}.$$
+Integrate term by term, substituting $u=nx$:
+$$\int_0^\infty\frac{x^3dx}{e^x-1}=\sum_{n=1}^\infty\int_0^\infty x^3e^{-nx}dx=\sum_{n=1}^\infty\frac1{n^4}\int_0^\infty u^3e^{-u}du=6\,\zeta(4).$$
+Since $\zeta(4)=\pi^4/90$, the result is $\pi^4/15$. The same steps with $x^2$ give $2\zeta(3)$.</p></div></details>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>These two integrals give the CMB energy density $\propto T^4$ and photon number density $\propto T^3$ in <a href="03-thermal-spectrum-1.html">Lecture 3</a>. Line-of-sight integrals give optical depth (<a href="02-detectors-radiation.html">L2</a>), the ISW effect (<a href="06-temperature-anisotropies-2.html">L6</a>), the lensing potential (<a href="12-gravitational-lensing.html">L12</a>) and the Compton-$y$ parameter (<a href="13-sz-effect-1.html">L13</a>).</p></div>
+<h2 id="integrals-over-the-sphere">Integrals over the sphere</h2>
+<p>A direction on the sky is given by the polar angle $\theta\in[0,\pi]$ and azimuth $\phi\in[0,2\pi)$. A patch of sky has <strong>solid angle</strong>
+$$d\Omega=\sin\theta\,d\theta\,d\phi,$$
+measured in steradians (sr). The factor $\sin\theta$ appears because circles of constant $\theta$ shrink towards the poles. The whole sky is $\int d\Omega=4\pi$ sr $\approx41\,253$ square degrees.</p>
+<div class="box ex"><div class="lab">Worked example · Solid angle of a small beam</div><p>A circular cone of half-angle $\theta_0$ subtends $\Omega=2\pi\int_0^{\theta_0}\sin\theta\,d\theta=2\pi(1-\cos\theta_0)$. For $\theta_0\ll1$, Taylor expansion gives $\Omega\approx\pi\theta_0^2$, the area of a flat disc.</p></div>
+<h2 id="vector-calculus">Vector calculus</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Definition</th>
+<th>Input → output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradient</td>
+<td>$\nabla f$</td>
+<td>scalar → vector</td>
+<td>direction and rate of steepest increase</td>
+</tr>
+<tr>
+<td>Divergence</td>
+<td>$\nabla\cdot\mathbf v$</td>
+<td>vector → scalar</td>
+<td>net outflow from a point</td>
+</tr>
+<tr>
+<td>Curl</td>
+<td>$\nabla\times\mathbf v$</td>
+<td>vector → vector</td>
+<td>local circulation</td>
+</tr>
+<tr>
+<td>Laplacian</td>
+<td>$\nabla^2f=\nabla\cdot\nabla f$</td>
+<td>scalar → scalar</td>
+<td>how much $f$ differs from the average of its neighbours</td>
+</tr>
+</tbody>
+</table>
+<p>Two identities underpin a great deal: $\nabla\times(\nabla f)=0$ (a gradient field has no curl) and $\nabla\cdot(\nabla\times\mathbf A)=0$ (a curl field has no divergence). The <strong>Helmholtz decomposition</strong> says any well-behaved vector field splits uniquely (given suitable boundary conditions) into
+$$\mathbf v=\underbrace{-\nabla\psi}_{\text{curl-free}}+\underbrace{\nabla\times\mathbf A}_{\text{divergence-free}},$$
+where $\psi$ is a scalar potential and $\mathbf A$ a vector potential.</p>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>E and B modes are the spin-2 analogue of the Helmholtz split (<a href="08-polarization-1.html">L8</a>). The lensing deflection is the gradient of a potential and the convergence is half its Laplacian (<a href="12-gravitational-lensing.html">L12</a>). The continuity equation $\dot\delta+\nabla\cdot\mathbf v/a=0$ links velocities to density growth for the kinetic SZ effect (<a href="13-sz-effect-1.html">L13</a>).</p></div>
+<h2 id="complex-numbers">Complex numbers</h2>
+<p>With $i^2=-1$, Euler's formula is
+$$e^{i\theta}=\cos\theta+i\sin\theta .$$
+A complex number $z=a+ib=re^{i\theta}$ has modulus $r=\sqrt{a^2+b^2}$ and phase $\theta$. Multiplying by $e^{i\alpha}$ rotates it by $\alpha$. This makes complex numbers the natural language for waves, $A e^{i(kx-\omega t)}$, and for anything that transforms under rotations.</p>
+<div class="box ex"><div class="lab">Worked example · A spin-2 quantity</div><p>Let $P=Q+iU=pe^{2i\psi}$. Rotating the coordinate axes by $\alpha$ changes $\psi\to\psi-\alpha$, so $P\to Pe^{-2i\alpha}$. With $\alpha=180^\circ$, $P$ is unchanged: a polarisation "headless arrow" looks the same after half a turn. This is what <em>spin 2</em> means (<a href="08-polarization-1.html">Lecture 8</a>).</p></div>
+<h2 id="differential-equations">Differential equations</h2>
+<p>Only four equations are needed for most of the course.</p>
+<p><strong>1. Exponential decay.</strong> $\dfrac{dy}{dx}=-ay\ \Rightarrow\ y=y_0e^{-ax}$. Separate the variables, $dy/y=-a\,dx$, and integrate.</p>
+<p><strong>2. Relaxation towards a source.</strong> $\dfrac{dy}{dx}=-(y-S)$ with constant $S$. Substitute $u=y-S$ to get case 1, so
+$$y=S+(y_0-S)e^{-x}=y_0e^{-x}+S(1-e^{-x}).$$</p>
+<p><strong>3. Simple harmonic oscillator.</strong> $\ddot y+\omega^2y=0\ \Rightarrow\ y=A\cos\omega t+B\sin\omega t$, where $\omega$ is the angular frequency and $A,B$ are fixed by the initial value and initial velocity.</p>
+<p><strong>4. Forced oscillator.</strong> $\ddot y+\omega^2y=F$ with constant $F$. The general solution is the free oscillation about a shifted equilibrium:
+$$y=\frac F{\omega^2}+A\cos\omega t+B\sin\omega t.$$</p>
+<div class="box ex"><div class="lab">Worked example · A mass on a spring in a gravitational field</div><p>Release a mass at rest at $y(0)=y_0$. Then $B=0$ and $A=y_0-F/\omega^2$. Increasing $F$ moves the midpoint of the oscillation, so the extremes on one side become larger than those on the other. Keep this picture: it is exactly <strong>baryon loading</strong>, the reason odd acoustic peaks are taller than even ones.</p></div>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Case 2 is the radiative transfer equation $dI/d\tau=-(I-S)$ (<a href="02-detectors-radiation.html">L2</a>). Cases 3 and 4 are the acoustic oscillations of the photon–baryon fluid (<a href="06-temperature-anisotropies-2.html">L6</a>, <a href="07-temperature-anisotropies-3.html">L7</a>).</p></div>
+<h2 id="order-of-magnitude-reasoning-rates-and-timescales">Order-of-magnitude reasoning: rates and timescales</h2>
+<p>Much of CMB physics is a competition between a process rate $\Gamma$ (events per second) and the expansion rate $H$.</p>
+<ul>
+<li>If $\Gamma\gg H$, many interactions happen while the universe doubles in size, and <strong>equilibrium</strong> is maintained.</li>
+<li>If $\Gamma\ll H$, the process <strong>freezes out</strong>.</li>
+<li>The transition, or decoupling, happens roughly when $\Gamma\simeq H$. In terms of timescales $t=1/\Gamma$, this is $t\simeq H^{-1}$.</li>
+</ul>
+<p>For scattering on particles of number density $n$ with cross-section $\sigma$, moving at speed $v$, the rate is $\Gamma=n\sigma v$ and the mean free path is $\ell_{\rm mfp}=1/(n\sigma)$.</p>
+<h2 id="self-test">Self-test</h2>
+<details class="qa"><summary><span>Expand $1/\sqrt{1-\beta^2}$ to second order in $\beta$.</span></summary><div class="in"><p>Use $(1+x)^n\approx1+nx$ with $x=-\beta^2$ and $n=-1/2$: the result is $1+\beta^2/2$. There is no first-order term.</p></div></details>
+<details class="qa"><summary><span>Show that the peak of $x^3/(e^x-1)$ satisfies $3(1-e^{-x})=x$.</span></summary><div class="in"><p>Set the derivative to zero: $\dfrac{3x^2(e^x-1)-x^3e^x}{(e^x-1)^2}=0\Rightarrow 3(e^x-1)=xe^x$. Divide by $e^x$. The non-zero root is $x\approx2.821$, which is Wien's displacement law in frequency form.</p></div></details>
+<details class="qa"><summary><span>If $\mathbf v=-\nabla\psi$, what are $\nabla\times\mathbf v$ and $\nabla\cdot\mathbf v$?</span></summary><div class="in"><p>The curl is zero, and the divergence is $-\nabla^2\psi$.</p></div></details><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="index.html"><small>← Previous</small>Home</a><a href="p2-linear-algebra.html"><small>Next →</small>Linear algebra</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#how-to-read-the-notation">How to read the notation</a><a class="h2" href="#powers-exponentials-and-logarithms">Powers, exponentials and logarithms</a><a class="h2" href="#differentiation">Differentiation</a><a class="h2" href="#taylor-series-and-small-parameter-expansions">Taylor series and small-parameter expansions</a><a class="h2" href="#integration">Integration</a><a class="h2" href="#integrals-over-the-sphere">Integrals over the sphere</a><a class="h2" href="#vector-calculus">Vector calculus</a><a class="h2" href="#complex-numbers">Complex numbers</a><a class="h2" href="#differential-equations">Differential equations</a><a class="h2" href="#order-of-magnitude-reasoning-rates-and-timescales">Order-of-magnitude reasoning: rates and timescales</a><a class="h2" href="#self-test">Self-test</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics &amp; cosmology toolkit · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="p5-physics-cosmology" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track class="on"><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Prerequisite 5 of 6</div><h1>Physics & cosmology toolkit</h1><p class="lede">Units, constants, thermal physics, Doppler shifts, FRW and Friedmann</p><p>This page collects the physics that the lectures assume: units, a little thermal and atomic physics, and the expanding universe.</p>
+<h2 id="constants-and-units">Constants and units</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$c$</td>
+<td>speed of light</td>
+<td>$2.998\times10^8$ m s⁻¹</td>
+</tr>
+<tr>
+<td>$h,\ \hbar=h/2\pi$</td>
+<td>Planck constant</td>
+<td>$6.626\times10^{-34}$ J s</td>
+</tr>
+<tr>
+<td>$k$ or $k_B$</td>
+<td>Boltzmann constant</td>
+<td>$1.381\times10^{-23}$ J K⁻¹ $=8.617\times10^{-5}$ eV K⁻¹</td>
+</tr>
+<tr>
+<td>$G$</td>
+<td>gravitational constant</td>
+<td>$6.674\times10^{-11}$ m³ kg⁻¹ s⁻²</td>
+</tr>
+<tr>
+<td>$m_e$</td>
+<td>electron mass</td>
+<td>$9.109\times10^{-31}$ kg; $m_ec^2=511$ keV</td>
+</tr>
+<tr>
+<td>$m_p$</td>
+<td>proton mass</td>
+<td>$1.673\times10^{-27}$ kg; $m_pc^2=938$ MeV</td>
+</tr>
+<tr>
+<td>$\sigma_T$</td>
+<td>Thomson cross-section</td>
+<td>$6.652\times10^{-29}$ m²</td>
+</tr>
+<tr>
+<td>eV</td>
+<td>electronvolt</td>
+<td>$1.602\times10^{-19}$ J, equivalent to $11\,605$ K</td>
+</tr>
+<tr>
+<td>Jy</td>
+<td>jansky</td>
+<td>$10^{-26}$ W m⁻² Hz⁻¹</td>
+</tr>
+<tr>
+<td>pc</td>
+<td>parsec</td>
+<td>$3.086\times10^{16}$ m $=3.26$ light-years</td>
+</tr>
+<tr>
+<td>$M_\odot$</td>
+<td>solar mass</td>
+<td>$1.989\times10^{30}$ kg</td>
+</tr>
+<tr>
+<td>$T_0$</td>
+<td>CMB temperature today</td>
+<td>$2.7255$ K</td>
+</tr>
+</tbody>
+</table>
+<div class="box ex"><div class="lab">Worked example · Converting temperature to frequency</div><p>For the CMB today, $kT_0/h=1.381\times10^{-23}\times2.7255/6.626\times10^{-34}\approx56.8$ GHz. So the dimensionless frequency is $x=h\nu/kT_0=\nu/56.8$ GHz. The SZ null at 217 GHz is $x=3.83$.</p></div>
+<h2 id="light-wavelength-frequency-energy">Light: wavelength, frequency, energy</h2>
+<p>$$c=\lambda\nu,\qquad E=h\nu,\qquad p=E/c,$$
+with $\lambda$ the wavelength, $\nu$ the frequency, $E$ the photon energy and $p$ its momentum. A telescope of diameter $D$ cannot resolve angles much finer than the diffraction limit $\theta\approx\lambda/D$ (in radians).</p>
+<h2 id="thermal-equilibrium">Thermal equilibrium</h2>
+<p>In equilibrium at temperature $T$, the mean number of particles in a state of energy $E$ is
+$$n(E)=\frac{1}{e^{(E-\mu)/kT}\mp1},$$
+with $-$ for bosons (Bose–Einstein, e.g. photons) and $+$ for fermions (Fermi–Dirac, e.g. electrons). Here $\mu$ is the <strong>chemical potential</strong>, the energy cost of adding a particle. For photons that can be freely created and destroyed, $\mu=0$, and $n$ becomes the Planck occupation number.</p>
+<p>For non-relativistic particles at low density the $\mp1$ is negligible and the number density is
+$$n=g\left(\frac{mkT}{2\pi\hbar^2}\right)^{3/2}e^{-(mc^2-\mu)/kT},$$
+where $g$ counts internal states (spin) and $m$ is the particle mass. The exponential <strong>Boltzmann factor</strong> is what makes recombination so sensitive to temperature.</p>
+<h2 id="atomic-physics-of-hydrogen">Atomic physics of hydrogen</h2>
+<p>The bound levels of hydrogen have energies $E_n=-13.6\ \mathrm{eV}/n^2$, where $n=1,2,3,\dots$ is the principal quantum number.</p>
+<ul>
+<li>Ionising from the ground state takes $13.6$ eV.</li>
+<li>The <strong>Lyman-α</strong> transition $2p\to1s$ emits a $10.2$ eV photon (121.6 nm).</li>
+<li>The $2s\to1s$ transition is forbidden for single photons by angular momentum conservation. It proceeds by <strong>two-photon</strong> emission at a slow rate of about $8.2$ s⁻¹.</li>
+</ul>
+<h2 id="scattering">Scattering</h2>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>When</th>
+<th>Energy exchange</th>
+<th>Cross-section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thomson</td>
+<td>$h\nu\ll m_ec^2$, free electron</td>
+<td>negligible (elastic)</td>
+<td>$\sigma_T$, independent of frequency</td>
+</tr>
+<tr>
+<td>Compton</td>
+<td>electron recoil matters</td>
+<td>photon loses energy to a slow electron</td>
+<td>Klein–Nishina at high energy</td>
+</tr>
+<tr>
+<td>Inverse Compton</td>
+<td>fast or hot electron</td>
+<td>photon gains energy</td>
+<td>as above, in the electron frame</td>
+</tr>
+<tr>
+<td>Rayleigh</td>
+<td>photon scatters off a neutral atom, below resonance</td>
+<td>negligible</td>
+<td>$\propto\nu^4$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="doppler-shift">Doppler shift</h2>
+<p>A source moving with speed $v=\beta c$, observed at angle $\theta$ to its velocity, is shifted by
+$$\nu_{\rm obs}=\frac{\nu_{\rm em}}{\gamma(1-\beta\cos\theta)},\qquad\gamma=\frac1{\sqrt{1-\beta^2}} .$$
+$\gamma$ is the Lorentz factor. For $\beta\ll1$ this reduces to $\Delta\nu/\nu\approx\beta\cos\theta$.</p>
+<h2 id="the-expanding-universe">The expanding universe</h2>
+<div class="box def"><div class="lab">Definition · Scale factor and redshift</div><p>The <strong>scale factor</strong> $a(t)$ multiplies all cosmological distances, normalised to $a=1$ today. <strong>Comoving</strong> coordinates stay fixed with the expansion. Light emitted at scale factor $a$ is observed with its wavelength stretched by $1/a$, which defines the <strong>redshift</strong> $z$:
+$$1+z=\frac{\lambda_{\rm obs}}{\lambda_{\rm em}}=\frac1a .$$</p></div>
+<p>The expansion obeys the <strong>Friedmann equations</strong>:
+$$H^2\equiv\left(\frac{\dot a}a\right)^2=\frac{8\pi G}3\rho-\frac{Kc^2}{a^2}+\frac\Lambda3,\qquad\frac{\ddot a}a=-\frac{4\pi G}3\left(\rho+\frac{3p}{c^2}\right)+\frac\Lambda3 .$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$H$</td>
+<td>Hubble parameter; its value today is $H_0=100\,h$ km s⁻¹ Mpc⁻¹ (this $h\approx0.68$ is not Planck's constant)</td>
+</tr>
+<tr>
+<td>$\rho$</td>
+<td>mass density of matter plus radiation</td>
+</tr>
+<tr>
+<td>$p$</td>
+<td>pressure</td>
+</tr>
+<tr>
+<td>$K$</td>
+<td>spatial curvature constant (0 for a flat universe)</td>
+</tr>
+<tr>
+<td>$\Lambda$</td>
+<td>cosmological constant</td>
+</tr>
+</tbody>
+</table>
+<p>Each component dilutes differently, which decides who dominates when:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Equation of state</th>
+<th>Density scales as</th>
+<th>$a(t)$ when dominant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Radiation</td>
+<td>$p=\rho c^2/3$</td>
+<td>$a^{-4}$</td>
+<td>$t^{1/2}$</td>
+</tr>
+<tr>
+<td>Matter</td>
+<td>$p\approx0$</td>
+<td>$a^{-3}$</td>
+<td>$t^{2/3}$</td>
+</tr>
+<tr>
+<td>Cosmological constant</td>
+<td>$p=-\rho c^2$</td>
+<td>$a^0$</td>
+<td>$\exp(\sqrt{\Lambda/3}\,t)$</td>
+</tr>
+</tbody>
+</table>
+<p>In terms of density parameters $\Omega_i$ (today's density divided by the critical density $\rho_{\rm crit}=3H_0^2/8\pi G$):
+$$H(z)=H_0\sqrt{\Omega_r(1+z)^4+\Omega_m(1+z)^3+\Omega_K(1+z)^2+\Omega_\Lambda}.$$</p>
+<details class="deriv"><summary>Derivation: Why radiation gets an extra power of a</summary><div class="in"><p>The number density of photons falls as $a^{-3}$, simply because volume grows as $a^3$. In addition each photon's wavelength is stretched, so its energy $h\nu$ falls as $a^{-1}$. Energy density is the product: $\rho_r\propto a^{-4}$. Because a blackbody has $\rho_r\propto T^4$, this implies $T\propto1/a$, i.e. $T(z)=T_0(1+z)$.</p></div></details>
+<h2 id="distances-times-and-horizons">Distances, times and horizons</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comoving distance</td>
+<td>$\chi=c\displaystyle\int_0^z\frac{dz'}{H(z')}$</td>
+<td>present-day separation to an object at redshift $z$</td>
+</tr>
+<tr>
+<td>Angular diameter distance</td>
+<td>$D_A=\chi/(1+z)$ (flat)</td>
+<td>physical size $\div$ observed angle</td>
+</tr>
+<tr>
+<td>Luminosity distance</td>
+<td>$D_L=(1+z)^2D_A$</td>
+<td>defines flux $=L/4\pi D_L^2$</td>
+</tr>
+<tr>
+<td>Conformal time</td>
+<td>$\eta=\displaystyle\int_0^t\frac{dt'}{a(t')}$</td>
+<td>$c\eta$ is the comoving distance light could have travelled: the particle horizon</td>
+</tr>
+<tr>
+<td>Sound horizon</td>
+<td>$r_s=\displaystyle\int_0^{t_*}\frac{c_s\,dt}{a}$</td>
+<td>comoving distance a sound wave travelled by time $t_*$</td>
+</tr>
+</tbody>
+</table>
+<div class="box ex"><div class="lab">Worked example · Matter–radiation equality</div><p>Equality is when $\Omega_r(1+z)^4=\Omega_m(1+z)^3$, so $1+z_{\rm eq}=\Omega_m/\Omega_r$. With $\Omega_mh^2\approx0.128$ and $\Omega_rh^2\approx4.17\times10^{-5}$ (photons plus three massless neutrino species), $z_{\rm eq}\approx3070$.</p></div>
+<h2 id="perturbations-in-one-paragraph">Perturbations in one paragraph</h2>
+<p>Write the density as $\rho(\mathbf x,t)=\bar\rho(t)[1+\delta(\mathbf x,t)]$, where $\bar\rho$ is the mean and $\delta$ the fractional <strong>density contrast</strong>. Overdensities create gravitational potential wells $\Phi&lt;0$ through Poisson's equation. While $\lvert\delta\rvert\ll1$ the equations are linear, so each Fourier mode evolves independently. In a matter-dominated universe $\delta\propto a$ and $\Phi$ stays constant; once dark energy takes over, growth slows and $\Phi$ decays. These two facts explain the integrated Sachs–Wolfe effect.</p>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Friedmann and redshift scaling: <a href="03-thermal-spectrum-1.html">L3</a>, <a href="04-thermal-spectrum-2.html">L4</a>. Horizons and inflation: <a href="05-temperature-anisotropies-1.html">L5</a>. Potentials and sound horizon: <a href="06-temperature-anisotropies-2.html">L6</a>, <a href="07-temperature-anisotropies-3.html">L7</a>. Distances: <a href="12-gravitational-lensing.html">L12</a>, <a href="14-sz-effect-2.html">L14</a>.</p></div>
+<h2 id="self-test">Self-test</h2>
+<details class="qa"><summary><span>What was the CMB temperature at $z=1090$?</span></summary><div class="in"><p>$T=2.7255\times1091\approx2970$ K.</p></div></details>
+<details class="qa"><summary><span>Why is $kT$ at recombination (about 0.26 eV) so much smaller than 13.6 eV?</span></summary><div class="in"><p>There are about $2\times10^9$ photons per baryon. Even when only a tiny fraction of photons, far out in the Wien tail, has energy above 13.6 eV, there are still enough of them to keep hydrogen ionised.</p></div></details>
+<details class="qa"><summary><span>If all lengths double, by what factor do the matter and radiation densities change?</span></summary><div class="in"><p>Matter by $1/8$, radiation by $1/16$.</p></div></details><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="p4-fourier-harmonics.html"><small>← Previous</small>Fourier analysis & spherical harmonics</a><a href="p6-derivations.html"><small>Next →</small>Derivations workbook</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#constants-and-units">Constants and units</a><a class="h2" href="#light-wavelength-frequency-energy">Light: wavelength, frequency, energy</a><a class="h2" href="#thermal-equilibrium">Thermal equilibrium</a><a class="h2" href="#atomic-physics-of-hydrogen">Atomic physics of hydrogen</a><a class="h2" href="#scattering">Scattering</a><a class="h2" href="#doppler-shift">Doppler shift</a><a class="h2" href="#the-expanding-universe">The expanding universe</a><a class="h2" href="#distances-times-and-horizons">Distances, times and horizons</a><a class="h2" href="#perturbations-in-one-paragraph">Perturbations in one paragraph</a><a class="h2" href="#self-test">Self-test</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

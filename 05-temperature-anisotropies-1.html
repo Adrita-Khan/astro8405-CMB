@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature anisotropies I: power spectrum · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="05-temperature-anisotropies-1" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track class="on"><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 5 of 14</div><h1>Temperature anisotropies I: power spectrum</h1><p class="lede">Horizon problem, inflation, dipole, spherical harmonics, cosmic variance</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>state the horizon and flatness problems and explain how inflation solves them</li>
+<li>derive the kinematic dipole</li>
+<li>decompose a sky map into spherical harmonics and define the angular power spectrum</li>
+<li>relate $C_\ell$ to the angular correlation function</li>
+<li>calculate cosmic variance and include sky coverage and noise</li>
+</ul></div>
+<h2 id="the-horizon-problem">The horizon problem</h2>
+<p>Point a telescope in two opposite directions and you measure the same temperature to one part in $10^5$. Yet in a universe containing only radiation and matter since the Big Bang, the distance light could have travelled by $z\approx1090$ (the <strong>particle horizon</strong>) subtends only
+$$\theta_H\approx1.7^\circ$$
+on the sky today. The CMB sky therefore consists of roughly $10^4$ patches that could never have been in causal contact. How do they know to have the same temperature?</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/05/05.webp" alt="The horizon problem: opposite sides of the CMB sky had no time to communicate."><figcaption>The horizon problem: opposite sides of the CMB sky had no time to communicate. <span>· Lecture 5, slide 5</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/05/08.webp" alt="The size of a causally connected patch at last scattering."><figcaption>The size of a causally connected patch at last scattering. <span>· Lecture 5, slide 8</span></figcaption></figure></div>
+<h2 id="a-cosmology-recap">A cosmology recap</h2>
+<p>With $a(t)$ the scale factor, the Friedmann equations are
+$$\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{Kc^2}{a^2}+\frac\Lambda3,\qquad\frac{\ddot a}a=-\frac{4\pi G}3\left(\rho+\frac{3p}{c^2}\right)+\frac\Lambda3,$$
+with $\rho$ the density, $p$ the pressure, $K$ the curvature constant and $\Lambda$ the cosmological constant. Two derived quantities recur:</p>
+<ul>
+<li>the <strong>comoving distance</strong> travelled by light between two redshifts, $\chi=c\displaystyle\int_{z_1}^{z_2}\frac{dz}{H(z)}$;</li>
+<li>the <strong>conformal time</strong> $\eta=\displaystyle\int\frac{dt}{a(t)}$ (written $\tau$ on the slides). In it, light rays move on straight 45° lines, which makes causality easy to draw.</li>
+</ul>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 6 gives the de Sitter solution as $a\propto\exp(\Lambda t/3)$. With $H=\sqrt{\Lambda/3}$ (as on the same line of the slide), it should read $a\propto\exp\!\big(\sqrt{\Lambda/3}\,t\big)$.</p></div>
+<h2 id="inflation">Inflation</h2>
+<p>Inflation proposes an early period of <strong>accelerated</strong> expansion, $\ddot a&gt;0$, close to exponential. From the second Friedmann equation this needs $p&lt;-\rho c^2/3$: strongly negative pressure.</p>
+<p><strong>It solves the horizon problem</strong> because a region small enough to reach equilibrium is stretched to far beyond the size of today's observable universe. Equivalently, the comoving Hubble radius $c/(aH)$ <em>shrinks</em> during inflation and grows afterwards.</p>
+<p><strong>It solves the flatness problem</strong> because the curvature term relative to the total is
+$$\lvert\Omega-1\rvert=\frac{\lvert K\rvert c^2}{(aH)^2}.$$
+In decelerating expansion $aH$ falls, so any deviation from flatness grows. During inflation $H$ is nearly constant while $a$ grows by $\gtrsim e^{60}$, so the deviation is suppressed by $\gtrsim e^{-120}$.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/05/10.webp" alt="Conformal diagram: inflation extends the past so that light cones from opposite sides of the sky overlap."><figcaption>Conformal diagram: inflation extends the past so that light cones from opposite sides of the sky overlap. <span>· Lecture 5, slide 10</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/05/12.webp" alt="Inflation drives the spatial geometry towards flatness."><figcaption>Inflation drives the spatial geometry towards flatness. <span>· Lecture 5, slide 12</span></figcaption></figure></div>
+<h2 id="the-inflaton-and-slow-roll">The inflaton and slow roll</h2>
+<p>The simplest model uses a scalar field $\phi$ (the <strong>inflaton</strong>) with potential energy $V(\phi)$. Its energy density and pressure are
+$$\rho_\phi=\tfrac12\dot\phi^2+V(\phi),\qquad p_\phi=\tfrac12\dot\phi^2-V(\phi)$$
+(in units with $c=\hbar=1$). If the field rolls slowly, $\dot\phi^2\ll V$, then $p_\phi\approx-\rho_\phi$, which is what inflation needs. Its equation of motion,
+$$\ddot\phi+3H\dot\phi+\frac{dV}{d\phi}=0,$$
+is that of a ball rolling down a slope, with the expansion term $3H\dot\phi$ acting as friction.</p>
+<figure class="fig"><img loading="lazy" src="slides/05/14.webp" alt="Slow-roll inflation: a field rolling down a shallow potential."><figcaption>Slow-roll inflation: a field rolling down a shallow potential. <span>· Lecture 5, slide 14</span></figcaption></figure>
+<h2 id="what-inflation-predicts">What inflation predicts</h2>
+<p>Quantum fluctuations of the inflaton are stretched to cosmological size and become the seeds of all structure. Generic predictions:</p>
+<ol>
+<li>A spatially <strong>flat</strong> universe.</li>
+<li><strong>Adiabatic</strong> perturbations: all species are compressed or rarefied together.</li>
+<li>Nearly <strong>Gaussian</strong> statistics.</li>
+<li>A nearly, but not exactly, <strong>scale-invariant</strong> spectrum, slightly stronger on large scales.</li>
+<li>Correlations on scales larger than the horizon at last scattering.</li>
+<li>A background of primordial <strong>gravitational waves</strong> (<a href="09-polarization-2.html">Lecture 9</a>).</li>
+</ol>
+<figure class="fig"><img loading="lazy" src="slides/05/16.webp" alt="Predictions of inflation that can be tested with the CMB."><figcaption>Predictions of inflation that can be tested with the CMB. <span>· Lecture 5, slide 16</span></figcaption></figure>
+<h2 id="levels-of-anisotropy">Levels of anisotropy</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Amplitude $\Delta T/T$</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monopole</td>
+<td>1</td>
+<td>the mean temperature, 2.7255 K</td>
+</tr>
+<tr>
+<td>Dipole</td>
+<td>$\sim10^{-3}$</td>
+<td>our motion relative to the CMB rest frame</td>
+</tr>
+<tr>
+<td>Higher multipoles</td>
+<td>$\sim10^{-5}$</td>
+<td>primordial perturbations</td>
+</tr>
+</tbody>
+</table>
+<p>The smallness of the $10^{-5}$ signal is itself evidence for <strong>dark matter</strong>. Perturbations grow roughly as $a$ during matter domination, a factor of $\sim10^3$ since last scattering. Baryons alone could only begin to grow after decoupling and would have reached $\sim10^{-2}$ today, far from the nonlinear galaxies we see. Dark matter does not couple to photons, so its perturbations started growing earlier without leaving a correspondingly large imprint on the temperature.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/05/19.webp" alt="Why the small size of the anisotropies requires dark matter."><figcaption>Why the small size of the anisotropies requires dark matter. <span>· Lecture 5, slide 19</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/05/22.webp" alt="COBE-DMR maps at successive levels of contrast: monopole, dipole, and primordial anisotropies."><figcaption>COBE-DMR maps at successive levels of contrast: monopole, dipole, and primordial anisotropies. <span>· Lecture 5, slide 22</span></figcaption></figure></div>
+<h2 id="the-kinematic-dipole">The kinematic dipole</h2>
+<p>The Solar System moves at about 370 km s⁻¹ ($\beta=v/c\approx1.23\times10^{-3}$) relative to the CMB. The Doppler effect makes the sky hotter ahead and colder behind:
+$$T(\theta)=\frac{T_0\sqrt{1-\beta^2}}{1-\beta\cos\theta}\approx T_0\left[1+\beta\cos\theta+\beta^2\!\left(\cos^2\theta-\tfrac12\right)\right].$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\theta$</td>
+<td>angle between the line of sight and our velocity</td>
+</tr>
+<tr>
+<td>$\beta$</td>
+<td>our speed in units of $c$</td>
+</tr>
+<tr>
+<td>$\beta\cos\theta$ term</td>
+<td>dipole, amplitude $\beta T_0\approx3.36$ mK</td>
+</tr>
+<tr>
+<td>$\beta^2$ term</td>
+<td>kinematic quadrupole (plus a tiny monopole shift), of order $\mu$K</td>
+</tr>
+</tbody>
+</table>
+<p>Motion has two further effects on the <em>smaller-scale</em> anisotropies: <strong>aberration</strong>, which squeezes the pattern towards the direction of motion, and <strong>modulation</strong>, which makes it slightly stronger ahead and weaker behind. Both have been detected by Planck. Derivation: <a href="p6-derivations.html#6-the-cmb-dipole-from-our-motion">workbook no. 6</a>.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/05/23.webp" alt="The CMB dipole."><figcaption>The CMB dipole. <span>· Lecture 5, slide 23</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/05/25.webp" alt="Aberration and modulation caused by our motion."><figcaption>Aberration and modulation caused by our motion. <span>· Lecture 5, slide 25</span></figcaption></figure></div>
+<h2 id="gaussian-random-fields">Gaussian random fields</h2>
+<p>The theory does not predict the map, only the probability distribution from which the map is drawn. If that distribution is Gaussian and statistically isotropic, it is completely described by one function: the two-point correlation function, or equivalently the angular power spectrum.</p>
+<figure class="fig"><img loading="lazy" src="slides/05/29.webp" alt="Gaussian random fields with different power spectra."><figcaption>Gaussian random fields with different power spectra. <span>· Lecture 5, slide 29</span></figcaption></figure>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>Read <a href="p3-statistics.html#random-fields-correlation-functions-and-power-spectra">Random fields, correlation functions and power spectra</a> for the definitions, and <a href="p4-fourier-harmonics.html#spherical-harmonics-functions-on-the-sky">Spherical harmonics</a> for the basis functions used next.</p></div>
+<h2 id="spherical-harmonic-decomposition">Spherical harmonic decomposition</h2>
+<p>Expand the fractional temperature fluctuation in spherical harmonics:
+$$\frac{\Delta T}{T}(\theta,\phi)=\sum_{\ell=0}^\infty\sum_{m=-\ell}^{\ell}a_{\ell m}Y_{\ell m}(\theta,\phi),\qquad a_{\ell m}=\int\frac{\Delta T}{T}(\theta,\phi)\,Y^*_{\ell m}\,d\Omega.$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\ell$</td>
+<td>multipole; sets the angular scale, $\theta\sim180^\circ/\ell$</td>
+</tr>
+<tr>
+<td>$m$</td>
+<td>orientation of the pattern, $-\ell\le m\le\ell$</td>
+</tr>
+<tr>
+<td>$Y_{\ell m}$</td>
+<td>spherical harmonic basis function</td>
+</tr>
+<tr>
+<td>$a_{\ell m}$</td>
+<td>amplitude of that pattern in this particular sky; a random number with zero mean</td>
+</tr>
+<tr>
+<td>$d\Omega$</td>
+<td>element of solid angle, $\sin\theta\,d\theta\,d\phi$</td>
+</tr>
+</tbody>
+</table>
+<div class="widget" data-widget="ylm"></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/05/32.webp" alt="Spherical harmonics of increasing multipole."><figcaption>Spherical harmonics of increasing multipole. <span>· Lecture 5, slide 32</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/05/34.webp" alt="Building up a CMB map by adding successive multipoles."><figcaption>Building up a CMB map by adding successive multipoles. <span>· Lecture 5, slide 34</span></figcaption></figure></div>
+<h2 id="the-angular-power-spectrum">The angular power spectrum</h2>
+<p>Statistical isotropy implies
+$$\boxed{\langle a_{\ell m}a^*_{\ell'm'}\rangle=C_\ell\,\delta_{\ell\ell'}\delta_{mm'}}$$
+$C_\ell$ is the expected variance of the amplitudes at multipole $\ell$. The Kronecker deltas say that different modes are uncorrelated. From our sky we form the estimator
+$$\hat C_\ell=\frac1{2\ell+1}\sum_{m=-\ell}^{\ell}\lvert a_{\ell m}\rvert^2,$$
+and usually plot $\mathcal D_\ell=\ell(\ell+1)C_\ell/2\pi$ in $\mu$K², the variance per logarithmic interval in $\ell$.</p>
+<figure class="fig"><img loading="lazy" src="slides/05/36.webp" alt="From the map to the angular power spectrum."><figcaption>From the map to the angular power spectrum. <span>· Lecture 5, slide 36</span></figcaption></figure>
+<h2 id="the-angular-correlation-function">The angular correlation function</h2>
+<p>The same information in real space:
+$$\xi(\theta)=\left\langle\frac{\Delta T}{T}(\hat{\mathbf n}_1)\frac{\Delta T}{T}(\hat{\mathbf n}_2)\right\rangle_{\hat{\mathbf n}_1\cdot\hat{\mathbf n}_2=\cos\theta}=\sum_\ell\frac{2\ell+1}{4\pi}C_\ell P_\ell(\cos\theta),$$
+where $P_\ell$ is a Legendre polynomial. The proof uses the addition theorem and is given <a href="p4-fourier-harmonics.html#from-c-ell-to-the-correlation-function-and-back">here</a>.</p>
+<figure class="fig"><img loading="lazy" src="slides/05/39.webp" alt="The relation between the correlation function and the power spectrum."><figcaption>The relation between the correlation function and the power spectrum. <span>· Lecture 5, slide 39</span></figcaption></figure>
+<div class="box ex"><div class="lab">Worked example · A sky with only a quadrupole</div><p>Suppose $C_2\neq0$ and every other $C_\ell=0$. Then
+$$\xi(\theta)=\frac{5}{4\pi}C_2\,P_2(\cos\theta)=\frac{5C_2}{8\pi}(3\cos^2\theta-1).$$
+Points $0^\circ$ or $180^\circ$ apart are positively correlated, points $90^\circ$ apart are anticorrelated, and the correlation vanishes at $\cos\theta=1/\sqrt3$, i.e. $\theta\approx54.7^\circ$.</p></div>
+<h2 id="cosmic-variance">Cosmic variance</h2>
+<p>At each $\ell$ there are only $2\ell+1$ independent amplitudes from which to estimate $C_\ell$. Even a perfect experiment therefore has a statistical error
+$$\boxed{\frac{\Delta C_\ell}{C_\ell}=\sqrt{\frac{2}{2\ell+1}}}$$</p>
+<table>
+<thead>
+<tr>
+<th>$\ell$</th>
+<th>2</th>
+<th>10</th>
+<th>100</th>
+<th>1000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent modes</td>
+<td>5</td>
+<td>21</td>
+<td>201</td>
+<td>2001</td>
+</tr>
+<tr>
+<td>Cosmic variance</td>
+<td>63%</td>
+<td>31%</td>
+<td>10%</td>
+<td>3.2%</td>
+</tr>
+</tbody>
+</table>
+<p>More precisely, $(2\ell+1)\hat C_\ell/C_\ell$ follows a $\chi^2$ distribution with $2\ell+1$ degrees of freedom (<a href="p6-derivations.html#5-cosmic-variance">derivation</a>), which is noticeably skewed at low $\ell$.</p>
+<div class="widget" data-widget="cosmicvar"></div>
+<h2 id="sample-variance-and-noise">Sample variance and noise</h2>
+<p>Real experiments see only a fraction $f_{\rm sky}$ of the sky and have noise with power spectrum $N_\ell$. Then
+$$\Delta C_\ell\approx\sqrt{\frac{2}{(2\ell+1)f_{\rm sky}}}\;(C_\ell+N_\ell).$$</p>
+<ul>
+<li>$f_{\rm sky}&lt;1$ reduces the number of usable modes (<strong>sample variance</strong>).</li>
+<li>$N_\ell$ adds variance, and it grows exponentially at high $\ell$ once corrected for the telescope beam.</li>
+<li>Large-scale science wants large $f_{\rm sky}$. Small-scale science wants low noise and a small beam.</li>
+</ul>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/05/43.webp" alt="Formal derivation of cosmic variance."><figcaption>Formal derivation of cosmic variance. <span>· Lecture 5, slide 43</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/05/45.webp" alt="Cosmic-variance limits on current CMB data."><figcaption>Cosmic-variance limits on current CMB data. <span>· Lecture 5, slide 45</span></figcaption></figure></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Inflation explains the uniformity and flatness of the universe, and supplies nearly scale-invariant, Gaussian, adiabatic seeds.</li>
+<li>The dipole ($10^{-3}$) is kinematic. Primordial anisotropies are $10^{-5}$.</li>
+<li>$\langle a_{\ell m}a^*_{\ell'm'}\rangle=C_\ell\delta_{\ell\ell'}\delta_{mm'}$ defines the angular power spectrum.</li>
+<li>We have one sky: $\Delta C_\ell/C_\ell=\sqrt{2/(2\ell+1)}$ is irreducible.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>Why can $C_\ell$ not depend on $m$?</span></summary><div class="in"><p>Rotating the coordinate system mixes the different $m$ at fixed $\ell$. If the statistics are the same in every orientation, all $m$ must have the same variance.</p></div></details>
+<details class="qa"><summary><span>An experiment observes 4% of the sky with negligible noise. By what factor is its error on $C_\ell$ larger than full-sky cosmic variance?</span></summary><div class="in"><p>The error scales as $1/\sqrt{f_{\rm sky}}$, so by a factor of 5.</p></div></details>
+<details class="qa"><summary><span>The measured quadrupole is lower than the $\Lambda$CDM prediction. Why is that hard to interpret?</span></summary><div class="in"><p>At $\ell=2$ cosmic variance is 63% and the sampling distribution is strongly skewed, so a low value is not very improbable even if the model is exactly right.</p></div></details><h2 id="all-46-slides-from-this-lecture">All 46 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/05/01.webp" alt="Lecture 5 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/05/02.webp" alt="Lecture 5 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/05/03.webp" alt="Lecture 5 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/05/04.webp" alt="Lecture 5 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/05/05.webp" alt="Lecture 5 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/05/06.webp" alt="Lecture 5 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/05/07.webp" alt="Lecture 5 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/05/08.webp" alt="Lecture 5 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/05/09.webp" alt="Lecture 5 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/05/10.webp" alt="Lecture 5 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/05/11.webp" alt="Lecture 5 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/05/12.webp" alt="Lecture 5 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/05/13.webp" alt="Lecture 5 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/05/14.webp" alt="Lecture 5 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/05/15.webp" alt="Lecture 5 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/05/16.webp" alt="Lecture 5 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/05/17.webp" alt="Lecture 5 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/05/18.webp" alt="Lecture 5 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/05/19.webp" alt="Lecture 5 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/05/20.webp" alt="Lecture 5 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/05/21.webp" alt="Lecture 5 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/05/22.webp" alt="Lecture 5 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/05/23.webp" alt="Lecture 5 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/05/24.webp" alt="Lecture 5 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/05/25.webp" alt="Lecture 5 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/05/26.webp" alt="Lecture 5 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/05/27.webp" alt="Lecture 5 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/05/28.webp" alt="Lecture 5 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/05/29.webp" alt="Lecture 5 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/05/30.webp" alt="Lecture 5 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/05/31.webp" alt="Lecture 5 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/05/32.webp" alt="Lecture 5 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/05/33.webp" alt="Lecture 5 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/05/34.webp" alt="Lecture 5 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/05/35.webp" alt="Lecture 5 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/05/36.webp" alt="Lecture 5 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/05/37.webp" alt="Lecture 5 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/05/38.webp" alt="Lecture 5 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/05/39.webp" alt="Lecture 5 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/05/40.webp" alt="Lecture 5 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/05/41.webp" alt="Lecture 5 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/05/42.webp" alt="Lecture 5 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/05/43.webp" alt="Lecture 5 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/05/44.webp" alt="Lecture 5 slide 44"><span>44</span></button><button aria-label="Slide 45"><img loading="lazy" src="slides/05/45.webp" alt="Lecture 5 slide 45"><span>45</span></button><button aria-label="Slide 46"><img loading="lazy" src="slides/05/46.webp" alt="Lecture 5 slide 46"><span>46</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="04-thermal-spectrum-2.html"><small>← Previous</small>Thermal spectrum II: recombination</a><a href="06-temperature-anisotropies-2.html"><small>Next →</small>Temperature anisotropies II: physical origin</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-horizon-problem">The horizon problem</a><a class="h2" href="#a-cosmology-recap">A cosmology recap</a><a class="h2" href="#inflation">Inflation</a><a class="h2" href="#the-inflaton-and-slow-roll">The inflaton and slow roll</a><a class="h2" href="#what-inflation-predicts">What inflation predicts</a><a class="h2" href="#levels-of-anisotropy">Levels of anisotropy</a><a class="h2" href="#the-kinematic-dipole">The kinematic dipole</a><a class="h2" href="#gaussian-random-fields">Gaussian random fields</a><a class="h2" href="#spherical-harmonic-decomposition">Spherical harmonic decomposition</a><a class="h2" href="#the-angular-power-spectrum">The angular power spectrum</a><a class="h2" href="#the-angular-correlation-function">The angular correlation function</a><a class="h2" href="#cosmic-variance">Cosmic variance</a><a class="h2" href="#sample-variance-and-noise">Sample variance and noise</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-46-slides-from-this-lecture">All 46 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map-making, anomalies &amp; non-Gaussianity · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="11-map-making-anomalies" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track class="on"><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 11 of 14</div><h1>Map-making, anomalies & non-Gaussianity</h1><p class="lede">Time-ordered data, scanning, destriping, a-posteriori statistics, f_NL</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>describe the chain from time-ordered data to maps to cosmological parameters</li>
+<li>write down and interpret the map-making equation</li>
+<li>explain atmospheric filtering, deglitching, scan strategies and destriping</li>
+<li>assess claims of CMB anomalies critically</li>
+<li>define $f_{\rm NL}$ and the bispectrum, and state what Planck found</li>
+</ul></div>
+<h2 id="the-analysis-chain">The analysis chain</h2>
+<p>A CMB experiment passes through a series of enormous compressions:
+$$\underbrace{\text{time-ordered data}}_{10^{10}\text{–}10^{12}\text{ samples}}\;\longrightarrow\;\underbrace{\text{maps}}_{10^6\text{–}10^8\text{ pixels}}\;\longrightarrow\;\underbrace{\text{power spectra}}_{\sim10^3\text{–}10^4\text{ numbers}}\;\longrightarrow\;\underbrace{\text{parameters}}_{\sim6}$$</p>
+<figure class="fig"><img loading="lazy" src="slides/11/03.webp" alt="From time-ordered data to cosmological parameters."><figcaption>From time-ordered data to cosmological parameters. <span>· Lecture 11, slide 3</span></figcaption></figure>
+<h2 id="the-map-making-equation">The map-making equation</h2>
+<p>Each sample $y_t$ recorded by a detector is the sky in the direction it was pointing, plus noise:
+$$\boxed{\mathbf y=A\mathbf x+\mathbf n}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Size</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbf y$</td>
+<td>$N_t$</td>
+<td>time-ordered data, one number per sample</td>
+</tr>
+<tr>
+<td>$\mathbf x$</td>
+<td>$N_{\rm pix}$</td>
+<td>the unknown sky map</td>
+</tr>
+<tr>
+<td>$A$</td>
+<td>$N_t\times N_{\rm pix}$</td>
+<td><strong>pointing matrix</strong>: $A_{tp}=1$ if sample $t$ looked at pixel $p$, else 0</td>
+</tr>
+<tr>
+<td>$\mathbf n$</td>
+<td>$N_t$</td>
+<td>noise, with covariance $N=\langle\mathbf n\mathbf n^T\rangle$</td>
+</tr>
+</tbody>
+</table>
+<p>The minimum-variance map is the generalised least-squares solution
+$$\hat{\mathbf x}=(A^TN^{-1}A)^{-1}A^TN^{-1}\mathbf y .$$
+Read it from right to left: $N^{-1}$ down-weights noisy data, $A^T$ drops each sample into its pixel, and $(A^TN^{-1}A)^{-1}$ divides by how well each pixel was observed. For white noise it reduces to <strong>averaging all samples that fell in each pixel</strong>.</p>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>A tiny example with explicit matrices is in <a href="p2-linear-algebra.html#matrices">Linear algebra: matrices</a>, and the solution is derived in <a href="p2-linear-algebra.html#least-squares">Least squares</a>. The same equation solved component separation in <a href="10-component-separation.html">Lecture 10</a>.</p></div>
+<figure class="fig"><img loading="lazy" src="slides/11/04.webp" alt="The map-making equation."><figcaption>The map-making equation. <span>· Lecture 11, slide 4</span></figcaption></figure>
+<h2 id="cleaning-the-time-ordered-data">Cleaning the time-ordered data</h2>
+<p><strong>Atmosphere.</strong> From the ground, fluctuations in water vapour produce signals orders of magnitude larger than the CMB anisotropies. Their noise power rises steeply at low frequency (“$1/f$ noise”), and they are strongly <strong>correlated between detectors</strong>, because all detectors look through nearly the same column of air. This allows removal by subtracting the common mode and by high-pass filtering in time.</p>
+<p><strong>Filtering is not free.</strong> Removing slow modes in time removes large angular scales on the sky, including real CMB signal. The effect is measured by passing simulated skies through the same pipeline, which gives a <strong>transfer function</strong> used to correct the power spectrum.</p>
+<p><strong>Glitches.</strong> Cosmic rays hitting a bolometer produce sharp spikes with decaying tails. They are detected, fitted or masked, and the affected samples are replaced or excluded.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/11/06.webp" alt="Atmospheric signal in time-ordered data."><figcaption>Atmospheric signal in time-ordered data. <span>· Lecture 11, slide 6</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/08.webp" alt="The effect of filtering the time-ordered data."><figcaption>The effect of filtering the time-ordered data. <span>· Lecture 11, slide 8</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/09.webp" alt="Cosmic-ray glitches and their removal."><figcaption>Cosmic-ray glitches and their removal. <span>· Lecture 11, slide 9</span></figcaption></figure></div>
+<h2 id="scan-strategies-and-destriping">Scan strategies and destriping</h2>
+<p>How the telescope moves across the sky determines how well systematic effects can be separated from signal. A good strategy <strong>revisits each pixel on many timescales and at many orientations</strong> (cross-linking). Planck spun at 1 rpm and swept great circles, WMAP combined spin and precession, and ground telescopes typically scan back and forth at constant elevation while the sky rotates.</p>
+<p>Low-frequency noise appears as a slowly drifting offset, and in a map it shows up as <strong>stripes</strong> along the scan direction. <strong>Destriping</strong> models the drift as a sequence of unknown constant offsets (baselines) and solves for them by demanding that different passes over the same pixel agree:
+$$\mathbf y=A\mathbf x+F\mathbf b+\mathbf n,$$
+where $\mathbf b$ is the vector of baseline amplitudes and $F$ assigns each sample to its baseline.</p>
+<div class="box ex"><div class="lab">Worked example · Why crossings determine the offsets</div><p>Scan 1 has unknown offset $b_1$ and scan 2 has $b_2$. Both cross the same pixel of true value $x$, recording $x+b_1=53$ and $x+b_2=47$. Subtracting removes the sky: $b_1-b_2=6$. Enough crossings determine all the offsets up to one overall constant, with no knowledge of the sky required.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/11/11.webp" alt="Planck&#x27;s all-sky scanning strategy."><figcaption>Planck's all-sky scanning strategy. <span>· Lecture 11, slide 11</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/13.webp" alt="Destriping removes correlated low-frequency noise from maps."><figcaption>Destriping removes correlated low-frequency noise from maps. <span>· Lecture 11, slide 13</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/15.webp" alt="The Planck maps after processing."><figcaption>The Planck maps after processing. <span>· Lecture 11, slide 15</span></figcaption></figure></div>
+<h2 id="anomalies">Anomalies</h2>
+<p>The standard model predicts a statistically isotropic, Gaussian sky. A handful of features have been claimed to violate that, mostly on large scales:</p>
+<ul>
+<li>a <strong>low quadrupole</strong> and a deficit of large-angle correlation;</li>
+<li>an apparent <strong>alignment</strong> of the quadrupole and octopole;</li>
+<li>a <strong>hemispherical asymmetry</strong> in fluctuation power;</li>
+<li>the <strong>Cold Spot</strong>, an unusually cold region in the southern Galactic sky;</li>
+<li>a parity asymmetry between even and odd multipoles.</li>
+</ul>
+<p>They appear in both WMAP and Planck, so they are unlikely to be simple instrumental errors. Their typical significance is $2$–$3\sigma$.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/11/18.webp" alt="Large-scale anomalies in the CMB."><figcaption>Large-scale anomalies in the CMB. <span>· Lecture 11, slide 18</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/19.webp" alt="The CMB Cold Spot."><figcaption>The CMB Cold Spot. <span>· Lecture 11, slide 19</span></figcaption></figure></div>
+<h2 id="how-to-think-about-an-anomaly">How to think about an anomaly</h2>
+<p>A map with millions of pixels contains a vast number of possible patterns. Some <em>will</em> look improbable. Stephen Hawking's initials can be found in the WMAP map. The relevant questions are:</p>
+<ol>
+<li>Was the statistic chosen <strong>before</strong> or <strong>after</strong> looking at the data? A posteriori statistics give misleadingly small p-values.</li>
+<li>How many other statistics would have been reported had they come out unusual? This is the <strong>look-elsewhere effect</strong>.</li>
+<li>Could foregrounds, masking or processing produce it?</li>
+<li>Is there a model that explains it <strong>and predicts something new</strong>, for example in polarisation?</li>
+</ol>
+<p>The claim of concentric low-variance rings, offered as evidence for conformal cyclic cosmology, is instructive: the rings turned out to be consistent with ordinary ΛCDM skies once simulations used the correct power spectrum.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/11/20.webp" alt="Patterns found after the fact: the initials SH in the WMAP map."><figcaption>Patterns found after the fact: the initials SH in the WMAP map. <span>· Lecture 11, slide 20</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/24.webp" alt="Claimed concentric rings and conformal cyclic cosmology."><figcaption>Claimed concentric rings and conformal cyclic cosmology. <span>· Lecture 11, slide 24</span></figcaption></figure></div>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>Work through the numerical example in <a href="p3-statistics.html#p-values-and-the-look-elsewhere-effect">p-values and the look-elsewhere effect</a>.</p></div>
+<h2 id="non-gaussianity">Non-Gaussianity</h2>
+<p>Some non-Gaussianity is guaranteed from <strong>late-time</strong> effects: lensing, SZ clusters, point sources and foregrounds. The interesting question is whether there is any <strong>primordial</strong> non-Gaussianity, because its size and shape discriminate between models of inflation.</p>
+<p>The standard <strong>local</strong> parameterisation adds a quadratic term to a Gaussian potential:
+$$\boxed{\Phi(\mathbf x)=\Phi_G(\mathbf x)+f_{\rm NL}\left[\Phi_G^2(\mathbf x)-\langle\Phi_G^2\rangle\right]}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\Phi$</td>
+<td>primordial gravitational potential (dimensionless here)</td>
+</tr>
+<tr>
+<td>$\Phi_G$</td>
+<td>an exactly Gaussian random field</td>
+</tr>
+<tr>
+<td>$f_{\rm NL}$</td>
+<td>dimensionless amplitude of the non-linear correction</td>
+</tr>
+<tr>
+<td>$-\langle\Phi_G^2\rangle$</td>
+<td>keeps the mean of $\Phi$ equal to zero</td>
+</tr>
+</tbody>
+</table>
+<p>Since $\Phi_G\sim10^{-5}$, even $f_{\rm NL}=10$ is a correction of only one part in $10^4$.</p>
+<div class="widget" data-widget="fnl"></div>
+<h2 id="the-bispectrum">The bispectrum</h2>
+<p>A Gaussian field has zero three-point function, so the lowest-order test is its Fourier transform, the <strong>bispectrum</strong>:
+$$\langle\Phi_{\mathbf k_1}\Phi_{\mathbf k_2}\Phi_{\mathbf k_3}\rangle=(2\pi)^3\delta_D(\mathbf k_1+\mathbf k_2+\mathbf k_3)\,B(k_1,k_2,k_3).$$
+The delta function says that the three wavevectors must form a <strong>closed triangle</strong>. For the local model
+$$B(k_1,k_2,k_3)=2f_{\rm NL}\left[P(k_1)P(k_2)+P(k_2)P(k_3)+P(k_3)P(k_1)\right],$$
+with $P$ the power spectrum of $\Phi_G$. Different physics makes the signal peak for different triangle shapes:</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Triangle</th>
+<th>Typical origin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>squeezed, $k_1\ll k_2\approx k_3$</td>
+<td>multiple fields during inflation</td>
+</tr>
+<tr>
+<td>Equilateral</td>
+<td>$k_1\approx k_2\approx k_3$</td>
+<td>non-standard kinetic terms, strong self-interactions</td>
+</tr>
+<tr>
+<td>Orthogonal</td>
+<td>constructed to be nearly uncorrelated with the other two</td>
+<td>certain higher-derivative models</td>
+</tr>
+</tbody>
+</table>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/11/30.webp" alt="Local primordial non-Gaussianity."><figcaption>Local primordial non-Gaussianity. <span>· Lecture 11, slide 30</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/11/32.webp" alt="More general forms of non-Gaussianity: the bispectrum and trispectrum."><figcaption>More general forms of non-Gaussianity: the bispectrum and trispectrum. <span>· Lecture 11, slide 32</span></figcaption></figure></div>
+<h2 id="what-planck-found">What Planck found</h2>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>$f_{\rm NL}$</th>
+<th>Significance of deviation from zero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>$2.7\pm5.8$</td>
+<td>$0.5\sigma$</td>
+</tr>
+<tr>
+<td>Equilateral</td>
+<td>$-42\pm75$</td>
+<td>$0.6\sigma$</td>
+</tr>
+<tr>
+<td>Orthogonal</td>
+<td>$-25\pm39$</td>
+<td>$0.6\sigma$</td>
+</tr>
+</tbody>
+</table>
+<p>(68% errors. Contamination from the known correlation between lensing and the ISW effect must be subtracted for some shapes; the exact central values depend on that treatment.) <strong>No primordial non-Gaussianity has been detected.</strong> The initial conditions are Gaussian to better than about one part in $10^3$–$10^4$, as simple single-field inflation predicts.</p>
+<figure class="fig"><img loading="lazy" src="slides/11/34.webp" alt="Planck constraints on primordial non-Gaussianity."><figcaption>Planck constraints on primordial non-Gaussianity. <span>· Lecture 11, slide 34</span></figcaption></figure>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Maps are least-squares solutions of $\mathbf y=A\mathbf x+\mathbf n$; filtering and destriping deal with correlated noise.</li>
+<li>Anomalies exist at $2$–$3\sigma$, but a posteriori selection makes their significance hard to assess.</li>
+<li>Primordial non-Gaussianity is searched for with the bispectrum. All measured $f_{\rm NL}$ are consistent with zero.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>Why does high-pass filtering the time stream remove large angular scales?</span></summary><div class="in"><p>A telescope scanning at speed $v$ converts an angular scale $\theta$ into a temporal frequency of about $v/\theta$. Large $\theta$ means low temporal frequency, which is what a high-pass filter removes.</p></div></details>
+<details class="qa"><summary><span>A feature has a local p-value of $10^{-4}$. The authors could have flagged any of about 1000 similar features. How impressed should you be?</span></summary><div class="in"><p>$1-(1-10^{-4})^{1000}\approx0.095$. A result this extreme somewhere would occur in about one sky in ten, so not very.</p></div></details>
+<details class="qa"><summary><span>Why is the power spectrum insensitive to $f_{\rm NL}$ at first order?</span></summary><div class="in"><p>The correction to the two-point function at first order in $f_{\rm NL}$ is proportional to a Gaussian three-point function, which is zero. The leading effect appears in the three-point function itself.</p></div></details><h2 id="all-36-slides-from-this-lecture">All 36 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/11/01.webp" alt="Lecture 11 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/11/02.webp" alt="Lecture 11 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/11/03.webp" alt="Lecture 11 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/11/04.webp" alt="Lecture 11 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/11/05.webp" alt="Lecture 11 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/11/06.webp" alt="Lecture 11 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/11/07.webp" alt="Lecture 11 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/11/08.webp" alt="Lecture 11 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/11/09.webp" alt="Lecture 11 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/11/10.webp" alt="Lecture 11 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/11/11.webp" alt="Lecture 11 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/11/12.webp" alt="Lecture 11 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/11/13.webp" alt="Lecture 11 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/11/14.webp" alt="Lecture 11 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/11/15.webp" alt="Lecture 11 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/11/16.webp" alt="Lecture 11 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/11/17.webp" alt="Lecture 11 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/11/18.webp" alt="Lecture 11 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/11/19.webp" alt="Lecture 11 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/11/20.webp" alt="Lecture 11 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/11/21.webp" alt="Lecture 11 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/11/22.webp" alt="Lecture 11 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/11/23.webp" alt="Lecture 11 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/11/24.webp" alt="Lecture 11 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/11/25.webp" alt="Lecture 11 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/11/26.webp" alt="Lecture 11 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/11/27.webp" alt="Lecture 11 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/11/28.webp" alt="Lecture 11 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/11/29.webp" alt="Lecture 11 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/11/30.webp" alt="Lecture 11 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/11/31.webp" alt="Lecture 11 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/11/32.webp" alt="Lecture 11 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/11/33.webp" alt="Lecture 11 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/11/34.webp" alt="Lecture 11 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/11/35.webp" alt="Lecture 11 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/11/36.webp" alt="Lecture 11 slide 36"><span>36</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="10-component-separation.html"><small>← Previous</small>Foregrounds & component separation</a><a href="12-gravitational-lensing.html"><small>Next →</small>Gravitational lensing of the CMB</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-analysis-chain">The analysis chain</a><a class="h2" href="#the-map-making-equation">The map-making equation</a><a class="h2" href="#cleaning-the-time-ordered-data">Cleaning the time-ordered data</a><a class="h2" href="#scan-strategies-and-destriping">Scan strategies and destriping</a><a class="h2" href="#anomalies">Anomalies</a><a class="h2" href="#how-to-think-about-an-anomaly">How to think about an anomaly</a><a class="h2" href="#non-gaussianity">Non-Gaussianity</a><a class="h2" href="#the-bispectrum">The bispectrum</a><a class="h2" href="#what-planck-found">What Planck found</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-36-slides-from-this-lecture">All 36 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

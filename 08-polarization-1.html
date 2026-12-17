@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polarisation I: E and B modes · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="08-polarization-1" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track class="on"><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 8 of 14</div><h1>Polarisation I: E and B modes</h1><p class="lede">Stokes Q/U, spin-2 fields, quadrupoles, EE spectrum, reionisation bump</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>explain why Thomson scattering of a quadrupole produces linear polarisation</li>
+<li>transform Q and U under rotations and construct E and B modes</li>
+<li>explain which physical sources can make E modes and which can make B modes</li>
+<li>sketch the EE, TE and BB spectra and explain their main features</li>
+<li>explain the reionisation bump</li>
+</ul></div>
+<h2 id="a-small-signal">A small signal</h2>
+<p>The CMB is partially linearly polarised, at the level of about 10% of the temperature anisotropies, so a few $\mu$K or less. It was first detected by the DASI interferometer in 2002, ten years after COBE found the temperature anisotropies.</p>
+<figure class="fig"><img loading="lazy" src="slides/08/04.webp" alt="The relative amplitude of CMB polarisation."><figcaption>The relative amplitude of CMB polarisation. <span>· Lecture 8, slide 4</span></figcaption></figure>
+<h2 id="describing-it-q-and-u">Describing it: Q and U</h2>
+<p>In a chosen coordinate system on the sky,</p>
+<ul>
+<li>$Q&gt;0$: more power polarised along the $x$ axis than along $y$; $Q&lt;0$: the reverse.</li>
+<li>$U&gt;0$: more power along the $+45^\circ$ diagonal; $U&lt;0$: along $-45^\circ$.</li>
+</ul>
+<p>The polarised amplitude and angle are
+$$P=\sqrt{Q^2+U^2},\qquad\psi=\tfrac12\arctan\frac UQ .$$</p>
+<p>The problem is that $Q$ and $U$ depend on the axes. Rotating the axes by $\alpha$ gives
+$$\begin{pmatrix}Q'\\U'\end{pmatrix}=\begin{pmatrix}\cos2\alpha&amp;\sin2\alpha\\-\sin2\alpha&amp;\cos2\alpha\end{pmatrix}\begin{pmatrix}Q\\U\end{pmatrix},\qquad\text{or}\qquad(Q\pm iU)'=e^{\mp2i\alpha}(Q\pm iU).$$
+A quantity that picks up $e^{\mp 2i\alpha}$ is a <strong>spin-2</strong> field. Derivation: <a href="p2-linear-algebra.html#rotations">Linear algebra: rotations</a>.</p>
+<div class="widget" data-widget="stokes"></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/06.webp" alt="The Stokes parameters Q and U."><figcaption>The Stokes parameters Q and U. <span>· Lecture 8, slide 6</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/08.webp" alt="How Q and U transform under a rotation of the coordinate axes."><figcaption>How Q and U transform under a rotation of the coordinate axes. <span>· Lecture 8, slide 8</span></figcaption></figure></div>
+<h2 id="e-and-b-modes">E and B modes</h2>
+<p>We want two quantities that do <strong>not</strong> depend on the choice of axes. Take a small flat patch and go to Fourier space. Each mode has a wavevector $\boldsymbol\ell$ at angle $\phi_{\boldsymbol\ell}$, and that direction provides a natural local axis. Measure the polarisation relative to it:
+$$\boxed{\begin{aligned}E(\boldsymbol\ell)&amp;=\phantom{-}Q(\boldsymbol\ell)\cos2\phi_{\boldsymbol\ell}+U(\boldsymbol\ell)\sin2\phi_{\boldsymbol\ell}\\ B(\boldsymbol\ell)&amp;=-Q(\boldsymbol\ell)\sin2\phi_{\boldsymbol\ell}+U(\boldsymbol\ell)\cos2\phi_{\boldsymbol\ell}\end{aligned}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\boldsymbol\ell$</td>
+<td>2D wavevector on the sky patch</td>
+</tr>
+<tr>
+<td>$\phi_{\boldsymbol\ell}$</td>
+<td>angle between $\boldsymbol\ell$ and the $x$ axis</td>
+</tr>
+<tr>
+<td>$Q(\boldsymbol\ell),\,U(\boldsymbol\ell)$</td>
+<td>Fourier transforms of the Q and U maps</td>
+</tr>
+<tr>
+<td>$E(\boldsymbol\ell)$</td>
+<td>polarisation <strong>parallel or perpendicular</strong> to the wavevector</td>
+</tr>
+<tr>
+<td>$B(\boldsymbol\ell)$</td>
+<td>polarisation at <strong>±45°</strong> to the wavevector</td>
+</tr>
+</tbody>
+</table>
+<p>The analogy is the Helmholtz decomposition of a vector field into a gradient part and a curl part. E modes form radial and tangential patterns around hot and cold spots, like an electric field around charges. B modes form pinwheel patterns with a handedness, like a magnetic field. Under a mirror reflection, E is unchanged and B flips sign: <strong>E is parity even, B is parity odd.</strong></p>
+<div class="widget" data-widget="eb"></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/10.webp" alt="E-mode and B-mode patterns."><figcaption>E-mode and B-mode patterns. <span>· Lecture 8, slide 10</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/11.webp" alt="The analogy with curl-free and divergence-free vector fields."><figcaption>The analogy with curl-free and divergence-free vector fields. <span>· Lecture 8, slide 11</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/13.webp" alt="E and B in Fourier space, relative to the wavevector."><figcaption>E and B in Fourier space, relative to the wavevector. <span>· Lecture 8, slide 13</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/15.webp" alt="Simulated E-mode and B-mode patterns (note the different amplitude scales)."><figcaption>Simulated E-mode and B-mode patterns (note the different amplitude scales). <span>· Lecture 8, slide 15</span></figcaption></figure></div>
+<h2 id="why-is-the-cmb-polarised-at-all">Why is the CMB polarised at all?</h2>
+<p>Thomson scattering through $90^\circ$ produces fully polarised light: an electron cannot radiate along the direction in which it oscillates. But an electron is illuminated from all sides.</p>
+<ul>
+<li>If the incoming light is <strong>isotropic</strong>, the contributions from all directions cancel.</li>
+<li>If it has a <strong>dipole</strong> (hot on one side, cold on the opposite side), they still cancel.</li>
+<li>If it has a <strong>quadrupole</strong> (hot from left and right, cold from top and bottom), one polarisation direction wins.</li>
+</ul>
+<p>$$\boxed{\text{Linear polarisation requires free electrons \emph{and} a local quadrupole in the incoming intensity.}}$$</p>
+<p>This creates a tension. Before recombination there are plenty of electrons, but frequent scattering destroys any quadrupole. After recombination quadrupoles grow freely, but there are no electrons. Polarisation is generated only in the short window <strong>during</strong> last scattering, which is why it is small and why the finite width of the <a href="04-thermal-spectrum-2.html#the-visibility-function">visibility function</a> matters. It gets a second chance at reionisation.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/18.webp" alt="Thomson scattering of a quadrupolar radiation field produces net linear polarisation."><figcaption>Thomson scattering of a quadrupolar radiation field produces net linear polarisation. <span>· Lecture 8, slide 18</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/20.webp" alt="An everyday analogue: scattered sunlight seen through a polarising filter."><figcaption>An everyday analogue: scattered sunlight seen through a polarising filter. <span>· Lecture 8, slide 20</span></figcaption></figure></div>
+<h2 id="where-the-quadrupole-comes-from">Where the quadrupole comes from</h2>
+<p>In the tight-coupling era the electron sees radiation from nearby fluid elements, Doppler shifted by their relative motion. A <strong>gradient in the fluid velocity</strong> across a mean free path gives the electron a quadrupole. Hence polarisation traces velocity gradients at last scattering.</p>
+<p>Perturbations come in three geometric types, labelled by the $m$ of the quadrupole they create about the wavevector:</p>
+<table>
+<thead>
+<tr>
+<th>Perturbation</th>
+<th>Quadrupole</th>
+<th>Physical source</th>
+<th>E modes?</th>
+<th>B modes?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scalar</strong></td>
+<td>$m=0$</td>
+<td>density perturbations, sound waves</td>
+<td>yes</td>
+<td><strong>no</strong> (at first order)</td>
+</tr>
+<tr>
+<td><strong>Vector</strong></td>
+<td>$m=\pm1$</td>
+<td>vortical flows; decay with expansion</td>
+<td>small</td>
+<td>yes, but expected to be negligible</td>
+</tr>
+<tr>
+<td><strong>Tensor</strong></td>
+<td>$m=\pm2$</td>
+<td>gravitational waves</td>
+<td>yes</td>
+<td><strong>yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A plane-wave density perturbation is symmetric about its wavevector and under mirror reflection, so it has no way to define a handedness. It therefore cannot produce B modes. That is why primordial B modes are such a clean target for gravitational waves.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/23.webp" alt="Velocity gradients in the fluid create a quadrupole at the scattering electron."><figcaption>Velocity gradients in the fluid create a quadrupole at the scattering electron. <span>· Lecture 8, slide 23</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/25.webp" alt="The quadrupolar temperature patterns that an electron can see."><figcaption>The quadrupolar temperature patterns that an electron can see. <span>· Lecture 8, slide 25</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/27.webp" alt="How a scalar (m = 0) quadrupole projects into a linear polarisation pattern."><figcaption>How a scalar (m = 0) quadrupole projects into a linear polarisation pattern. <span>· Lecture 8, slide 27</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/29.webp" alt="Scalar (m = 0), vector (m = ±1) and tensor (m = ±2) modes side by side."><figcaption>Scalar (m = 0), vector (m = ±1) and tensor (m = ±2) modes side by side. <span>· Lecture 8, slide 29</span></figcaption></figure></div>
+<h2 id="the-four-spectra">The four spectra</h2>
+<p>From $T$, $E$ and $B$ one can form six auto- and cross-spectra:
+$$\langle X_{\ell m}Y^*_{\ell'm'}\rangle=C_\ell^{XY}\delta_{\ell\ell'}\delta_{mm'},\qquad X,Y\in\{T,E,B\}.$$
+Because B is parity odd while T and E are parity even, <strong>TB and EB vanish</strong> if the underlying physics respects parity. Four spectra remain:</p>
+<table>
+<thead>
+<tr>
+<th>Spectrum</th>
+<th>Amplitude of $\mathcal D_\ell$ (order of magnitude)</th>
+<th>Main information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TT</td>
+<td>up to $\sim6000\ \mu$K²</td>
+<td>density perturbations, all six parameters</td>
+</tr>
+<tr>
+<td>TE</td>
+<td>up to $\sim100\ \mu$K², either sign</td>
+<td>consistency of the acoustic picture; adiabatic initial conditions</td>
+</tr>
+<tr>
+<td>EE</td>
+<td>up to $\sim40\ \mu$K² at small scales</td>
+<td>velocities at last scattering; optical depth $\tau$ at large scales</td>
+</tr>
+<tr>
+<td>BB</td>
+<td>$\lesssim0.1\ \mu$K²</td>
+<td>lensing at small scales; primordial gravitational waves at large scales</td>
+</tr>
+</tbody>
+</table>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/31.webp" alt="Parity and the four non-vanishing power spectra."><figcaption>Parity and the four non-vanishing power spectra. <span>· Lecture 8, slide 31</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/32.webp" alt="Gravitational lensing converts E modes into B modes on small scales."><figcaption>Gravitational lensing converts E modes into B modes on small scales. <span>· Lecture 8, slide 32</span></figcaption></figure></div>
+<h2 id="the-shape-of-ee">The shape of EE</h2>
+<ul>
+<li><strong>The EE peaks fall at the TT troughs.</strong> Temperature mainly traces density, $\propto\cos(kr_s)$. Polarisation traces velocity gradients, $\propto\sin(kr_s)$. They are $90^\circ$ out of phase.</li>
+<li><strong>TE oscillates between positive and negative</strong>, because it is the product $\cos(kr_s)\sin(kr_s)\propto\sin(2kr_s)$.</li>
+<li><strong>EE peaks are sharper</strong> than TT peaks, since there is no large smooth contribution filling in the troughs.</li>
+<li><strong>EE falls off at low $\ell$</strong>, because large-wavelength modes have small velocity gradients across a mean free path, except for the reionisation bump.</li>
+</ul>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/36.webp" alt="TT, TE and EE spectra and their relative phases."><figcaption>TT, TE and EE spectra and their relative phases. <span>· Lecture 8, slide 36</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/39.webp" alt="DASI: the first detection of CMB polarisation, in 2002."><figcaption>DASI: the first detection of CMB polarisation, in 2002. <span>· Lecture 8, slide 39</span></figcaption></figure></div>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>The phase relation is the elementary fact that velocity is the time derivative of displacement in a <a href="p1-mathematics.html#differential-equations">harmonic oscillator</a>.</p></div>
+<h2 id="the-reionisation-bump">The reionisation bump</h2>
+<p>At $z\sim6$–$10$ there are free electrons again, and by then each electron sees a substantial CMB quadrupole, because the horizon has grown. Scattering generates new polarisation on the scale of the horizon at that time, which is very large on today's sky: $\ell\lesssim10$.</p>
+<p>The amount of new polarised signal is proportional to the fraction of photons scattered, so
+$$C_\ell^{EE}\propto\tau^2,\qquad C_\ell^{TE}\propto\tau\qquad(\ell\lesssim10).$$
+EE is quadratic (polarisation × polarisation) and TE is linear (only one factor was produced by reionisation). This bump is how $\tau=0.054$ is measured, which in turn breaks the $A_se^{-2\tau}$ degeneracy of <a href="07-temperature-anisotropies-3.html#optical-depth-from-reionisation">Lecture 7</a>.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/08/41.webp" alt="Reionisation generates large-angle polarisation."><figcaption>Reionisation generates large-angle polarisation. <span>· Lecture 8, slide 41</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/08/43.webp" alt="The reionisation bump in the EE spectrum for different optical depths."><figcaption>The reionisation bump in the EE spectrum for different optical depths. <span>· Lecture 8, slide 43</span></figcaption></figure></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Polarisation = Thomson scattering + a local quadrupole, generated during last scattering and again at reionisation.</li>
+<li>Q and U depend on the axes (spin 2); E and B do not.</li>
+<li>Scalar perturbations make only E at first order. Tensors make E and B. Lensing turns E into B.</li>
+<li>EE is out of phase with TT; the large-scale bump measures $\tau$.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>A Fourier mode has $\boldsymbol\ell$ along the $x$ axis and contains only $U$. Is it E or B?</span></summary><div class="in"><p>$\phi_{\boldsymbol\ell}=0$, so $E=Q=0$ and $B=U$. It is a pure B mode: polarisation at 45° to the wavevector.</p></div></details>
+<details class="qa"><summary><span>The same polarisation pattern is described by an observer whose axes are rotated by 45°. Do they measure different E and B?</span></summary><div class="in"><p>No. Their $Q$ and $U$ are different, but $\phi_{\boldsymbol\ell}$ has changed too, and the two changes cancel.</p></div></details>
+<details class="qa"><summary><span>Why can a dipole in the incoming radiation not polarise the scattered light?</span></summary><div class="in"><p>Polarisation depends on the difference between light arriving along one axis and along the perpendicular axis. In a dipole, the excess from the hot side is cancelled by the deficit from the cold side on the same axis, so the axis as a whole receives the average intensity.</p></div></details><h2 id="all-45-slides-from-this-lecture">All 45 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/08/01.webp" alt="Lecture 8 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/08/02.webp" alt="Lecture 8 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/08/03.webp" alt="Lecture 8 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/08/04.webp" alt="Lecture 8 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/08/05.webp" alt="Lecture 8 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/08/06.webp" alt="Lecture 8 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/08/07.webp" alt="Lecture 8 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/08/08.webp" alt="Lecture 8 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/08/09.webp" alt="Lecture 8 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/08/10.webp" alt="Lecture 8 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/08/11.webp" alt="Lecture 8 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/08/12.webp" alt="Lecture 8 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/08/13.webp" alt="Lecture 8 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/08/14.webp" alt="Lecture 8 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/08/15.webp" alt="Lecture 8 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/08/16.webp" alt="Lecture 8 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/08/17.webp" alt="Lecture 8 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/08/18.webp" alt="Lecture 8 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/08/19.webp" alt="Lecture 8 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/08/20.webp" alt="Lecture 8 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/08/21.webp" alt="Lecture 8 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/08/22.webp" alt="Lecture 8 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/08/23.webp" alt="Lecture 8 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/08/24.webp" alt="Lecture 8 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/08/25.webp" alt="Lecture 8 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/08/26.webp" alt="Lecture 8 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/08/27.webp" alt="Lecture 8 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/08/28.webp" alt="Lecture 8 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/08/29.webp" alt="Lecture 8 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/08/30.webp" alt="Lecture 8 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/08/31.webp" alt="Lecture 8 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/08/32.webp" alt="Lecture 8 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/08/33.webp" alt="Lecture 8 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/08/34.webp" alt="Lecture 8 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/08/35.webp" alt="Lecture 8 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/08/36.webp" alt="Lecture 8 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/08/37.webp" alt="Lecture 8 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/08/38.webp" alt="Lecture 8 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/08/39.webp" alt="Lecture 8 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/08/40.webp" alt="Lecture 8 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/08/41.webp" alt="Lecture 8 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/08/42.webp" alt="Lecture 8 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/08/43.webp" alt="Lecture 8 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/08/44.webp" alt="Lecture 8 slide 44"><span>44</span></button><button aria-label="Slide 45"><img loading="lazy" src="slides/08/45.webp" alt="Lecture 8 slide 45"><span>45</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="07-temperature-anisotropies-3.html"><small>← Previous</small>Temperature anisotropies III: cosmology</a><a href="09-polarization-2.html"><small>Next →</small>Polarisation II: gravitational waves</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#a-small-signal">A small signal</a><a class="h2" href="#describing-it-q-and-u">Describing it: Q and U</a><a class="h2" href="#e-and-b-modes">E and B modes</a><a class="h2" href="#why-is-the-cmb-polarised-at-all">Why is the CMB polarised at all?</a><a class="h2" href="#where-the-quadrupole-comes-from">Where the quadrupole comes from</a><a class="h2" href="#the-four-spectra">The four spectra</a><a class="h2" href="#the-shape-of-ee">The shape of EE</a><a class="h2" href="#the-reionisation-bump">The reionisation bump</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-45-slides-from-this-lecture">All 45 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

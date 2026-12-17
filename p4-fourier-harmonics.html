@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier analysis &amp; spherical harmonics · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="p4-fourier-harmonics" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track class="on"><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Prerequisite 4 of 6</div><h1>Fourier analysis & spherical harmonics</h1><p class="lede">Fourier series and transforms, power spectra, Legendre polynomials, Yₗₘ</p><p>The single most important plot in the subject has multipole $\ell$ on the horizontal axis and power on the vertical axis. This page explains what both mean, starting from a sine wave.</p>
+<h2 id="fourier-series-functions-on-a-circle">Fourier series: functions on a circle</h2>
+<p>Any reasonable periodic function $f(\phi)$ with period $2\pi$ can be written as a sum of waves:
+$$f(\phi)=\sum_{m=-\infty}^{\infty}c_m e^{im\phi},\qquad c_m=\frac1{2\pi}\int_0^{2\pi}f(\phi)e^{-im\phi}\,d\phi .$$
+- $m$ is an integer: the number of complete waves that fit around the circle.
+- $c_m$ is a complex coefficient: $\lvert c_m\rvert$ is how much of that wave is present and its phase says where the crests sit.</p>
+<p>The formula for $c_m$ works because the waves are orthogonal: $\frac1{2\pi}\int_0^{2\pi}e^{im\phi}e^{-im'\phi}d\phi=\delta_{mm'}$. Multiplying $f$ by $e^{-im\phi}$ and integrating kills every term except one.</p>
+<h2 id="fourier-transforms-functions-on-a-line-or-in-space">Fourier transforms: functions on a line or in space</h2>
+<p>On an infinite domain the integers become a continuous wavevector:
+$$f(\mathbf x)=\int\frac{d^3k}{(2\pi)^3}\,\tilde f(\mathbf k)\,e^{i\mathbf k\cdot\mathbf x},\qquad \tilde f(\mathbf k)=\int d^3x\,f(\mathbf x)\,e^{-i\mathbf k\cdot\mathbf x}.$$
+- $\mathbf k$ points along the direction the wave varies, and $k=2\pi/\lambda$ for wavelength $\lambda$.
+- Large $k$ means small scales. Small $k$ means large scales.</p>
+<p>Three properties do most of the work:</p>
+<ol>
+<li><strong>Derivatives become multiplication.</strong> $\nabla\to i\mathbf k$ and $\nabla^2\to-k^2$. Differential equations become algebraic, mode by mode.</li>
+<li><strong>Convolution becomes multiplication.</strong> Smoothing a map with a telescope beam multiplies its transform by the transform of the beam.</li>
+<li><strong>Parseval.</strong> $\int\lvert f\rvert^2d^3x=\int\frac{d^3k}{(2\pi)^3}\lvert\tilde f\rvert^2$: total variance is the sum of the variance in each mode.</li>
+</ol>
+<div class="box ex"><div class="lab">Worked example · Poisson's equation in one line</div><p>$\nabla^2\Phi=4\pi G\rho_m a^2\delta$ becomes $-k^2\Phi_{\mathbf k}=4\pi G\rho_ma^2\delta_{\mathbf k}$, so $\Phi_{\mathbf k}=-4\pi G\rho_ma^2\delta_{\mathbf k}/k^2$. The $1/k^2$ says the potential is much smoother than the density. (Here $a$ is the scale factor, $\rho_m$ the mean matter density and $\delta$ the fractional overdensity.)</p></div>
+<h2 id="the-power-spectrum">The power spectrum</h2>
+<p>For a statistically homogeneous and isotropic random field,
+$$\langle\tilde f(\mathbf k)\tilde f^*(\mathbf k')\rangle=(2\pi)^3\delta_D(\mathbf k-\mathbf k')\,P(k),$$
+where $\delta_D$ is the Dirac delta function and $P(k)$ is the <strong>power spectrum</strong>. The field variance is
+$$\langle f^2\rangle=\int\frac{d^3k}{(2\pi)^3}P(k)=\int_0^\infty\frac{dk}{k}\,\underbrace{\frac{k^3P(k)}{2\pi^2}}_{\equiv\,\mathcal P(k)}.$$</p>
+<div class="box def"><div class="lab">Definition · Dimensionless power spectrum</div><p>$\mathcal P(k)=k^3P(k)/2\pi^2$ is the contribution to the variance per logarithmic interval in $k$. If $\mathcal P(k)$ is constant, every decade of scale contributes equally. This is called a <strong>scale-invariant</strong> (Harrison–Zeldovich) spectrum.</p></div>
+<p>(Conventions for where the factors of $2\pi$ go differ between books and between slides. The physics is in $\mathcal P$.)</p>
+<h2 id="legendre-polynomials-functions-of-one-angle">Legendre polynomials: functions of one angle</h2>
+<p>On a sphere, a function that depends only on the polar angle $\theta$ is expanded in Legendre polynomials $P_\ell(\cos\theta)$. The first few are
+$$P_0(x)=1,\quad P_1(x)=x,\quad P_2(x)=\tfrac12(3x^2-1),\quad P_3(x)=\tfrac12(5x^3-3x).$$
+They are orthogonal on $[-1,1]$:
+$$\int_{-1}^1P_\ell(x)P_{\ell'}(x)\,dx=\frac{2}{2\ell+1}\delta_{\ell\ell'}.$$
+$P_\ell$ has $\ell$ zeros between the poles, so higher $\ell$ means finer structure.</p>
+<h2 id="spherical-harmonics-functions-on-the-sky">Spherical harmonics: functions on the sky</h2>
+<p>When the function also depends on the azimuth $\phi$, combine Legendre functions in $\theta$ with Fourier waves in $\phi$:
+$$Y_{\ell m}(\theta,\phi)=\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-m)!}{(\ell+m)!}}\;P_\ell^m(\cos\theta)\,e^{im\phi}.$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Name</th>
+<th>Range</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\ell$</td>
+<td>multipole (degree)</td>
+<td>$0,1,2,\dots$</td>
+<td>total number of nodal lines, hence angular scale $\sim180^\circ/\ell$</td>
+</tr>
+<tr>
+<td>$m$</td>
+<td>azimuthal number (order)</td>
+<td>$-\ell,\dots,\ell$</td>
+<td>how many of those lines run pole to pole ($\lvert m\rvert$); the other $\ell-\lvert m\rvert$ are circles of latitude</td>
+</tr>
+<tr>
+<td>$P_\ell^m$</td>
+<td>associated Legendre function</td>
+<td></td>
+<td>the $\theta$ dependence</td>
+</tr>
+<tr>
+<td>square-root prefactor</td>
+<td>normalisation</td>
+<td></td>
+<td>makes $\int Y_{\ell m}Y^*_{\ell'm'}d\Omega=\delta_{\ell\ell'}\delta_{mm'}$</td>
+</tr>
+</tbody>
+</table>
+<p>Play with the two integers until the table above feels obvious:</p>
+<div class="widget" data-widget="ylm"></div>
+<h2 id="expanding-a-cmb-map">Expanding a CMB map</h2>
+<p>Any temperature map can be written
+$$\frac{\Delta T}{T}(\hat{\mathbf n})=\sum_{\ell=0}^\infty\sum_{m=-\ell}^{\ell}a_{\ell m}Y_{\ell m}(\hat{\mathbf n}),\qquad a_{\ell m}=\int d\Omega\,\frac{\Delta T}{T}(\hat{\mathbf n})\,Y^*_{\ell m}(\hat{\mathbf n}).$$
+For a statistically isotropic sky
+$$\langle a_{\ell m}a^*_{\ell'm'}\rangle=C_\ell\,\delta_{\ell\ell'}\delta_{mm'},$$
+and $C_\ell$ is the <strong>angular power spectrum</strong>. It cannot depend on $m$, because $m$ changes when you rotate your coordinates and isotropy forbids a preferred frame. On our one sky we estimate it with
+$$\hat C_\ell=\frac1{2\ell+1}\sum_{m=-\ell}^\ell\lvert a_{\ell m}\rvert^2 .$$</p>
+<h2 id="from-c-ell-to-the-correlation-function-and-back">From $C_\ell$ to the correlation function and back</h2>
+<p>$$\xi(\theta)=\Big\langle\frac{\Delta T}{T}(\hat{\mathbf n}_1)\frac{\Delta T}{T}(\hat{\mathbf n}_2)\Big\rangle=\sum_\ell\frac{2\ell+1}{4\pi}C_\ell P_\ell(\cos\theta),$$
+where $\theta$ is the angle between the two directions.</p>
+<details class="deriv"><summary>Derivation: The correlation function from the addition theorem</summary><div class="in"><p>Insert the harmonic expansion twice (using the conjugate for the second factor, since the field is real):
+$$\xi=\sum_{\ell m}\sum_{\ell'm'}\langle a_{\ell m}a^*_{\ell'm'}\rangle Y_{\ell m}(\hat{\mathbf n}_1)Y^*_{\ell'm'}(\hat{\mathbf n}_2)=\sum_\ell C_\ell\sum_mY_{\ell m}(\hat{\mathbf n}_1)Y^*_{\ell m}(\hat{\mathbf n}_2).$$
+The <strong>addition theorem</strong> evaluates the inner sum:
+$$\sum_{m=-\ell}^\ell Y_{\ell m}(\hat{\mathbf n}_1)Y^*_{\ell m}(\hat{\mathbf n}_2)=\frac{2\ell+1}{4\pi}P_\ell(\hat{\mathbf n}_1\cdot\hat{\mathbf n}_2),$$
+which gives the result. The inverse follows from Legendre orthogonality: $C_\ell=2\pi\int_{-1}^1\xi(\theta)P_\ell(\cos\theta)\,d\cos\theta$.</p></div></details>
+<h2 id="why-plots-show-1-c-2">Why plots show ℓ(ℓ+1)C_ℓ/2π</h2>
+<p>The variance of the map is $\xi(0)=\sum_\ell\frac{2\ell+1}{4\pi}C_\ell$. For large $\ell$, turning the sum into an integral gives
+$$\xi(0)\approx\int\frac{\ell(\ell+1)C_\ell}{2\pi}\,d\ln\ell .$$
+So $\mathcal D_\ell\equiv\ell(\ell+1)C_\ell/2\pi$ is the angular analogue of $\mathcal P(k)$: <strong>variance per logarithmic interval in $\ell$</strong>. A scale-invariant primordial spectrum gives a flat $\mathcal D_\ell$ on large scales.</p>
+<h2 id="the-flat-sky-limit">The flat-sky limit</h2>
+<p>On a patch a few degrees across, the sphere is nearly a plane and spherical harmonics reduce to 2D Fourier modes:
+$$T(\boldsymbol\theta)=\int\frac{d^2\ell}{(2\pi)^2}\,\tilde T(\boldsymbol\ell)\,e^{i\boldsymbol\ell\cdot\boldsymbol\theta},$$
+where $\boldsymbol\theta$ is a 2D position on the patch and $\boldsymbol\ell$ a 2D wavevector with $\lvert\boldsymbol\ell\rvert\approx\ell$. Its polar angle $\phi_{\boldsymbol\ell}$ is what enters the E/B decomposition.</p>
+<h2 id="linking-k-to">Linking k to ℓ</h2>
+<p>A wave of comoving wavenumber $k$ on the last-scattering surface, at comoving distance $\chi_*$, appears at multipole
+$$\ell\approx k\chi_* .$$
+With $\chi_*\approx14\,000$ Mpc, a mode with $k=0.02\ \mathrm{Mpc}^{-1}$ shows up near $\ell\approx280$.</p>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Everything from <a href="05-temperature-anisotropies-1.html">Lecture 5</a> onwards: acoustic peaks (<a href="06-temperature-anisotropies-2.html">L6</a>, <a href="07-temperature-anisotropies-3.html">L7</a>), E and B modes (<a href="08-polarization-1.html">L8</a>), tensor spectra (<a href="09-polarization-2.html">L9</a>), bispectra (<a href="11-map-making-anomalies.html">L11</a>) and lensing reconstruction (<a href="12-gravitational-lensing.html">L12</a>).</p></div>
+<h2 id="self-test">Self-test</h2>
+<details class="qa"><summary><span>How many $a_{\ell m}$ are there for all $\ell\le\ell_{\max}$?</span></summary><div class="in"><p>$\sum_{\ell=0}^{\ell_{\max}}(2\ell+1)=(\ell_{\max}+1)^2$. For $\ell_{\max}=2500$ that is about 6.3 million.</p></div></details>
+<details class="qa"><summary><span>What angular scale does $\ell=200$ correspond to?</span></summary><div class="in"><p>Roughly $180^\circ/200\approx0.9^\circ$, about the scale of the first acoustic peak and twice the diameter of the full Moon.</p></div></details>
+<details class="qa"><summary><span>A telescope beam smooths the map. What happens to the measured $C_\ell$?</span></summary><div class="in"><p>Smoothing is a convolution, so in harmonic space each $a_{\ell m}$ is multiplied by the beam transfer function $b_\ell$, and $C_\ell\to b_\ell^2C_\ell$. Power at $\ell\gtrsim1/\theta_{\rm beam}$ is suppressed.</p></div></details><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="p3-statistics.html"><small>← Previous</small>Probability & statistics</a><a href="p5-physics-cosmology.html"><small>Next →</small>Physics & cosmology toolkit</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#fourier-series-functions-on-a-circle">Fourier series: functions on a circle</a><a class="h2" href="#fourier-transforms-functions-on-a-line-or-in-space">Fourier transforms: functions on a line or in space</a><a class="h2" href="#the-power-spectrum">The power spectrum</a><a class="h2" href="#legendre-polynomials-functions-of-one-angle">Legendre polynomials: functions of one angle</a><a class="h2" href="#spherical-harmonics-functions-on-the-sky">Spherical harmonics: functions on the sky</a><a class="h2" href="#expanding-a-cmb-map">Expanding a CMB map</a><a class="h2" href="#from-c-ell-to-the-correlation-function-and-back">From C_ell to the correlation function and back</a><a class="h2" href="#why-plots-show-1-c-2">Why plots show ℓ(ℓ+1)C_ℓ/2π</a><a class="h2" href="#the-flat-sky-limit">The flat-sky limit</a><a class="h2" href="#linking-k-to">Linking k to ℓ</a><a class="h2" href="#self-test">Self-test</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

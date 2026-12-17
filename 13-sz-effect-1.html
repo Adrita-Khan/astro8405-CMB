@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunyaev–Zeldovich effect I: physics · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="13-sz-effect-1" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track class="on"><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 13 of 14</div><h1>Sunyaev–Zeldovich effect I: physics</h1><p class="lede">Thermal, kinematic, relativistic, non-thermal and polarised SZ</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>explain the thermal SZ effect as inverse Compton scattering</li>
+<li>write the tSZ signal in intensity and temperature units and explain the null at 217 GHz</li>
+<li>distinguish the thermal, kinematic, relativistic, non-thermal and polarised SZ effects</li>
+<li>relate the kSZ effect to velocities and to the growth of structure</li>
+</ul></div>
+<h2 id="the-basic-physics">The basic physics</h2>
+<p>Galaxy clusters are filled with ionised gas at $10^7$–$10^8$ K (a few to 10 keV). A CMB photon crossing a massive cluster has roughly a 1% chance of scattering off one of the hot electrons. Because the electron is far more energetic than the photon, the photon on average <strong>gains</strong> energy, by
+$$\left\langle\frac{\Delta\nu}{\nu}\right\rangle\approx\frac{4kT_e}{m_ec^2}$$
+per scattering, where $T_e$ is the electron temperature and $m_ec^2=511$ keV. For a 5 keV cluster this is about 4%.</p>
+<p>Scattering conserves photon number. So the spectrum is <strong>shifted</strong>: photons are removed from low frequencies and added at high frequencies. This is the <strong>thermal Sunyaev–Zeldovich (tSZ) effect</strong>, proposed by Rashid Sunyaev and Yakov Zeldovich around 1970. It is a <a href="03-thermal-spectrum-1.html#y-type-distortions">$y$-type distortion</a>, localised in the direction of the cluster.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/13/05.webp" alt="Inverse Compton scattering of CMB photons by hot intracluster electrons."><figcaption>Inverse Compton scattering of CMB photons by hot intracluster electrons. <span>· Lecture 13, slide 5</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/13/07.webp" alt="The shift of the CMB spectrum produced by the thermal SZ effect."><figcaption>The shift of the CMB spectrum produced by the thermal SZ effect. <span>· Lecture 13, slide 7</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/13/10.webp" alt="The original papers by Sunyaev and Zeldovich."><figcaption>The original papers by Sunyaev and Zeldovich. <span>· Lecture 13, slide 10</span></figcaption></figure></div>
+<h2 id="the-thermal-sz-effect-quantitatively">The thermal SZ effect quantitatively</h2>
+<p>The amplitude is the <strong>Compton-$y$ parameter</strong>, the electron pressure integrated along the line of sight:
+$$\boxed{y=\frac{\sigma_T}{m_ec^2}\int n_e\,kT_e\,d\ell}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\sigma_T$</td>
+<td>Thomson cross-section, $6.65\times10^{-29}$ m²</td>
+</tr>
+<tr>
+<td>$m_ec^2$</td>
+<td>electron rest energy, 511 keV</td>
+</tr>
+<tr>
+<td>$n_e$</td>
+<td>electron number density</td>
+</tr>
+<tr>
+<td>$kT_e$</td>
+<td>electron thermal energy; $n_ekT_e=P_e$ is the electron pressure</td>
+</tr>
+<tr>
+<td>$d\ell$</td>
+<td>path length along the line of sight</td>
+</tr>
+</tbody>
+</table>
+<p>The observed signal is $y$ times a universal function of frequency. With $x=h\nu/kT_{\rm CMB}$ and $I_0=2(kT_{\rm CMB})^3/(hc)^2$:
+$$\frac{\Delta T}{T_{\rm CMB}}=y\,f(x),\qquad f(x)=x\frac{e^x+1}{e^x-1}-4,$$
+$$\Delta I_\nu=I_0\,y\,g(x),\qquad g(x)=\frac{x^4e^x}{(e^x-1)^2}f(x).$$</p>
+<table>
+<thead>
+<tr>
+<th>Frequency</th>
+<th>$x$</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\nu\ll57$ GHz</td>
+<td>$\ll1$</td>
+<td>decrement, $\Delta T/T\to-2y$</td>
+</tr>
+<tr>
+<td>150 GHz</td>
+<td>2.64</td>
+<td>decrement, $\Delta T/T\approx-0.95y$</td>
+</tr>
+<tr>
+<td><strong>217 GHz</strong></td>
+<td><strong>3.83</strong></td>
+<td><strong>null</strong>: no thermal signal</td>
+</tr>
+<tr>
+<td>270 GHz</td>
+<td>4.75</td>
+<td>increment, $\Delta T/T\approx+0.83y$</td>
+</tr>
+<tr>
+<td>$\nu\gg217$ GHz</td>
+<td>$\gg4$</td>
+<td>increment</td>
+</tr>
+</tbody>
+</table>
+<p>The derivation from the Kompaneets equation is <a href="p6-derivations.html#10-the-thermal-sz-spectral-shape">workbook no. 10</a>. This spectral shape, a shadow at low frequencies and a source at high frequencies, is unique and is how SZ clusters are identified.</p>
+<div class="widget" data-widget="sz"></div>
+<div class="box ex"><div class="lab">Worked example · How big is the signal from a rich cluster?</div><p>Take $n_e=10^{3}$ m⁻³ ($10^{-3}$ cm⁻³), $kT_e=8$ keV and a path of 1 Mpc $=3.09\times10^{22}$ m. Then
+$$y\approx\frac{8}{511}\times\underbrace{6.65\times10^{-29}\times10^3\times3.09\times10^{22}}_{\tau_e\approx2\times10^{-3}}\approx3\times10^{-5}.$$
+At 150 GHz this is $\Delta T\approx-0.95\times3\times10^{-5}\times2.7255$ K $\approx-80$ μK, comparable to the primary anisotropies. Dense cluster centres reach $y\sim$ a few $\times10^{-4}$ (Abell 2163 has $y_0\approx3.4\times10^{-4}$).</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/13/12.webp" alt="The thermal SZ effect in temperature and intensity units."><figcaption>The thermal SZ effect in temperature and intensity units. <span>· Lecture 13, slide 12</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/13/13.webp" alt="Measured SZ spectrum of Abell 2163, with the null near 218 GHz."><figcaption>Measured SZ spectrum of Abell 2163, with the null near 218 GHz. <span>· Lecture 13, slide 13</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/13/14.webp" alt="The scattering kernel: the distribution of frequency shifts in a single scattering."><figcaption>The scattering kernel: the distribution of frequency shifts in a single scattering. <span>· Lecture 13, slide 14</span></figcaption></figure></div>
+<h2 id="relativistic-corrections">Relativistic corrections</h2>
+<p>At $kT_e\gtrsim5$ keV, electron speeds are an appreciable fraction of $c$ and the non-relativistic Kompaneets equation is no longer accurate. The <strong>relativistic SZ (rSZ)</strong> corrections change the shape of $g(x)$: the decrement and the peak of the increment become smaller, the null moves to higher frequency, and a tail extends further to high frequencies. Because the size of the change depends on $T_e$, a sufficiently precise multi-frequency measurement gives the <strong>gas temperature from SZ data alone</strong>.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/13/16.webp" alt="Relativistic corrections to the SZ spectrum."><figcaption>Relativistic corrections to the SZ spectrum. <span>· Lecture 13, slide 16</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/13/18.webp" alt="Measurements of the relativistic SZ effect."><figcaption>Measurements of the relativistic SZ effect. <span>· Lecture 13, slide 18</span></figcaption></figure></div>
+<h2 id="the-kinematic-sz-effect">The kinematic SZ effect</h2>
+<p>If the cluster as a whole moves, its electrons impart an ordinary <strong>Doppler shift</strong> to the photons they scatter:
+$$\boxed{\frac{\Delta T}{T_{\rm CMB}}=-\tau_e\,\frac{v_{\rm pec}}{c}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\tau_e=\sigma_T\int n_e\,d\ell$</td>
+<td>optical depth of the cluster, typically $10^{-3}$–$10^{-2}$</td>
+</tr>
+<tr>
+<td>$v_{\rm pec}$</td>
+<td>line-of-sight <strong>peculiar velocity</strong> (velocity relative to the CMB rest frame), positive when receding</td>
+</tr>
+<tr>
+<td>minus sign</td>
+<td>a receding cluster appears colder</td>
+</tr>
+</tbody>
+</table>
+<p>Differences from the thermal effect:</p>
+<ul>
+<li>it is <strong>independent of electron temperature</strong>, so it traces gas density $\times$ velocity;</li>
+<li>it has the <strong>same spectrum as the primary CMB</strong> (a pure temperature shift), so frequency information cannot separate the two;</li>
+<li>it is typically an order of magnitude smaller than tSZ, and is best measured near 217 GHz where tSZ vanishes.</li>
+</ul>
+<div class="box ex"><div class="lab">Worked example · kSZ of a typical cluster</div><p>With $\tau_e=5\times10^{-3}$ and $v_{\rm pec}=300$ km s⁻¹: $\Delta T=-5\times10^{-3}\times10^{-3}\times2.7255$ K $\approx-14$ μK.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/13/15.webp" alt="The full SZ spectrum, including relativistic corrections and the kinematic term."><figcaption>The full SZ spectrum, including relativistic corrections and the kinematic term. <span>· Lecture 13, slide 15</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/13/21.webp" alt="The kinematic SZ effect."><figcaption>The kinematic SZ effect. <span>· Lecture 13, slide 21</span></figcaption></figure></div>
+<h2 id="velocities-and-the-growth-of-structure">Velocities and the growth of structure</h2>
+<p>Why care about cluster velocities? Because matter flows towards overdensities. The linearised continuity equation relates the velocity field to the rate at which density contrast grows:
+$$\nabla\cdot\mathbf v=-a\dot\delta=-aHf\delta,\qquad f\equiv\frac{d\ln\delta}{d\ln a}\approx\Omega_m(a)^{0.545}.$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbf v$</td>
+<td>peculiar velocity field</td>
+</tr>
+<tr>
+<td>$\delta$</td>
+<td>fractional matter overdensity</td>
+</tr>
+<tr>
+<td>$a,\ H$</td>
+<td>scale factor and Hubble rate</td>
+</tr>
+<tr>
+<td>$f$</td>
+<td>linear <strong>growth rate</strong>. The exponent 0.545 is the prediction of general relativity with ΛCDM; modified gravity changes it</td>
+</tr>
+</tbody>
+</table>
+<p>So measuring velocities with kSZ tests gravity and dark energy on very large scales (<a href="14-sz-effect-2.html#pairwise-ksz">Lecture 14</a>).</p>
+<figure class="fig"><img loading="lazy" src="slides/13/22.webp" alt="Why kSZ matters: it traces the cosmic velocity field."><figcaption>Why kSZ matters: it traces the cosmic velocity field. <span>· Lecture 13, slide 22</span></figcaption></figure>
+<h2 id="non-thermal-sz">Non-thermal SZ</h2>
+<p>Clusters and the lobes of radio galaxies also contain <strong>relativistic, non-thermal</strong> electrons with a power-law energy distribution. A photon scattered by an electron with Lorentz factor $\gamma$ gains a factor of order $\gamma^2$ in frequency, so it is removed from the microwave band altogether and re-emerges in X-rays or beyond. The <strong>ntSZ</strong> signal in the microwave band therefore looks mainly like the removal of CMB photons, with a shape very different from tSZ. It probes the pressure of cosmic rays in these systems.</p>
+<figure class="fig"><img loading="lazy" src="slides/13/24.webp" alt="The non-thermal SZ effect."><figcaption>The non-thermal SZ effect. <span>· Lecture 13, slide 24</span></figcaption></figure>
+<h2 id="polarised-sz">Polarised SZ</h2>
+<p>Scattering produces polarisation whenever the electron sees a quadrupole. In a cluster this can come from:</p>
+<table>
+<thead>
+<tr>
+<th>Source of the quadrupole</th>
+<th>Order of the signal</th>
+<th>What it would measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The primordial CMB quadrupole at the cluster's location</td>
+<td>$\propto\tau_e\,Q_{\rm CMB}$</td>
+<td>the CMB quadrupole as seen from elsewhere in the universe, a way to beat cosmic variance in principle</td>
+</tr>
+<tr>
+<td>The cluster's transverse motion</td>
+<td>$\propto\tau_e\,(v_\perp/c)^2$</td>
+<td>transverse velocity</td>
+</tr>
+<tr>
+<td>Radiation already scattered once inside the cluster</td>
+<td>$\propto\tau_e^2\,(v_\perp/c)$ or $\tau_e^2\,kT_e/m_ec^2$</td>
+<td>internal gas properties</td>
+</tr>
+</tbody>
+</table>
+<p>All are at or below the $0.1$ μK level and none has been firmly detected.</p>
+<figure class="fig"><img loading="lazy" src="slides/13/26.webp" alt="The polarised SZ effect."><figcaption>The polarised SZ effect. <span>· Lecture 13, slide 26</span></figcaption></figure>
+<h2 id="the-whole-family">The whole family</h2>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Caused by</th>
+<th>Amplitude scales as</th>
+<th>Spectrum</th>
+<th>Typical size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thermal</td>
+<td>random thermal motion of hot electrons</td>
+<td>$\int n_eT_e\,d\ell$</td>
+<td>$y$-shape, null at 217 GHz</td>
+<td>$100$–$1000$ μK</td>
+</tr>
+<tr>
+<td>Kinematic</td>
+<td>bulk motion along the line of sight</td>
+<td>$\tau_ev_\parallel/c$</td>
+<td>same as CMB</td>
+<td>$\sim10$ μK</td>
+</tr>
+<tr>
+<td>Relativistic</td>
+<td>very hot thermal electrons</td>
+<td>correction depending on $T_e$</td>
+<td>modified $y$-shape</td>
+<td>a few to 10% of tSZ</td>
+</tr>
+<tr>
+<td>Non-thermal</td>
+<td>relativistic cosmic-ray electrons</td>
+<td>depends on their spectrum</td>
+<td>mostly photon removal</td>
+<td>small, model dependent</td>
+</tr>
+<tr>
+<td>Polarised</td>
+<td>scattering of a quadrupole</td>
+<td>$\tau_e\times$ quadrupole</td>
+<td>linear polarisation</td>
+<td>$\lesssim0.1$ μK</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig"><img loading="lazy" src="slides/13/28.webp" alt="Summary of the thermal SZ effect."><figcaption>Summary of the thermal SZ effect. <span>· Lecture 13, slide 28</span></figcaption></figure>
+<h2 id="second-order-terms">Second-order terms</h2>
+<p>The split into "thermal" and "kinematic" is the first term of a double expansion in two small numbers, $\theta_e=kT_e/m_ec^2$ and $\beta=v/c$. Sazonov and Sunyaev worked out the next terms: relativistic corrections of order $\theta_e^2$, a cross term $\theta_e\beta$, and a $\beta^2$ term, each with its own spectral shape.</p>
+<figure class="fig"><img loading="lazy" src="slides/13/30.webp" alt="The expansion of the SZ signal to second order."><figcaption>The expansion of the SZ signal to second order. <span>· Lecture 13, slide 30</span></figcaption></figure>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>This is a <a href="p1-mathematics.html#taylor-series-and-small-parameter-expansions">two-variable Taylor expansion</a>. For a 5 keV cluster $\theta_e\approx0.01$, and for 300 km/s $\beta=10^{-3}$, which tells you immediately which terms matter.</p></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>tSZ: $\Delta T/T=y\,f(x)$ with $y\propto\int P_e\,d\ell$; decrement below 217 GHz, increment above.</li>
+<li>kSZ: $\Delta T/T=-\tau_ev_\parallel/c$, with the same spectrum as the CMB.</li>
+<li>Relativistic corrections encode $T_e$; polarised and non-thermal effects are smaller and largely still targets.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>A cluster has $y=10^{-4}$. What are the thermal SZ temperature changes at very low frequency and at 217 GHz?</span></summary><div class="in"><p>At low frequency $\Delta T=-2yT=-2\times10^{-4}\times2.7255$ K $\approx-545$ μK. At 217 GHz it is zero.</p></div></details>
+<details class="qa"><summary><span>You see a 30 μK decrement towards a cluster at 217 GHz. What could it be?</span></summary><div class="in"><p>tSZ is null there, so candidates are kSZ from a receding cluster, a chance primary CMB cold spot, or residuals from relativistic corrections (which shift the null) and from foregrounds.</p></div></details>
+<details class="qa"><summary><span>Why is the tSZ effect a measure of pressure?</span></summary><div class="in"><p>The number of scatterings is proportional to $n_e$ and the mean energy gain per scattering is proportional to $T_e$. Their product is proportional to $n_ekT_e$, the electron pressure.</p></div></details><h2 id="all-32-slides-from-this-lecture">All 32 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/13/01.webp" alt="Lecture 13 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/13/02.webp" alt="Lecture 13 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/13/03.webp" alt="Lecture 13 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/13/04.webp" alt="Lecture 13 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/13/05.webp" alt="Lecture 13 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/13/06.webp" alt="Lecture 13 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/13/07.webp" alt="Lecture 13 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/13/08.webp" alt="Lecture 13 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/13/09.webp" alt="Lecture 13 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/13/10.webp" alt="Lecture 13 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/13/11.webp" alt="Lecture 13 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/13/12.webp" alt="Lecture 13 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/13/13.webp" alt="Lecture 13 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/13/14.webp" alt="Lecture 13 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/13/15.webp" alt="Lecture 13 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/13/16.webp" alt="Lecture 13 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/13/17.webp" alt="Lecture 13 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/13/18.webp" alt="Lecture 13 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/13/19.webp" alt="Lecture 13 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/13/20.webp" alt="Lecture 13 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/13/21.webp" alt="Lecture 13 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/13/22.webp" alt="Lecture 13 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/13/23.webp" alt="Lecture 13 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/13/24.webp" alt="Lecture 13 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/13/25.webp" alt="Lecture 13 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/13/26.webp" alt="Lecture 13 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/13/27.webp" alt="Lecture 13 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/13/28.webp" alt="Lecture 13 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/13/29.webp" alt="Lecture 13 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/13/30.webp" alt="Lecture 13 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/13/31.webp" alt="Lecture 13 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/13/32.webp" alt="Lecture 13 slide 32"><span>32</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="12-gravitational-lensing.html"><small>← Previous</small>Gravitational lensing of the CMB</a><a href="14-sz-effect-2.html"><small>Next →</small>Sunyaev–Zeldovich effect II: applications</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-basic-physics">The basic physics</a><a class="h2" href="#the-thermal-sz-effect-quantitatively">The thermal SZ effect quantitatively</a><a class="h2" href="#relativistic-corrections">Relativistic corrections</a><a class="h2" href="#the-kinematic-sz-effect">The kinematic SZ effect</a><a class="h2" href="#velocities-and-the-growth-of-structure">Velocities and the growth of structure</a><a class="h2" href="#non-thermal-sz">Non-thermal SZ</a><a class="h2" href="#polarised-sz">Polarised SZ</a><a class="h2" href="#the-whole-family">The whole family</a><a class="h2" href="#second-order-terms">Second-order terms</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-32-slides-from-this-lecture">All 32 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

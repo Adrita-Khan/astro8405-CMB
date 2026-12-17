@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foregrounds &amp; component separation · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="10-component-separation" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track class="on"><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 10 of 14</div><h1>Foregrounds & component separation</h1><p class="lede">Free–free, dust, synchrotron, CIB, and the ILC method</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>name the main Galactic and extragalactic foregrounds, their physics and their spectra</li>
+<li>say which foregrounds dominate at which frequencies, in temperature and in polarisation</li>
+<li>formulate component separation as a linear inverse problem</li>
+<li>derive the Internal Linear Combination weights and state the method's assumptions</li>
+</ul></div>
+<div class="box warn"><div class="lab">Note on the slide</div><p>The slides in this deck carry the header "Lecture 11", and those in the next deck "Lecture 10". This site follows the order of the course files: component separation is 10 and map-making is 11.</p></div>
+<h2 id="the-problem">The problem</h2>
+<p>A microwave telescope does not see the CMB. It sees the CMB <strong>plus</strong> emission from the Milky Way, <strong>plus</strong> other galaxies, <strong>plus</strong> instrument noise. The one great advantage we have is that these components have <strong>different frequency spectra</strong>. In thermodynamic temperature units the CMB anisotropy is the same at every frequency. Nothing else is.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/03.webp" alt="The microwave sky in different frequency bands."><figcaption>The microwave sky in different frequency bands. <span>· Lecture 10, slide 3</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/06.webp" alt="Frequency spectra of the foregrounds in intensity."><figcaption>Frequency spectra of the foregrounds in intensity. <span>· Lecture 10, slide 6</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/07.webp" alt="Frequency spectra of the foregrounds in polarisation."><figcaption>Frequency spectra of the foregrounds in polarisation. <span>· Lecture 10, slide 7</span></figcaption></figure></div>
+<h2 id="the-components-at-a-glance">The components at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Physical process</th>
+<th>Spectral law (intensity)</th>
+<th>Dominates</th>
+<th>Polarisation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Synchrotron</strong></td>
+<td>relativistic electrons spiralling in magnetic fields</td>
+<td>power law, $T_b\propto\nu^{\beta_s}$, $\beta_s\approx-3$</td>
+<td>$\lesssim30$ GHz</td>
+<td>strong, up to tens of per cent</td>
+</tr>
+<tr>
+<td><strong>Free–free</strong></td>
+<td>electrons deflected by ions in warm ionised gas</td>
+<td>$T_b\propto\nu^{-2.1}$</td>
+<td>$\sim30$–$70$ GHz, near star-forming regions</td>
+<td>essentially none</td>
+</tr>
+<tr>
+<td><strong>AME</strong></td>
+<td>most likely rotating tiny dust grains (spinning dust)</td>
+<td>bump peaking at $\sim20$–$30$ GHz</td>
+<td>10–60 GHz</td>
+<td>weak, $\lesssim1$%</td>
+</tr>
+<tr>
+<td><strong>Thermal dust</strong></td>
+<td>grains heated by starlight re-radiating</td>
+<td>modified blackbody, $I_\nu\propto\nu^{\beta_d}B_\nu(T_d)$</td>
+<td>$\gtrsim100$ GHz</td>
+<td>5–20%</td>
+</tr>
+<tr>
+<td><strong>CIB</strong></td>
+<td>unresolved dusty star-forming galaxies</td>
+<td>redshifted modified blackbody</td>
+<td>high $\ell$, high $\nu$</td>
+<td>very weak</td>
+</tr>
+<tr>
+<td><strong>Point sources</strong></td>
+<td>radio galaxies and dusty galaxies</td>
+<td>varied</td>
+<td>small scales</td>
+<td>a few per cent</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>intensity</strong> the foreground minimum is near 70 GHz. In <strong>polarisation</strong> free–free and AME drop out, leaving essentially a two-component problem: synchrotron at low frequency and dust at high frequency.</p>
+<figure class="fig"><img loading="lazy" src="slides/10/09.webp" alt="Extragalactic components of the microwave sky, from the WebSky simulations."><figcaption>Extragalactic components of the microwave sky, from the WebSky simulations. <span>· Lecture 10, slide 9</span></figcaption></figure>
+<div class="widget" data-widget="foregrounds"></div>
+<h2 id="free-free-emission">Free–free emission</h2>
+<p>A free electron passing an ion is deflected, accelerates, and therefore radiates (bremsstrahlung). The emissivity depends on
+$$j_\nu\propto n_en_i\,T_e^{-1/2}\,g_{\rm ff}(\nu,T_e)\,e^{-h\nu/kT_e},$$
+with $n_e,n_i$ the electron and ion densities, $T_e\approx7000$–$10^4$ K the gas temperature, and $g_{\rm ff}$ the slowly varying <strong>Gaunt factor</strong>, a quantum correction. In brightness temperature and in the optically thin regime this gives $T_b\propto\nu^{-2.1}$.</p>
+<p>The amplitude is proportional to the <strong>emission measure</strong> $\int n_e^2\,ds$, which also controls H$\alpha$ line emission, so H$\alpha$ maps serve as templates for free–free emission.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/11.webp" alt="Free–free emission: mechanism and spectrum."><figcaption>Free–free emission: mechanism and spectrum. <span>· Lecture 10, slide 11</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/12.webp" alt="The free–free emission spectrum."><figcaption>The free–free emission spectrum. <span>· Lecture 10, slide 12</span></figcaption></figure></div>
+<h2 id="thermal-dust">Thermal dust</h2>
+<p>Dust grains absorb starlight and re-emit it in the far infrared and sub-millimetre. They are much smaller than the wavelength at which they radiate, so they are inefficient emitters, and the spectrum is a <strong>modified blackbody</strong>:
+$$\boxed{I_\nu=\tau_{\nu_0}\left(\frac{\nu}{\nu_0}\right)^{\beta_d}B_\nu(T_d)}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Typical value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\tau_{\nu_0}$</td>
+<td>optical depth at the reference frequency $\nu_0$ (the amplitude)</td>
+<td>$\ll1$</td>
+</tr>
+<tr>
+<td>$\beta_d$</td>
+<td>emissivity index: how emission efficiency rises with frequency</td>
+<td>$1.5$–$1.6$</td>
+</tr>
+<tr>
+<td>$T_d$</td>
+<td>dust temperature</td>
+<td>$\approx20$ K</td>
+</tr>
+<tr>
+<td>$B_\nu$</td>
+<td>Planck function</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>At CMB frequencies we are on the Rayleigh–Jeans side ($B_\nu\propto\nu^2$), so dust rises steeply, roughly as $I_\nu\propto\nu^{3.5}$. $T_d$ and $\beta_d$ vary across the sky, which is a major difficulty for precision work.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/13.webp" alt="Thermal dust emission and the modified blackbody law."><figcaption>Thermal dust emission and the modified blackbody law. <span>· Lecture 10, slide 13</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/15.webp" alt="Examples of thermal dust emission."><figcaption>Examples of thermal dust emission. <span>· Lecture 10, slide 15</span></figcaption></figure></div>
+<h2 id="polarised-dust">Polarised dust</h2>
+<p>Grains are elongated and spin with their <strong>long axes perpendicular to the local magnetic field</strong>. They emit most strongly with the electric field along their long axis, so the emission is polarised perpendicular to the (projected) magnetic field. Maps of dust polarisation are therefore maps of the Galactic field geometry, and they contain both E and B modes. This is the contaminant behind the <a href="09-polarization-2.html#bicep2-a-cautionary-tale">BICEP2 episode</a>.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/16.webp" alt="Alignment of dust grains with the Galactic magnetic field."><figcaption>Alignment of dust grains with the Galactic magnetic field. <span>· Lecture 10, slide 16</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/17.webp" alt="Current knowledge of polarised dust emission from Planck."><figcaption>Current knowledge of polarised dust emission from Planck. <span>· Lecture 10, slide 17</span></figcaption></figure></div>
+<h2 id="the-cosmic-infrared-background">The cosmic infrared background</h2>
+<p>Summed over cosmic history, dusty star-forming galaxies produce a diffuse glow called the <strong>CIB</strong>. Because high-redshift galaxies are redshifted, the CIB at lower frequencies comes preferentially from higher redshift. It is correlated with large-scale structure, and hence with both CMB lensing and SZ clusters, which makes it an awkward contaminant for small-scale science and a useful signal in its own right.</p>
+<figure class="fig"><img loading="lazy" src="slides/10/18.webp" alt="The cosmic infrared background."><figcaption>The cosmic infrared background. <span>· Lecture 10, slide 18</span></figcaption></figure>
+<h2 id="anomalous-microwave-emission">Anomalous microwave emission</h2>
+<p>AME is excess emission at 10–60 GHz that is spatially correlated with far-infrared dust emission but is far too bright to be its low-frequency tail. The leading explanation is <strong>spinning dust</strong>: nanometre-sized grains with an electric dipole moment, rotating at tens of GHz, radiate at their rotation frequency.</p>
+<figure class="fig"><img loading="lazy" src="slides/10/20.webp" alt="Anomalous microwave emission and the spinning-dust explanation."><figcaption>Anomalous microwave emission and the spinning-dust explanation. <span>· Lecture 10, slide 20</span></figcaption></figure>
+<h2 id="synchrotron-radiation">Synchrotron radiation</h2>
+<p>A relativistic electron with Lorentz factor $\gamma$ in a magnetic field $B$ emits, beamed along its motion, around a characteristic frequency $\nu\propto\gamma^2B$. If the electron energies follow a power law $N(E)\propto E^{-\delta}$, the emission is a power law too:
+$$\boxed{j_\nu\propto B^{(\delta+1)/2}\,\nu^{(1-\delta)/2}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$j_\nu$</td>
+<td>emissivity at frequency $\nu$</td>
+</tr>
+<tr>
+<td>$B$</td>
+<td>magnetic field strength (perpendicular to the line of sight)</td>
+</tr>
+<tr>
+<td>$\delta$</td>
+<td>index of the electron energy distribution, typically $\approx3$</td>
+</tr>
+<tr>
+<td>$(1-\delta)/2$</td>
+<td>resulting spectral index of the emission, $\approx-1$ for $\delta=3$</td>
+</tr>
+</tbody>
+</table>
+<p>For flux or intensity $\propto\nu^\alpha$, the brightness temperature goes as $\nu^{\alpha-2}$, so $\alpha\approx-1$ corresponds to $T_b\propto\nu^{-3}$. The intrinsic polarisation can reach about 70% in a uniform field, reduced in practice by tangled fields along the line of sight.</p>
+<details class="deriv"><summary>Derivation: Where the spectral index comes from</summary><div class="in"><p>An electron of energy $E\propto\gamma$ radiates power $P\propto\gamma^2B^2$, concentrated near $\nu\propto\gamma^2B$. So $\gamma\propto(\nu/B)^{1/2}$ and $d\gamma/d\nu\propto(\nu B)^{-1/2}$. The emissivity is
+$$j_\nu\propto N(\gamma)\,P(\gamma)\,\frac{d\gamma}{d\nu}\propto\gamma^{-\delta}\cdot\gamma^2B^2\cdot(\nu B)^{-1/2}.$$
+Substituting for $\gamma$ and collecting powers gives $B^{(\delta+1)/2}\nu^{(1-\delta)/2}$.</p></div></details>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/24.webp" alt="Synchrotron emission from a relativistic electron in a magnetic field."><figcaption>Synchrotron emission from a relativistic electron in a magnetic field. <span>· Lecture 10, slide 24</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/26.webp" alt="Why synchrotron radiation is linearly polarised."><figcaption>Why synchrotron radiation is linearly polarised. <span>· Lecture 10, slide 26</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/28.webp" alt="Mapping polarised synchrotron emission: C-BASS and the Simons Observatory."><figcaption>Mapping polarised synchrotron emission: C-BASS and the Simons Observatory. <span>· Lecture 10, slide 28</span></figcaption></figure></div>
+<h2 id="summary-maps-and-frequency-coverage">Summary maps and frequency coverage</h2>
+<p>The practical consequence is that an experiment needs bands below, at and above the foreground minimum: low frequencies to measure synchrotron, high frequencies to measure dust, and the middle for the CMB. CCAT/FYST, for example, adds sensitive high-frequency bands for dust and the CIB.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/29.webp" alt="High-frequency coverage with CCAT / FYST."><figcaption>High-frequency coverage with CCAT / FYST. <span>· Lecture 10, slide 29</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/30.webp" alt="Summary of foreground properties."><figcaption>Summary of foreground properties. <span>· Lecture 10, slide 30</span></figcaption></figure></div>
+<h2 id="component-separation-as-a-linear-problem">Component separation as a linear problem</h2>
+<p>In each pixel, stack the measurements at $N_\nu$ frequencies into a vector. The data model is
+$$\boxed{\mathbf x=A\mathbf s+\mathbf n}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Size</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbf x$</td>
+<td>$N_\nu$</td>
+<td>observed value in each frequency channel</td>
+</tr>
+<tr>
+<td>$\mathbf s$</td>
+<td>$N_c$</td>
+<td>amplitude of each physical component (CMB, dust, synchrotron, …)</td>
+</tr>
+<tr>
+<td>$A$</td>
+<td>$N_\nu\times N_c$</td>
+<td><strong>mixing matrix</strong>: column $j$ is the spectrum of component $j$</td>
+</tr>
+<tr>
+<td>$\mathbf n$</td>
+<td>$N_\nu$</td>
+<td>instrument noise in each channel</td>
+</tr>
+</tbody>
+</table>
+<p>If $A$ and the noise covariance $N$ were known exactly, the answer would be the <a href="p2-linear-algebra.html#least-squares">least-squares solution</a> $\hat{\mathbf s}=(A^TN^{-1}A)^{-1}A^TN^{-1}\mathbf x$. In reality the foreground columns of $A$ are uncertain and vary across the sky. Methods differ in how they deal with that:</p>
+<ul>
+<li><strong>Parametric</strong> methods (Commander) fit physical models with free spectral parameters.</li>
+<li><strong>Template fitting</strong> subtracts scaled maps of known tracers.</li>
+<li><strong>Blind or semi-blind</strong> methods (ILC, NILC, SMICA) use the statistics of the data and assume as little as possible about the foregrounds.</li>
+</ul>
+<figure class="fig"><img loading="lazy" src="slides/10/33.webp" alt="Component separation as an inverse problem."><figcaption>Component separation as an inverse problem. <span>· Lecture 10, slide 33</span></figcaption></figure>
+<h2 id="the-internal-linear-combination">The Internal Linear Combination</h2>
+<p>The ILC assumes we know only one column of $A$: the CMB's, $\mathbf a$. It looks for the linear combination of channels
+$$\hat s=\mathbf w^T\mathbf x=\sum_{i=1}^{N_\nu}w_ix_i$$
+that has <strong>unit response to the CMB and minimum variance</strong>. The solution is
+$$\boxed{\mathbf w=\frac{C^{-1}\mathbf a}{\mathbf a^TC^{-1}\mathbf a}}$$
+where $C=\langle\mathbf x\mathbf x^T\rangle$ is the channel–channel covariance measured from the data themselves. The derivation takes five lines with a Lagrange multiplier: <a href="p6-derivations.html#9-minimum-variance-ilc-weights">workbook no. 9</a>.</p>
+<div class="box ex"><div class="lab">Worked example · A two-channel ILC by hand</div><p>Two channels see the CMB $s$ identically and dust $d$ with relative strengths 1 and 3:
+$$x_1=s+d,\qquad x_2=s+3d.$$
+With no noise, we want $w_1+w_2=1$ (keep the CMB) and $w_1+3w_2=0$ (kill the dust). Solving gives $w_1=3/2$, $w_2=-1/2$. Check: $\frac32x_1-\frac12x_2=s$.</p>
+<p>Note that one weight is <strong>negative</strong>. If each channel also had independent noise of variance $\sigma^2$, the output noise variance would be $(w_1^2+w_2^2)\sigma^2=2.5\sigma^2$, much larger than in either channel. Removing foregrounds always costs noise.</p></div>
+<div class="widget" data-widget="ilc"></div>
+<p>The assumptions to remember:</p>
+<ol>
+<li>The CMB spectrum (and the calibration of each channel) is known. Calibration errors can make the ILC cancel the CMB itself.</li>
+<li>The CMB is uncorrelated with the foregrounds. Chance correlations in a finite patch cause a small negative <strong>ILC bias</strong>.</li>
+<li>With $N_\nu$ channels, at most about $N_\nu-1$ independent foreground components can be removed. Foregrounds whose spectra vary across the sky effectively count as extra components, so the ILC is often applied in regions or in wavelet domains (NILC).</li>
+</ol>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/10/35.webp" alt="The ILC estimator."><figcaption>The ILC estimator. <span>· Lecture 10, slide 35</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/37.webp" alt="Deriving the ILC weights with a Lagrange multiplier."><figcaption>Deriving the ILC weights with a Lagrange multiplier. <span>· Lecture 10, slide 37</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/41.webp" alt="A real ILC example: the WMAP all-sky CMB map."><figcaption>A real ILC example: the WMAP all-sky CMB map. <span>· Lecture 10, slide 41</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/10/44.webp" alt="An ILC implementation, extracting the SZ signal of the Coma cluster."><figcaption>An ILC implementation, extracting the SZ signal of the Coma cluster. <span>· Lecture 10, slide 44</span></figcaption></figure></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Synchrotron dominates at low frequency, dust at high frequency, with a minimum near 70 GHz in temperature.</li>
+<li>Polarised foregrounds are mainly synchrotron and dust.</li>
+<li>$\mathbf x=A\mathbf s+\mathbf n$ is the data model; the ILC solves it blindly with $\mathbf w=C^{-1}\mathbf a/(\mathbf a^TC^{-1}\mathbf a)$.</li>
+<li>Foreground removal trades bias against noise.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>An experiment observes only at 150 GHz. Why is that a problem for a B-mode search?</span></summary><div class="in"><p>It cannot distinguish polarised dust from a primordial signal. With one frequency there is one equation per pixel and at least two unknown components.</p></div></details>
+<details class="qa"><summary><span>What is the brightness-temperature spectral index of synchrotron emission if the electron index is $\delta=3$?</span></summary><div class="in"><p>The emissivity index is $(1-3)/2=-1$, and brightness temperature carries an extra $\nu^{-2}$, giving $T_b\propto\nu^{-3}$.</p></div></details>
+<details class="qa"><summary><span>Why can the ILC weights be negative?</span></summary><div class="in"><p>Foregrounds are removed by subtracting channels from one another. Cancelling a component that appears with the same sign in every channel requires weights of both signs.</p></div></details><h2 id="all-47-slides-from-this-lecture">All 47 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/10/01.webp" alt="Lecture 10 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/10/02.webp" alt="Lecture 10 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/10/03.webp" alt="Lecture 10 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/10/04.webp" alt="Lecture 10 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/10/05.webp" alt="Lecture 10 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/10/06.webp" alt="Lecture 10 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/10/07.webp" alt="Lecture 10 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/10/08.webp" alt="Lecture 10 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/10/09.webp" alt="Lecture 10 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/10/10.webp" alt="Lecture 10 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/10/11.webp" alt="Lecture 10 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/10/12.webp" alt="Lecture 10 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/10/13.webp" alt="Lecture 10 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/10/14.webp" alt="Lecture 10 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/10/15.webp" alt="Lecture 10 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/10/16.webp" alt="Lecture 10 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/10/17.webp" alt="Lecture 10 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/10/18.webp" alt="Lecture 10 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/10/19.webp" alt="Lecture 10 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/10/20.webp" alt="Lecture 10 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/10/21.webp" alt="Lecture 10 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/10/22.webp" alt="Lecture 10 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/10/23.webp" alt="Lecture 10 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/10/24.webp" alt="Lecture 10 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/10/25.webp" alt="Lecture 10 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/10/26.webp" alt="Lecture 10 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/10/27.webp" alt="Lecture 10 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/10/28.webp" alt="Lecture 10 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/10/29.webp" alt="Lecture 10 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/10/30.webp" alt="Lecture 10 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/10/31.webp" alt="Lecture 10 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/10/32.webp" alt="Lecture 10 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/10/33.webp" alt="Lecture 10 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/10/34.webp" alt="Lecture 10 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/10/35.webp" alt="Lecture 10 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/10/36.webp" alt="Lecture 10 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/10/37.webp" alt="Lecture 10 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/10/38.webp" alt="Lecture 10 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/10/39.webp" alt="Lecture 10 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/10/40.webp" alt="Lecture 10 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/10/41.webp" alt="Lecture 10 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/10/42.webp" alt="Lecture 10 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/10/43.webp" alt="Lecture 10 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/10/44.webp" alt="Lecture 10 slide 44"><span>44</span></button><button aria-label="Slide 45"><img loading="lazy" src="slides/10/45.webp" alt="Lecture 10 slide 45"><span>45</span></button><button aria-label="Slide 46"><img loading="lazy" src="slides/10/46.webp" alt="Lecture 10 slide 46"><span>46</span></button><button aria-label="Slide 47"><img loading="lazy" src="slides/10/47.webp" alt="Lecture 10 slide 47"><span>47</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="09-polarization-2.html"><small>← Previous</small>Polarisation II: gravitational waves</a><a href="11-map-making-anomalies.html"><small>Next →</small>Map-making, anomalies & non-Gaussianity</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-problem">The problem</a><a class="h2" href="#the-components-at-a-glance">The components at a glance</a><a class="h2" href="#free-free-emission">Free–free emission</a><a class="h2" href="#thermal-dust">Thermal dust</a><a class="h2" href="#polarised-dust">Polarised dust</a><a class="h2" href="#the-cosmic-infrared-background">The cosmic infrared background</a><a class="h2" href="#anomalous-microwave-emission">Anomalous microwave emission</a><a class="h2" href="#synchrotron-radiation">Synchrotron radiation</a><a class="h2" href="#summary-maps-and-frequency-coverage">Summary maps and frequency coverage</a><a class="h2" href="#component-separation-as-a-linear-problem">Component separation as a linear problem</a><a class="h2" href="#the-internal-linear-combination">The Internal Linear Combination</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-47-slides-from-this-lecture">All 47 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thermal spectrum II: recombination · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="04-thermal-spectrum-2" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track class="on"><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 4 of 14</div><h1>Thermal spectrum II: recombination</h1><p class="lede">Saha equation, decoupling, visibility function, Rayleigh scattering</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>explain why baryon and photon temperatures stay equal long after recombination</li>
+<li>derive and use the Saha equation, and explain where it fails</li>
+<li>describe the Lyman-α bottleneck and two-photon decay</li>
+<li>distinguish recombination, photon decoupling, last scattering and thermal decoupling</li>
+<li>interpret the visibility function</li>
+</ul></div>
+<h2 id="a-map-of-the-epochs">A map of the epochs</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Redshift (approx.)</th>
+<th>Temperature</th>
+<th>Physical condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$e^+e^-$ annihilation</td>
+<td>$10^8$–$10^9$</td>
+<td>$\sim10^9$ K</td>
+<td>pairs can no longer be created thermally</td>
+</tr>
+<tr>
+<td>Big Bang nucleosynthesis</td>
+<td>$\sim3\times10^8$</td>
+<td>$\sim10^9$ K</td>
+<td>light nuclei survive photodissociation</td>
+</tr>
+<tr>
+<td>End of full thermalisation</td>
+<td>$2\times10^6$</td>
+<td>$5\times10^6$ K</td>
+<td>photon creation becomes slow</td>
+</tr>
+<tr>
+<td>Matter–radiation equality</td>
+<td>$3070$</td>
+<td>$8400$ K</td>
+<td>$\rho_m=\rho_r$</td>
+</tr>
+<tr>
+<td>Hydrogen half recombined (Saha)</td>
+<td>$\approx1370$</td>
+<td>$3740$ K</td>
+<td>ionised fraction $X_e=0.5$</td>
+</tr>
+<tr>
+<td>Photon decoupling / last scattering</td>
+<td>$\approx1090$</td>
+<td>$2970$ K</td>
+<td>scattering rate drops below $H$</td>
+</tr>
+<tr>
+<td>Baryon thermal decoupling</td>
+<td>$\approx200$</td>
+<td>$\sim550$ K</td>
+<td>Compton heating of gas becomes slow</td>
+</tr>
+<tr>
+<td>Reionisation</td>
+<td>$\sim6$–$10$</td>
+<td></td>
+<td>UV light from stars and quasars ionises the gas again</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig"><img loading="lazy" src="slides/04/15.webp" alt="Chronology of the thermal history."><figcaption>Chronology of the thermal history. <span>· Lecture 4, slide 15</span></figcaption></figure>
+<h2 id="why-the-gas-stays-at-the-radiation-temperature">Why the gas stays at the radiation temperature</h2>
+<p>Left to itself, a non-relativistic gas cools as $T_b\propto(1+z)^2$, faster than radiation, $T_\gamma\propto1+z$. But even a small residual population of free electrons Compton-scatters off the enormous number of CMB photons, and electrons share their energy with atoms through collisions. The heating timescale stays shorter than the Hubble time until $z\approx200$. Only below that does the gas begin to cool away from the CMB.</p>
+<div class="box def"><div class="lab">Definition · Two different decouplings</div><p><strong>Photon decoupling</strong> is when a typical <em>photon</em> stops scattering ($z\approx1090$). <strong>Thermal decoupling</strong> is when the <em>baryons</em> stop being kept warm by the photons ($z\approx200$). They differ by so much because there are about $2\times10^9$ photons per baryon: it takes very few scatterings per photon to give every electron a great many.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/04/06.webp" alt="Matter and radiation temperatures: they separate only at z of about 200."><figcaption>Matter and radiation temperatures: they separate only at z of about 200. <span>· Lecture 4, slide 6</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/04/07.webp" alt="The Compton cooling timescale compared with the Hubble time."><figcaption>The Compton cooling timescale compared with the Hubble time. <span>· Lecture 4, slide 7</span></figcaption></figure></div>
+<h2 id="nucleosynthesis-and-the-photon-bath">Nucleosynthesis and the photon bath</h2>
+<p>The same large photon-to-baryon ratio delays nucleosynthesis. Deuterium has a binding energy of 2.2 MeV, but photons in the high-energy tail keep destroying it until $kT\approx0.07$–$0.1$ MeV. The predicted abundances of light elements depend on $\eta_b$ and agree with the value measured independently from the CMB anisotropies, with the well-known exception of lithium-7.</p>
+<figure class="fig"><img loading="lazy" src="slides/04/17.webp" alt="Light-element abundances as a function of the baryon-to-photon ratio."><figcaption>Light-element abundances as a function of the baryon-to-photon ratio. <span>· Lecture 4, slide 17</span></figcaption></figure>
+<h2 id="recombination-and-reionisation">Recombination and reionisation</h2>
+<p>The reaction is
+$$p+e^-\rightleftharpoons H+\gamma ,$$
+running to the right as the universe cools. Much later the gas is ionised again by the first luminous sources. Those new free electrons scatter a fraction of the CMB photons, measured through the <strong>reionisation optical depth</strong>
+$$\tau=\int n_e\sigma_T\,c\,dt=0.054\pm0.007,$$
+so only about $5\%$ of CMB photons scattered again on their way to us.</p>
+<figure class="fig"><img loading="lazy" src="slides/04/19.webp" alt="Evidence for reionisation, and the measured optical depth."><figcaption>Evidence for reionisation, and the measured optical depth. <span>· Lecture 4, slide 19</span></figcaption></figure>
+<h2 id="the-saha-equation">The Saha equation</h2>
+<p>In chemical equilibrium the ionised fraction $X$ obeys
+$$\boxed{\frac{1-X}{X^2}=3.84\,\eta_b\left(\frac{kT}{m_ec^2}\right)^{3/2}\exp\!\left(\frac{Q}{kT}\right)}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X$</td>
+<td>ionised fraction, $n_e/(n_p+n_H)$ with $n_e=n_p$</td>
+<td>between 0 and 1</td>
+</tr>
+<tr>
+<td>$\eta_b$</td>
+<td>baryon-to-photon ratio $n_b/n_\gamma$</td>
+<td>$\approx6\times10^{-10}$</td>
+</tr>
+<tr>
+<td>$kT$</td>
+<td>thermal energy</td>
+<td>$\approx0.3$ eV at recombination</td>
+</tr>
+<tr>
+<td>$m_ec^2$</td>
+<td>electron rest energy</td>
+<td>$511$ keV</td>
+</tr>
+<tr>
+<td>$Q$</td>
+<td>binding energy of hydrogen's ground state</td>
+<td>$13.6$ eV</td>
+</tr>
+</tbody>
+</table>
+<p>Calling the right-hand side $S$, the solution is $X=\dfrac{-1+\sqrt{1+4S}}{2S}$. The full derivation is <a href="p6-derivations.html#4-the-saha-equation">Derivation 4</a>.</p>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 22 defines $\eta\equiv n_\gamma/n_b\approx1.6\times10^9$ and then uses $\eta$ in the Saha formula. The $\eta$ that multiplies the formula is the <strong>baryon-to-photon</strong> ratio, $n_b/n_\gamma\approx6\times10^{-10}$, the inverse of that definition.</p></div>
+<div class="box ex"><div class="lab">Worked example · Temperature at which hydrogen is half ionised</div><p>Setting $X=1/2$ makes the left side equal to 2. Solving $3.84\,\eta_b(kT/m_ec^2)^{3/2}e^{Q/kT}=2$ numerically gives $kT\approx0.323$ eV, so $T\approx3740$ K and
+$$1+z=\frac{3740}{2.7255}\approx1372.$$
+The temperature is about <strong>40 times smaller</strong> than $Q/k\approx158\,000$ K, because $\eta_b$ is so small.</p></div>
+<div class="widget" data-widget="saha"></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/04/22.webp" alt="Why recombination is delayed: the large number of photons per baryon."><figcaption>Why recombination is delayed: the large number of photons per baryon. <span>· Lecture 4, slide 22</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/04/23.webp" alt="Equilibrium ionised fraction from the Saha equation."><figcaption>Equilibrium ionised fraction from the Saha equation. <span>· Lecture 4, slide 23</span></figcaption></figure></div>
+<h2 id="where-saha-fails-the-lyman-bottleneck">Where Saha fails: the Lyman-α bottleneck</h2>
+<p>Recombining directly to the ground state achieves nothing: it emits a photon with $E\ge13.6$ eV, which immediately ionises another atom. So atoms form in excited states and cascade down. But the last step, $2p\to1s$, emits a Lyman-α photon (10.2 eV) that is very likely to be absorbed by another ground-state atom, putting it back into $n=2$, from where it is easily ionised.</p>
+<p>There are two ways out:</p>
+<ol>
+<li><strong>Two-photon decay</strong> $2s\to1s+2\gamma$. It is slow ($A_{2s1s}\approx8.2$ s⁻¹), but neither photon has enough energy to excite another atom. About <strong>57%</strong> of hydrogen atoms reach the ground state this way.</li>
+<li><strong>Redshifting out of the line.</strong> A Lyman-α photon occasionally redshifts to below the resonance before it is reabsorbed. This accounts for the other <strong>43%</strong>.</li>
+</ol>
+<p>Both channels are slow, so recombination lags behind equilibrium and leaves more free electrons than Saha predicts. Precise calculations follow the level populations with rate equations (Peebles' effective three-level atom, then codes such as RECFAST, CosmoRec and HyRec). After recombination a residual $X_e\sim10^{-4}$–$10^{-3}$ freezes out.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/04/24.webp" alt="Saha equilibrium compared with the full non-equilibrium calculation."><figcaption>Saha equilibrium compared with the full non-equilibrium calculation. <span>· Lecture 4, slide 24</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/04/27.webp" alt="Hydrogen levels and the routes to the ground state."><figcaption>Hydrogen levels and the routes to the ground state. <span>· Lecture 4, slide 27</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/04/31.webp" alt="The recombination process in detail: equilibrium compared with the actual, slower evolution."><figcaption>The recombination process in detail: equilibrium compared with the actual, slower evolution. <span>· Lecture 4, slide 31</span></figcaption></figure></div>
+<h2 id="photon-decoupling">Photon decoupling</h2>
+<p>A photon scatters at the rate
+$$\Gamma=n_e\sigma_Tc=X_e\,n_b\,\sigma_Tc,$$
+with $X_e$ the ionised fraction and $n_b\propto(1+z)^3$. Photons decouple when
+$$\Gamma(z_{\rm dec})\simeq H(z_{\rm dec}),$$
+which gives $z_{\rm dec}\approx1100$, at which point $X_e\approx0.1$. Note the sequence: the universe must become substantially neutral first, and only then does it become transparent.</p>
+<figure class="fig"><img loading="lazy" src="slides/04/33.webp" alt="Scattering rate against expansion rate."><figcaption>Scattering rate against expansion rate. <span>· Lecture 4, slide 33</span></figcaption></figure>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>This is the general freeze-out argument from <a href="p1-mathematics.html#order-of-magnitude-reasoning-rates-and-timescales">Order-of-magnitude reasoning</a>.</p></div>
+<h2 id="the-visibility-function">The visibility function</h2>
+<p>Last scattering is not instantaneous. Let
+$$\tau(z)=\int_0^z\frac{n_e\sigma_Tc}{(1+z')H(z')}\,dz'$$
+be the optical depth from us back to redshift $z$. The probability that a CMB photon observed today last scattered between $z$ and $z+dz$ is $g(z)\,dz$, with
+$$\boxed{g(z)=e^{-\tau(z)}\frac{d\tau}{dz}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$d\tau/dz$</td>
+<td>probability of scattering in the interval $dz$; large at high $z$ where there are many free electrons</td>
+</tr>
+<tr>
+<td>$e^{-\tau(z)}$</td>
+<td>probability of <em>not</em> scattering again between $z$ and today; large at low $z$</td>
+</tr>
+<tr>
+<td>$g(z)$</td>
+<td>the product peaks where neither factor is small: $z\approx1090$</td>
+</tr>
+</tbody>
+</table>
+<p>$g(z)$ is normalised, $\int g\,dz=1$, and is approximately Gaussian with width $\sigma_z\approx80$. This finite thickness washes out anisotropies on scales smaller than the thickness of the shell, and it is essential for generating polarisation.</p>
+<figure class="fig"><img loading="lazy" src="slides/04/36.webp" alt="The visibility function: the probability distribution of last-scattering redshift."><figcaption>The visibility function: the probability distribution of last-scattering redshift. <span>· Lecture 4, slide 36</span></figcaption></figure>
+<h2 id="fainter-signatures">Fainter signatures</h2>
+<p><strong>Recombination lines.</strong> Each recombining atom emits a few photons in bound–bound and two-photon transitions. Redshifted by $\sim1000$, they form a predicted set of broad spectral ripples on the CMB at the $10^{-9}$ level. They have not been detected yet and would be a direct view of recombination.</p>
+<p><strong>Rayleigh scattering.</strong> Neutral atoms also scatter light, with a cross-section $\sigma_R\propto\nu^4$ far below the Lyman resonances. Just after recombination this adds opacity that is strong at high frequencies and weak at low ones, so the effective last-scattering surface and hence the anisotropies become slightly <strong>frequency dependent</strong>. Experiments such as CCAT/FYST aim to detect this.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/04/39.webp" alt="Cosmological recombination radiation."><figcaption>Cosmological recombination radiation. <span>· Lecture 4, slide 39</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/04/42.webp" alt="Rayleigh scattering makes the last-scattering surface frequency dependent."><figcaption>Rayleigh scattering makes the last-scattering surface frequency dependent. <span>· Lecture 4, slide 42</span></figcaption></figure></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Recombination happens at $kT\approx0.3$ eV rather than 13.6 eV because there are $\sim2\times10^9$ photons per baryon.</li>
+<li>Saha gives the right temperature scale but recombination is actually slower because of the Lyman-α bottleneck.</li>
+<li>Photons decouple when $n_e\sigma_Tc\simeq H$, at $z\approx1100$. The visibility function $g=e^{-\tau}\,d\tau/dz$ gives the thickness of the surface.</li>
+<li>Baryons stay thermally coupled to photons until $z\approx200$.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>If the baryon-to-photon ratio were 100 times larger, would recombination happen earlier or later?</span></summary><div class="in"><p>Earlier. There would be fewer ionising photons per atom, so hydrogen could remain neutral at a higher temperature. The dependence is only logarithmic, because $\eta_b$ is balanced against $e^{Q/kT}$.</p></div></details>
+<details class="qa"><summary><span>Why is direct recombination to the ground state ineffective?</span></summary><div class="in"><p>The emitted photon has at least 13.6 eV and, in a gas with many neutral atoms, promptly ionises another atom. There is no net change in the number of neutral atoms.</p></div></details>
+<details class="qa"><summary><span>Explain in words why $g(z)$ has a maximum.</span></summary><div class="in"><p>At very high $z$ scatterings are frequent but a photon scattered there will almost certainly scatter again. At low $z$ a photon would escape, but there is almost nothing to scatter off. The product of the two probabilities peaks in between.</p></div></details><h2 id="all-44-slides-from-this-lecture">All 44 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/04/01.webp" alt="Lecture 4 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/04/02.webp" alt="Lecture 4 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/04/03.webp" alt="Lecture 4 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/04/04.webp" alt="Lecture 4 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/04/05.webp" alt="Lecture 4 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/04/06.webp" alt="Lecture 4 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/04/07.webp" alt="Lecture 4 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/04/08.webp" alt="Lecture 4 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/04/09.webp" alt="Lecture 4 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/04/10.webp" alt="Lecture 4 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/04/11.webp" alt="Lecture 4 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/04/12.webp" alt="Lecture 4 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/04/13.webp" alt="Lecture 4 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/04/14.webp" alt="Lecture 4 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/04/15.webp" alt="Lecture 4 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/04/16.webp" alt="Lecture 4 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/04/17.webp" alt="Lecture 4 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/04/18.webp" alt="Lecture 4 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/04/19.webp" alt="Lecture 4 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/04/20.webp" alt="Lecture 4 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/04/21.webp" alt="Lecture 4 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/04/22.webp" alt="Lecture 4 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/04/23.webp" alt="Lecture 4 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/04/24.webp" alt="Lecture 4 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/04/25.webp" alt="Lecture 4 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/04/26.webp" alt="Lecture 4 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/04/27.webp" alt="Lecture 4 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/04/28.webp" alt="Lecture 4 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/04/29.webp" alt="Lecture 4 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/04/30.webp" alt="Lecture 4 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/04/31.webp" alt="Lecture 4 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/04/32.webp" alt="Lecture 4 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/04/33.webp" alt="Lecture 4 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/04/34.webp" alt="Lecture 4 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/04/35.webp" alt="Lecture 4 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/04/36.webp" alt="Lecture 4 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/04/37.webp" alt="Lecture 4 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/04/38.webp" alt="Lecture 4 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/04/39.webp" alt="Lecture 4 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/04/40.webp" alt="Lecture 4 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/04/41.webp" alt="Lecture 4 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/04/42.webp" alt="Lecture 4 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/04/43.webp" alt="Lecture 4 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/04/44.webp" alt="Lecture 4 slide 44"><span>44</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="03-thermal-spectrum-1.html"><small>← Previous</small>Thermal spectrum I: blackbody & distortions</a><a href="05-temperature-anisotropies-1.html"><small>Next →</small>Temperature anisotropies I: power spectrum</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#a-map-of-the-epochs">A map of the epochs</a><a class="h2" href="#why-the-gas-stays-at-the-radiation-temperature">Why the gas stays at the radiation temperature</a><a class="h2" href="#nucleosynthesis-and-the-photon-bath">Nucleosynthesis and the photon bath</a><a class="h2" href="#recombination-and-reionisation">Recombination and reionisation</a><a class="h2" href="#the-saha-equation">The Saha equation</a><a class="h2" href="#where-saha-fails-the-lyman-bottleneck">Where Saha fails: the Lyman-α bottleneck</a><a class="h2" href="#photon-decoupling">Photon decoupling</a><a class="h2" href="#the-visibility-function">The visibility function</a><a class="h2" href="#fainter-signatures">Fainter signatures</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-44-slides-from-this-lecture">All 44 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

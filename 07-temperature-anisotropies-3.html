@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature anisotropies III: cosmology · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="07-temperature-anisotropies-3" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track class="on"><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 7 of 14</div><h1>Temperature anisotropies III: cosmology</h1><p class="lede">Parameter dependence, sound horizon, the six parameters, Hubble tension</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>predict how each cosmological parameter changes the shape of the temperature power spectrum, and explain why</li>
+<li>define the sound horizon and explain why it is a standard ruler</li>
+<li>list the six parameters of ΛCDM</li>
+<li>explain what a Boltzmann code does and how parameters are fitted</li>
+<li>describe the Hubble tension</li>
+</ul></div>
+<div class="box warn"><div class="lab">Note on the slide</div><p>The title slide of this deck is labelled "Lecture 6". In the order of the course files it is Lecture 7, part 3 of the temperature anisotropies.</p></div>
+<h2 id="the-logic-of-the-chapter">The logic of the chapter</h2>
+<p><a href="06-temperature-anisotropies-2.html">Lecture 6</a> explained why there are peaks. Now read the argument backwards. The <strong>positions</strong>, <strong>heights</strong> and <strong>damping</strong> of the peaks each depend on different physics, so measuring them measures the universe. Always ask two questions:</p>
+<ol>
+<li>Does this parameter change the <strong>physical scale</strong> of the oscillations (the sound horizon), or the <strong>distance</strong> from which we view them? Either moves the peaks horizontally.</li>
+<li>Does it change the <strong>forces</strong> on the fluid (gravity, inertia, pressure)? That changes peak heights.</li>
+</ol>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/07/03.webp" alt="Recap of the physics that shapes the temperature spectrum."><figcaption>Recap of the physics that shapes the temperature spectrum. <span>· Lecture 7, slide 3</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/07/04.webp" alt="Which way do the peaks move?"><figcaption>Which way do the peaks move? <span>· Lecture 7, slide 4</span></figcaption></figure></div>
+<div class="widget" data-widget="peaks"></div>
+<h2 id="the-sound-horizon">The sound horizon</h2>
+<p>The sound speed in a fluid of photons and baryons is
+$$c_s=\frac{c}{\sqrt{3(1+R)}},\qquad R\equiv\frac{3\rho_b}{4\rho_\gamma},$$
+and the comoving sound horizon at last scattering is
+$$\boxed{r_s=\int_0^{t_*}\frac{c_s(t)}{a(t)}\,dt\approx145\text{–}150\ \mathrm{Mpc}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$c_s$</td>
+<td>speed of sound in the photon–baryon fluid</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>baryon loading: baryon inertia relative to photon inertia; about 0.6 at last scattering</td>
+</tr>
+<tr>
+<td>$\rho_b,\ \rho_\gamma$</td>
+<td>baryon and photon densities</td>
+</tr>
+<tr>
+<td>$t_*$</td>
+<td>time of last scattering</td>
+</tr>
+<tr>
+<td>$1/a$</td>
+<td>converts physical distance travelled into comoving distance</td>
+</tr>
+</tbody>
+</table>
+<p>The same length survives in the distribution of galaxies today as the <strong>baryon acoustic oscillation</strong> (BAO) feature, so one ruler can be read at $z\approx1090$ and again at $z\lesssim2$.</p>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 12 quotes a sound speed of $0.5$–$0.6c$. From the formula, $c_s$ can never exceed $c/\sqrt3\approx0.577c$, and with $R\approx0.6$ at recombination it is about $0.46c$.</p></div>
+<figure class="fig"><img loading="lazy" src="slides/07/12.webp" alt="The sound horizon as a standard ruler, in the CMB and in the galaxy distribution."><figcaption>The sound horizon as a standard ruler, in the CMB and in the galaxy distribution. <span>· Lecture 7, slide 12</span></figcaption></figure>
+<h2 id="baryons-odd-against-even">Baryons: odd against even</h2>
+<p>Adding baryons adds inertia and weight to the fluid without adding pressure. Think of adding mass to a ball bouncing on a spring under gravity:</p>
+<ul>
+<li>the equilibrium point moves deeper into the well, so <strong>compressions become stronger and rarefactions weaker</strong>;</li>
+<li>odd peaks (1, 3, 5: compressions) rise relative to even peaks (2, 4: rarefactions);</li>
+<li>$c_s$ falls, so $r_s$ shrinks slightly and peaks shift to <strong>higher $\ell$</strong>.</li>
+</ul>
+<p>The <strong>ratio of the first to the second peak</strong> is therefore a measurement of $\Omega_bh^2$, and it agrees with the value inferred from Big Bang nucleosynthesis.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/07/05.webp" alt="Baryon loading shifts the zero point of the oscillation."><figcaption>Baryon loading shifts the zero point of the oscillation. <span>· Lecture 7, slide 5</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/07/06.webp" alt="The effect of the baryon density on the power spectrum."><figcaption>The effect of the baryon density on the power spectrum. <span>· Lecture 7, slide 6</span></figcaption></figure></div>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>This is exactly the <a href="p1-mathematics.html#differential-equations">forced harmonic oscillator</a>: a constant force moves the midpoint of the motion without changing its sinusoidal form.</p></div>
+<h2 id="dark-matter-radiation-driving">Dark matter: radiation driving</h2>
+<p>While radiation dominates, the fluid is itself the main source of gravity. When a mode enters the horizon and the fluid compresses, pressure stops its own density from growing and the potential well <strong>decays</strong>. It decays just as the fluid is about to bounce back, so the fluid rebounds against a weaker well. This resonant kick, called <strong>radiation driving</strong>, amplifies the oscillation.</p>
+<p>More dark matter means matter–radiation equality happens earlier. Fewer modes oscillate during radiation domination, so there is <strong>less driving and the peaks are lower</strong>. A prominent <strong>third peak</strong> (a compression that should otherwise have been suppressed) is a signature of dark matter.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/07/07.webp" alt="Radiation driving and the role of dark matter."><figcaption>Radiation driving and the role of dark matter. <span>· Lecture 7, slide 7</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/07/09.webp" alt="The effect of the matter density on the power spectrum."><figcaption>The effect of the matter density on the power spectrum. <span>· Lecture 7, slide 9</span></figcaption></figure></div>
+<h2 id="curvature">Curvature</h2>
+<p>Spatial curvature does almost nothing to the physics before recombination. It changes the mapping from physical size to angle:</p>
+<ul>
+<li><strong>Flat</strong> space: the first peak appears at $\ell\approx220$.</li>
+<li><strong>Closed</strong> space (positive curvature) focuses light like a converging lens: the ruler looks larger, peaks move to <strong>lower $\ell$</strong>.</li>
+<li><strong>Open</strong> space (negative curvature): the ruler looks smaller, peaks move to <strong>higher $\ell$</strong>.</li>
+</ul>
+<p>Strictly, what is measured very precisely is the angle $\theta_*=r_s/D_M$, where $D_M$ is the comoving angular distance to last scattering. $D_M$ depends on curvature, $H_0$ and dark energy together, so these are <strong>degenerate</strong> unless other data are added.</p>
+<figure class="fig"><img loading="lazy" src="slides/07/10.webp" alt="Curvature changes the angle subtended by the sound horizon."><figcaption>Curvature changes the angle subtended by the sound horizon. <span>· Lecture 7, slide 10</span></figcaption></figure>
+<h2 id="optical-depth-from-reionisation">Optical depth from reionisation</h2>
+<p>A fraction $1-e^{-\tau}$ of photons scatters again after reionisation. Those photons arrive from random directions on the last-scattering surface, which averages away their anisotropy. On all scales smaller than the horizon at reionisation,
+$$C_\ell\to C_\ell\,e^{-2\tau}.$$
+The exponent has a 2 because $C_\ell$ is a variance, the square of an amplitude. Temperature data alone therefore constrain mainly the combination $A_se^{-2\tau}$. Polarisation breaks the degeneracy (<a href="08-polarization-1.html">Lecture 8</a>).</p>
+<figure class="fig"><img loading="lazy" src="slides/07/11.webp" alt="The effect of the reionisation optical depth."><figcaption>The effect of the reionisation optical depth. <span>· Lecture 7, slide 11</span></figcaption></figure>
+<h2 id="the-cheat-sheet">The cheat sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Increase this</th>
+<th>Peak positions</th>
+<th>Peak heights</th>
+<th>Damping tail</th>
+<th>Physical reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baryon density $\Omega_bh^2$</td>
+<td>slightly higher $\ell$</td>
+<td>odd up, even down</td>
+<td>less damping</td>
+<td>more inertia; shorter mean free path</td>
+</tr>
+<tr>
+<td>Cold dark matter $\Omega_ch^2$</td>
+<td>shift</td>
+<td>all down (especially first few)</td>
+<td></td>
+<td>earlier equality, less radiation driving</td>
+</tr>
+<tr>
+<td>Curvature towards closed</td>
+<td>lower $\ell$</td>
+<td>little change</td>
+<td></td>
+<td>geometric focusing</td>
+</tr>
+<tr>
+<td>Tilt $n_s$</td>
+<td>none</td>
+<td>small scales up, large scales down</td>
+<td></td>
+<td>more primordial power at high $k$</td>
+</tr>
+<tr>
+<td>Amplitude $A_s$</td>
+<td>none</td>
+<td>all up by the same factor</td>
+<td>all up</td>
+<td>overall normalisation</td>
+</tr>
+<tr>
+<td>Optical depth $\tau$</td>
+<td>none</td>
+<td>all down by $e^{-2\tau}$</td>
+<td>all down</td>
+<td>rescattering after reionisation</td>
+</tr>
+<tr>
+<td>Dark energy</td>
+<td>via distance</td>
+<td>large scales up (late ISW)</td>
+<td></td>
+<td>changes $D_M$; potentials decay</td>
+</tr>
+</tbody>
+</table>
+<figure class="fig"><img loading="lazy" src="slides/07/13.webp" alt="How each parameter affects the temperature power spectrum."><figcaption>How each parameter affects the temperature power spectrum. <span>· Lecture 7, slide 13</span></figcaption></figure>
+<h2 id="six-numbers-for-the-universe">Six numbers for the universe</h2>
+<p>The baseline ΛCDM model has six free parameters.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Symbol</th>
+<th>Planck 2018 value (approx.)</th>
+<th>Mainly fixed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baryon density</td>
+<td>$\Omega_bh^2$</td>
+<td>$0.0224\pm0.0001$</td>
+<td>odd/even peak ratio</td>
+</tr>
+<tr>
+<td>Cold dark matter density</td>
+<td>$\Omega_ch^2$</td>
+<td>$0.120\pm0.001$</td>
+<td>radiation driving, third peak</td>
+</tr>
+<tr>
+<td>Angular acoustic scale</td>
+<td>$100\,\theta_*$</td>
+<td>$1.0411\pm0.0003$</td>
+<td>peak positions</td>
+</tr>
+<tr>
+<td>Reionisation optical depth</td>
+<td>$\tau$</td>
+<td>$0.054\pm0.007$</td>
+<td>large-scale E-mode polarisation</td>
+</tr>
+<tr>
+<td>Scalar amplitude</td>
+<td>$\ln(10^{10}A_s)$</td>
+<td>$3.044\pm0.014$</td>
+<td>overall height (with $\tau$)</td>
+</tr>
+<tr>
+<td>Scalar tilt</td>
+<td>$n_s$</td>
+<td>$0.965\pm0.004$</td>
+<td>slope across the whole range</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else ($H_0$, the age, $\Omega_\Lambda$, $\sigma_8$) is <strong>derived</strong> from these, assuming flat space, a cosmological constant and standard neutrinos.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/07/14.webp" alt="The six parameters of the standard model of cosmology."><figcaption>The six parameters of the standard model of cosmology. <span>· Lecture 7, slide 14</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/07/17.webp" alt="Planck&#x27;s constraints on the ΛCDM parameters."><figcaption>Planck's constraints on the ΛCDM parameters. <span>· Lecture 7, slide 17</span></figcaption></figure></div>
+<h2 id="the-hubble-tension">The Hubble tension</h2>
+<p>Planck with ΛCDM predicts $H_0=67.4\pm0.5$ km s⁻¹ Mpc⁻¹. The local distance ladder (Cepheid-calibrated supernovae, SH0ES) measures about $73\pm1$ km s⁻¹ Mpc⁻¹. The discrepancy is around $5\sigma$.</p>
+<p>The CMB number is an <strong>inference</strong>: it measures $\theta_*$, computes $r_s$ from early-universe physics, gets $D_M=r_s/\theta_*$, and then asks which $H_0$ gives that distance. So the tension is either an unrecognised systematic error, or a sign that the model is incomplete (for example, something that shrinks $r_s$).</p>
+<figure class="fig"><img loading="lazy" src="slides/07/19.webp" alt="Measuring the Hubble constant with the local distance ladder."><figcaption>Measuring the Hubble constant with the local distance ladder. <span>· Lecture 7, slide 19</span></figcaption></figure>
+<h2 id="tt-te-and-ee">TT, TE and EE</h2>
+<p>The same sound waves also produce polarisation. The model that fits the temperature spectrum <strong>predicts</strong> the temperature–polarisation cross-spectrum TE and the polarisation spectrum EE with no new freedom, and the measurements agree. This is one of the strongest consistency tests in cosmology.</p>
+<figure class="fig"><img loading="lazy" src="slides/07/21.webp" alt="Planck TT, TE and EE spectra with a single best-fitting model."><figcaption>Planck TT, TE and EE spectra with a single best-fitting model. <span>· Lecture 7, slide 21</span></figcaption></figure>
+<h2 id="from-theory-to-data-and-back">From theory to data and back</h2>
+<ol>
+<li><strong>Boltzmann codes</strong> (CMBFAST, CAMB, CLASS) take a set of parameters and integrate the coupled linear equations for photons, baryons, dark matter, neutrinos and the metric, mode by mode, returning $C_\ell$ in seconds. A key speed-up is <em>line-of-sight integration</em>, which separates the physical sources from the geometric projection.</li>
+<li><strong>Simulated skies</strong> can be drawn from any $C_\ell$ by generating Gaussian $a_{\ell m}$ with that variance and summing harmonics, typically on a HEALPix grid of equal-area pixels.</li>
+<li><strong>Parameter estimation</strong> compares theory with measured spectra through a likelihood, and explores the parameter space with Markov chain Monte Carlo.</li>
+</ol>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 26 refers to the speed-up in CMBFAST as the Limber approximation. CMBFAST's central idea is exact <strong>line-of-sight integration</strong> (Seljak &amp; Zaldarriaga 1996). The Limber approximation is a different, small-angle approximation, used for example for lensing spectra.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/07/23.webp" alt="Random realisations of the sky drawn from the same power spectrum."><figcaption>Random realisations of the sky drawn from the same power spectrum. <span>· Lecture 7, slide 23</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/07/24.webp" alt="Online tools that run Boltzmann codes to compute power spectra."><figcaption>Online tools that run Boltzmann codes to compute power spectra. <span>· Lecture 7, slide 24</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/07/27.webp" alt="Parameter estimation with Markov chain Monte Carlo."><figcaption>Parameter estimation with Markov chain Monte Carlo. <span>· Lecture 7, slide 27</span></figcaption></figure></div>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>See <a href="p3-statistics.html#bayes-theorem-and-mcmc">Bayes' theorem and MCMC</a> for the algorithm and for what "degenerate" and "marginalise" mean.</p></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Peak positions measure $\theta_*=r_s/D_M$; the odd/even ratio measures baryons; overall driving measures dark matter.</li>
+<li>$A_s$ and $\tau$ are degenerate in temperature alone through $A_se^{-2\tau}$.</li>
+<li>Six parameters fit TT, TE and EE simultaneously.</li>
+<li>$H_0$ from the CMB is model dependent, which is why the tension with local measurements is interesting.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>You see a spectrum in which the second peak is unusually low compared with the first and third. Which parameter is probably high?</span></summary><div class="in"><p>The baryon density. Baryon loading enhances compressions (odd peaks) and suppresses rarefactions (even peaks).</p></div></details>
+<details class="qa"><summary><span>By what factor does $\tau=0.054$ reduce small-scale power?</span></summary><div class="in"><p>$e^{-2\times0.054}=e^{-0.108}\approx0.90$, a 10% reduction.</p></div></details>
+<details class="qa"><summary><span>Why does increasing $A_s$ not move the peaks?</span></summary><div class="in"><p>The equations are linear. Multiplying all initial amplitudes by a constant multiplies all final amplitudes by the same constant and changes neither the sound horizon nor the distance.</p></div></details><h2 id="all-28-slides-from-this-lecture">All 28 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/07/01.webp" alt="Lecture 7 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/07/02.webp" alt="Lecture 7 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/07/03.webp" alt="Lecture 7 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/07/04.webp" alt="Lecture 7 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/07/05.webp" alt="Lecture 7 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/07/06.webp" alt="Lecture 7 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/07/07.webp" alt="Lecture 7 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/07/08.webp" alt="Lecture 7 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/07/09.webp" alt="Lecture 7 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/07/10.webp" alt="Lecture 7 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/07/11.webp" alt="Lecture 7 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/07/12.webp" alt="Lecture 7 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/07/13.webp" alt="Lecture 7 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/07/14.webp" alt="Lecture 7 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/07/15.webp" alt="Lecture 7 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/07/16.webp" alt="Lecture 7 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/07/17.webp" alt="Lecture 7 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/07/18.webp" alt="Lecture 7 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/07/19.webp" alt="Lecture 7 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/07/20.webp" alt="Lecture 7 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/07/21.webp" alt="Lecture 7 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/07/22.webp" alt="Lecture 7 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/07/23.webp" alt="Lecture 7 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/07/24.webp" alt="Lecture 7 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/07/25.webp" alt="Lecture 7 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/07/26.webp" alt="Lecture 7 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/07/27.webp" alt="Lecture 7 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/07/28.webp" alt="Lecture 7 slide 28"><span>28</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="06-temperature-anisotropies-2.html"><small>← Previous</small>Temperature anisotropies II: physical origin</a><a href="08-polarization-1.html"><small>Next →</small>Polarisation I: E and B modes</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-logic-of-the-chapter">The logic of the chapter</a><a class="h2" href="#the-sound-horizon">The sound horizon</a><a class="h2" href="#baryons-odd-against-even">Baryons: odd against even</a><a class="h2" href="#dark-matter-radiation-driving">Dark matter: radiation driving</a><a class="h2" href="#curvature">Curvature</a><a class="h2" href="#optical-depth-from-reionisation">Optical depth from reionisation</a><a class="h2" href="#the-cheat-sheet">The cheat sheet</a><a class="h2" href="#six-numbers-for-the-universe">Six numbers for the universe</a><a class="h2" href="#the-hubble-tension">The Hubble tension</a><a class="h2" href="#tt-te-and-ee">TT, TE and EE</a><a class="h2" href="#from-theory-to-data-and-back">From theory to data and back</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-28-slides-from-this-lecture">All 28 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="index" class="home">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html" class=on><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="hero">
+<div class="eyebrow">astro8405 · University of Bonn · Kaustuv Basu</div>
+<h1>The Cosmic Microwave Background</h1>
+<p>A complete study guide to the course: 14 lectures explained from the ground up, with derivations, worked examples, interactive figures, self-test questions and every one of the 596 original slides.</p>
+<a class="cta" href="01-introduction.html">Start with Lecture 1</a><a class="cta ghost" href="p1-mathematics.html">I need the maths first</a><a class="cta ghost" href="formulas.html">Formula sheet</a>
+</div>
+
+<h2>How to use this guide</h2>
+<ol>
+<li><strong>Check the prerequisites.</strong> Skim the six pages below and try each self-test. Anything you can't answer is worth twenty minutes now.</li>
+<li><strong>Work through a lecture.</strong> Each one opens with learning goals, explains the material with the key slides inline, and ends with questions. The full slide deck is at the bottom of the page.</li>
+<li><strong>Do the derivations yourself.</strong> Derivations are folded shut. Try them on paper before opening them.</li>
+<li><strong>Mark it as studied.</strong> The button at the end of each page tracks your progress in this browser.</li>
+<li><strong>Revise</strong> with the formula sheet, the glossary and the self-test questions.</li>
+</ol>
+<h2>Prerequisites</h2>
+<div class="cards">
+<a class="card" href="p1-mathematics.html"><span class="k">P1</span><b>Calculus &amp; core mathematics</b><span>Taylor series, integrals, vector calculus, complex numbers, ODEs</span></a>
+<a class="card" href="p2-linear-algebra.html"><span class="k">P2</span><b>Linear algebra</b><span>Matrices, rotations, eigenvalues, least squares, Lagrange multipliers</span></a>
+<a class="card" href="p3-statistics.html"><span class="k">P3</span><b>Probability &amp; statistics</b><span>Gaussians, χ², random fields, look-elsewhere effect, Bayes and MCMC</span></a>
+<a class="card" href="p4-fourier-harmonics.html"><span class="k">P4</span><b>Fourier analysis &amp; spherical harmonics</b><span>From a sine wave to the angular power spectrum</span></a>
+<a class="card" href="p5-physics-cosmology.html"><span class="k">P5</span><b>Physics &amp; cosmology toolkit</b><span>Constants, thermal and atomic physics, the expanding universe</span></a>
+<a class="card" href="p6-derivations.html"><span class="k">P6</span><b>Derivations workbook</b><span>Ten central results of the course, derived line by line</span></a>
+</div>
+
+<h2>The lectures</h2>
+<h3>The light itself</h3>
+<div class="cards">
+<a class="card" href="01-introduction.html"><span class="k">Lecture 01</span><b>History, context &amp; experiments</b><span>Discovery, COBE to Planck, open frontiers</span></a>
+<a class="card" href="02-detectors-radiation.html"><span class="k">Lecture 02</span><b>Detectors &amp; radiation fundamentals</b><span>Bolometers, radiative transfer, Stokes parameters</span></a>
+<a class="card" href="03-thermal-spectrum-1.html"><span class="k">Lecture 03</span><b>Thermal spectrum I</b><span>The blackbody, thermalisation, μ and y distortions</span></a>
+<a class="card" href="04-thermal-spectrum-2.html"><span class="k">Lecture 04</span><b>Thermal spectrum II</b><span>Recombination, decoupling, the visibility function</span></a>
+</div>
+
+<h3>Patterns on the sky</h3>
+<div class="cards">
+<a class="card" href="05-temperature-anisotropies-1.html"><span class="k">Lecture 05</span><b>Anisotropies I</b><span>Inflation, the dipole, C_ℓ and cosmic variance</span></a>
+<a class="card" href="06-temperature-anisotropies-2.html"><span class="k">Lecture 06</span><b>Anisotropies II</b><span>Sachs–Wolfe, acoustic peaks, Silk damping</span></a>
+<a class="card" href="07-temperature-anisotropies-3.html"><span class="k">Lecture 07</span><b>Anisotropies III</b><span>Measuring the universe from the peaks</span></a>
+<a class="card" href="08-polarization-1.html"><span class="k">Lecture 08</span><b>Polarisation I</b><span>Quadrupoles, E and B modes, reionisation</span></a>
+<a class="card" href="09-polarization-2.html"><span class="k">Lecture 09</span><b>Polarisation II</b><span>Gravitational waves, r, and BICEP2</span></a>
+</div>
+
+<h3>Getting the signal out</h3>
+<div class="cards">
+<a class="card" href="10-component-separation.html"><span class="k">Lecture 10</span><b>Foregrounds &amp; component separation</b><span>Dust, synchrotron, free–free and the ILC</span></a>
+<a class="card" href="11-map-making-anomalies.html"><span class="k">Lecture 11</span><b>Map-making &amp; anomalies</b><span>From raw data to maps, and testing Gaussianity</span></a>
+</div>
+
+<h3>The CMB as a backlight</h3>
+<div class="cards">
+<a class="card" href="12-gravitational-lensing.html"><span class="k">Lecture 12</span><b>Gravitational lensing</b><span>Deflections, B-modes and mass maps</span></a>
+<a class="card" href="13-sz-effect-1.html"><span class="k">Lecture 13</span><b>Sunyaev–Zeldovich effect I</b><span>Thermal, kinematic and the rest of the family</span></a>
+<a class="card" href="14-sz-effect-2.html"><span class="k">Lecture 14</span><b>Sunyaev–Zeldovich effect II</b><span>Clusters, cosmology, H₀ and missing baryons</span></a>
+</div>
+
+<h2>Revision</h2>
+<div class="cards">
+<a class="card" href="formulas.html"><span class="k">One page</span><b>Formula sheet</b><span>Every key result, linked to its explanation</span></a>
+<a class="card" href="glossary.html"><span class="k">Look it up</span><b>Glossary &amp; notation</b><span>Terms, acronyms and every recurring symbol</span></a>
+<a class="card" href="slide-notes.html"><span class="k">Careful</span><b>Notes on the slides</b><span>Typos and subtleties to know before an exam</span></a>
+</div></article></main><aside class="toc"></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

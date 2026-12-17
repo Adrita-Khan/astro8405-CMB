@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probability &amp; statistics · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="p3-statistics" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track class="on"><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Prerequisite 3 of 6</div><h1>Probability & statistics</h1><p class="lede">Gaussians, variance, χ², estimators, random walks, random fields, Bayes</p><p>Cosmology cannot predict <em>where</em> a hot spot will be on the sky. It predicts the statistics of hot and cold spots. That is why statistics is not an add-on to this course but its central language.</p>
+<h2 id="random-variables-mean-and-variance">Random variables, mean and variance</h2>
+<p>A <strong>random variable</strong> $X$ takes values with probabilities described by a probability density $p(x)$, where $p(x)\,dx$ is the probability of finding $X$ between $x$ and $x+dx$ and $\int p\,dx=1$.</p>
+<div class="box def"><div class="lab">Definition · The basic summaries</div><p>$$\mu\equiv\langle X\rangle=\int x\,p(x)\,dx,\qquad \sigma^2\equiv\mathrm{Var}(X)=\langle(X-\mu)^2\rangle=\langle X^2\rangle-\mu^2 .$$
+- $\mu$: <strong>mean</strong>, the centre of the distribution.
+- $\sigma^2$: <strong>variance</strong>, the mean squared distance from the centre.
+- $\sigma$: <strong>standard deviation</strong>, in the same units as $X$. The <strong>rms</strong> equals $\sigma$ when $\mu=0$.</p></div>
+<div class="box ex"><div class="lab">Worked example · Why the CMB maps are quoted in μK</div><p>Temperature fluctuations are defined to have $\mu=0$. Their rms is about $100\ \mu$K on a mean of $2.7255$ K, so $\sigma/T_0\approx4\times10^{-5}$.</p></div>
+<h2 id="combining-random-variables">Combining random variables</h2>
+<p>For any $X,Y$ and constants $a,b$:
+$$\langle aX+bY\rangle=a\langle X\rangle+b\langle Y\rangle,$$
+$$\mathrm{Var}(aX+bY)=a^2\mathrm{Var}(X)+b^2\mathrm{Var}(Y)+2ab\,\mathrm{Cov}(X,Y),$$
+where the <strong>covariance</strong> is $\mathrm{Cov}(X,Y)=\langle(X-\mu_X)(Y-\mu_Y)\rangle$. The dimensionless <strong>correlation coefficient</strong> $\rho=\mathrm{Cov}(X,Y)/(\sigma_X\sigma_Y)$ lies between $-1$ and $1$.</p>
+<details class="deriv"><summary>Derivation: The error on a mean falls as 1/√N</summary><div class="in"><p>Let $\bar X=\frac1N\sum_{i=1}^NX_i$ with independent $X_i$, each of variance $\sigma^2$. Independence makes all covariances zero, so
+$$\mathrm{Var}(\bar X)=\frac1{N^2}\sum_i\mathrm{Var}(X_i)=\frac{\sigma^2}{N}\quad\Longrightarrow\quad\sigma_{\bar X}=\frac{\sigma}{\sqrt N}.$$</p></div></details>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>The radiometer equation $\Delta T\propto T_{\rm sys}/\sqrt{\Delta\nu\,\tau}$ is this result, with $N\approx\Delta\nu\,\tau$ independent samples (<a href="02-detectors-radiation.html">L2</a>). Cosmic variance is this result with $N=2\ell+1$ (<a href="05-temperature-anisotropies-1.html">L5</a>). Cluster stacking for lensing and kSZ is this result with $N$ clusters (<a href="12-gravitational-lensing.html">L12</a>, <a href="14-sz-effect-2.html">L14</a>).</p></div>
+<h2 id="the-gaussian-distribution">The Gaussian distribution</h2>
+<p>$$p(x)=\frac1{\sqrt{2\pi}\,\sigma}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]$$
+It is completely specified by $\mu$ and $\sigma$. It appears everywhere because of the <strong>central limit theorem</strong>: a sum of many independent contributions tends towards a Gaussian whatever the individual distributions look like.</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Probability inside</th>
+<th>Chance of being outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu\pm1\sigma$</td>
+<td>68.27%</td>
+<td>about 1 in 3</td>
+</tr>
+<tr>
+<td>$\mu\pm2\sigma$</td>
+<td>95.45%</td>
+<td>about 1 in 22</td>
+</tr>
+<tr>
+<td>$\mu\pm3\sigma$</td>
+<td>99.73%</td>
+<td>about 1 in 370</td>
+</tr>
+<tr>
+<td>$\mu\pm5\sigma$</td>
+<td>99.99994%</td>
+<td>about 1 in 1.7 million</td>
+</tr>
+</tbody>
+</table>
+<div class="widget" data-widget="gaussian"></div>
+<h2 id="moments-beyond-the-variance">Moments beyond the variance</h2>
+<p>The third and fourth standardised moments measure departures from a Gaussian shape:
+$$\text{skewness}=\frac{\langle(X-\mu)^3\rangle}{\sigma^3},\qquad\text{excess kurtosis}=\frac{\langle(X-\mu)^4\rangle}{\sigma^4}-3.$$
+Both vanish for a Gaussian. Skewness measures lopsidedness; kurtosis measures how heavy the tails are.</p>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Primordial non-Gaussianity searches look for a non-zero three-point function, the field version of skewness. Its Fourier transform is the bispectrum and its amplitude is $f_{\rm NL}$ (<a href="11-map-making-anomalies.html">L11</a>).</p></div>
+<h2 id="the-chi-squared-distribution">The chi-squared distribution</h2>
+<p>If $Z_1,\dots,Z_k$ are independent standard Gaussians (mean 0, variance 1), then
+$$\chi^2_k=\sum_{i=1}^kZ_i^2$$
+follows a <strong>chi-squared distribution with $k$ degrees of freedom</strong>, with mean $k$ and variance $2k$.</p>
+<details class="deriv"><summary>Derivation: Variance of an estimated variance</summary><div class="in"><p>For one standard Gaussian, $\langle Z^2\rangle=1$ and $\langle Z^4\rangle=3$, so $\mathrm{Var}(Z^2)=3-1=2$. Summing $k$ independent terms gives $\mathrm{Var}(\chi^2_k)=2k$. If we estimate a variance by $\hat\sigma^2=\frac1k\sum_i X_i^2$ with $X_i=\sigma Z_i$, then
+$$\mathrm{Var}(\hat\sigma^2)=\frac{\sigma^4}{k^2}\cdot2k=\frac{2\sigma^4}{k},\qquad\frac{\Delta\hat\sigma^2}{\sigma^2}=\sqrt{\frac2k}.$$
+With $k=2\ell+1$ modes this is exactly the cosmic variance formula.</p></div></details>
+<h2 id="estimators-bias-and-significance">Estimators, bias and significance</h2>
+<p>An <strong>estimator</strong> $\hat\theta$ is a recipe that turns data into a guess for a parameter $\theta$.</p>
+<ul>
+<li><strong>Bias</strong> is $\langle\hat\theta\rangle-\theta$: a systematic offset that does not average away.</li>
+<li><strong>Variance</strong> is the scatter of $\hat\theta$ between repetitions of the experiment.</li>
+<li>A measurement $\hat\theta\pm\sigma_{\hat\theta}$ is an "$N\sigma$ detection" of a non-zero value when $\hat\theta/\sigma_{\hat\theta}=N$.</li>
+<li>An <strong>upper limit</strong> such as $r&lt;0.036$ (95% CL) means the data would rarely look as they do if $r$ were larger. It is not a measurement of $r=0$.</li>
+</ul>
+<div class="box ex"><div class="lab">Worked example · Noise biases a power spectrum</div><p>If the data are $d=s+n$ with signal $s$ and independent noise $n$, then $\langle d^2\rangle=\langle s^2\rangle+\langle n^2\rangle$. A naive power estimate is biased high by the noise power. Cross-correlating two maps with independent noise removes the bias, because $\langle n_1n_2\rangle=0$.</p></div>
+<h2 id="p-values-and-the-look-elsewhere-effect">p-values and the look-elsewhere effect</h2>
+<p>The <strong>p-value</strong> is the probability, if the null hypothesis is true, of getting a result at least as extreme as the one observed. If you run $M$ independent tests, the chance that <em>at least one</em> gives a p-value below $p$ by luck is
+$$P_{\rm any}=1-(1-p)^M\approx Mp\quad(Mp\ll1).$$</p>
+<div class="box ex"><div class="lab">Worked example · Hunting for anomalies</div><p>A feature in the CMB has $p=0.001$. If it was one of 500 features you could have noticed, $P_{\rm any}=1-0.999^{500}\approx0.39$. A "1 in 1000" event has become unremarkable. This is the core of the debate about CMB anomalies in <a href="11-map-making-anomalies.html">Lecture 11</a>.</p></div>
+<h2 id="random-walks">Random walks</h2>
+<p>Add $N$ independent steps of zero mean and rms length $s$. The variances add, so the rms distance from the start is
+$$d_{\rm rms}=\sqrt N\,s.$$</p>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>A photon diffusing before recombination random-walks, which sets the Silk damping length (<a href="06-temperature-anisotropies-2.html">L6</a>). A photon travelling from last scattering is deflected by about 50 lenses, which gives a total deflection of order 2 arcminutes (<a href="12-gravitational-lensing.html">L12</a>).</p></div>
+<h2 id="random-fields-correlation-functions-and-power-spectra">Random fields, correlation functions and power spectra</h2>
+<p>A <strong>random field</strong> assigns a random variable to every point, such as $\Delta T(\hat{\mathbf n})$ on the sky. Its second-order statistics are contained in the <strong>two-point correlation function</strong>
+$$\xi(\hat{\mathbf n}_1,\hat{\mathbf n}_2)=\langle\Delta T(\hat{\mathbf n}_1)\,\Delta T(\hat{\mathbf n}_2)\rangle.$$</p>
+<div class="box def"><div class="lab">Definition · Three assumptions that simplify everything</div><ul>
+<li><strong>Statistical homogeneity</strong>: statistics do not depend on position.</li>
+<li><strong>Statistical isotropy</strong>: statistics do not depend on direction, so $\xi$ depends only on the angle between $\hat{\mathbf n}_1$ and $\hat{\mathbf n}_2$.</li>
+<li><strong>Gaussianity</strong>: every set of field values is jointly Gaussian, so $\xi$ (or equivalently the power spectrum) contains <em>all</em> the statistical information, and all odd correlation functions vanish.</li>
+</ul></div>
+<p>The <strong>power spectrum</strong> is the variance of the field per mode. In flat space, $\langle f_{\mathbf k}f^*_{\mathbf k'}\rangle=(2\pi)^3\delta_D(\mathbf k-\mathbf k')P(k)$; on the sphere, $\langle a_{\ell m}a^*_{\ell'm'}\rangle=C_\ell\,\delta_{\ell\ell'}\delta_{mm'}$. The delta functions say that different modes are uncorrelated, which follows from homogeneity or isotropy. These objects are built up on the <a href="p4-fourier-harmonics.html">Fourier and spherical harmonics page</a>.</p>
+<h2 id="ergodicity-and-cosmic-variance">Ergodicity and cosmic variance</h2>
+<p>The angle brackets above mean an average over an ensemble of universes, but we have one. <strong>Ergodicity</strong> lets us replace the ensemble average by an average over widely separated regions, or over the $2\ell+1$ values of $m$ at fixed $\ell$. This works well when there are many samples and badly when there are few. The irreducible scatter that results is <strong>cosmic variance</strong>.</p>
+<h2 id="bayes-theorem-and-mcmc">Bayes' theorem and MCMC</h2>
+<p>$$\underbrace{P(\theta\mid d)}_{\text{posterior}}=\frac{\overbrace{P(d\mid\theta)}^{\text{likelihood}}\ \overbrace{P(\theta)}^{\text{prior}}}{\underbrace{P(d)}_{\text{evidence}}}$$
+- $\theta$: model parameters, for example $(\Omega_bh^2,\Omega_ch^2,n_s,\dots)$.
+- $d$: the data, for example measured $\hat C_\ell$.
+- Likelihood: how probable these data are if the parameters are $\theta$. For Gaussian errors it is $\propto e^{-\chi^2/2}$.
+- Prior: what was assumed about $\theta$ before seeing the data.
+- Posterior: what we believe about $\theta$ afterwards.</p>
+<p>With six or more parameters the posterior cannot be evaluated on a grid. <strong>Markov chain Monte Carlo</strong> samples it instead. The Metropolis algorithm is:</p>
+<ol>
+<li>Start at some $\theta$ and compute the posterior there.</li>
+<li>Propose a nearby $\theta'$.</li>
+<li>If the posterior is higher, move to $\theta'$. If it is lower, move with probability $P(\theta'\mid d)/P(\theta\mid d)$; otherwise stay.</li>
+<li>Repeat many times. The density of visited points converges to the posterior.</li>
+</ol>
+<p>To get the constraint on one parameter alone, make a histogram of that coordinate of the chain. This is called <strong>marginalising</strong> over the others. When two parameters can compensate for each other's effect on the data, their joint contour is elongated: they are <strong>degenerate</strong>.</p>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Parameter estimation from the Planck spectra (<a href="07-temperature-anisotropies-3.html">L7</a>), limits on $r$ (<a href="09-polarization-2.html">L9</a>) and cluster cosmology (<a href="14-sz-effect-2.html">L14</a>).</p></div>
+<h2 id="self-test">Self-test</h2>
+<details class="qa"><summary><span>An experiment reaches a noise of 10 μK in one day. How long to reach 1 μK, if the noise is white?</span></summary><div class="in"><p>Noise falls as $1/\sqrt t$, so a factor 10 in noise needs a factor 100 in time: 100 days.</p></div></details>
+<details class="qa"><summary><span>What is the fractional cosmic variance uncertainty on $C_2$?</span></summary><div class="in"><p>$\sqrt{2/(2\cdot2+1)}=\sqrt{0.4}\approx63\%$. No instrument can improve this from temperature data on our sky alone.</p></div></details>
+<details class="qa"><summary><span>Why is the three-point function a good test of Gaussianity?</span></summary><div class="in"><p>For a zero-mean Gaussian field every odd correlation function vanishes. Any statistically significant three-point signal therefore indicates non-Gaussianity (from primordial physics, secondary effects, foregrounds or systematics).</p></div></details><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="p2-linear-algebra.html"><small>← Previous</small>Linear algebra</a><a href="p4-fourier-harmonics.html"><small>Next →</small>Fourier analysis & spherical harmonics</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#random-variables-mean-and-variance">Random variables, mean and variance</a><a class="h2" href="#combining-random-variables">Combining random variables</a><a class="h2" href="#the-gaussian-distribution">The Gaussian distribution</a><a class="h2" href="#moments-beyond-the-variance">Moments beyond the variance</a><a class="h2" href="#the-chi-squared-distribution">The chi-squared distribution</a><a class="h2" href="#estimators-bias-and-significance">Estimators, bias and significance</a><a class="h2" href="#p-values-and-the-look-elsewhere-effect">p-values and the look-elsewhere effect</a><a class="h2" href="#random-walks">Random walks</a><a class="h2" href="#random-fields-correlation-functions-and-power-spectra">Random fields, correlation functions and power spectra</a><a class="h2" href="#ergodicity-and-cosmic-variance">Ergodicity and cosmic variance</a><a class="h2" href="#bayes-theorem-and-mcmc">Bayes&#x27; theorem and MCMC</a><a class="h2" href="#self-test">Self-test</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

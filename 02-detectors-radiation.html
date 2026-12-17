@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detectors &amp; radiation fundamentals · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="02-detectors-radiation" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track class="on"><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Lecture 2 of 14</div><h1>Detectors & radiation fundamentals</h1><p class="lede">Bolometers, intensity, brightness temperature, radiative transfer, Stokes parameters</p><div class="box goals"><div class="lab">After this chapter you should be able to</div><ul>
+<li>explain how bolometers and coherent receivers work and when each is used</li>
+<li>define intensity, flux density, luminosity, brightness temperature and antenna temperature</li>
+<li>use the radiometer equation to estimate integration times</li>
+<li>solve the equation of radiative transfer for a uniform slab</li>
+<li>describe polarised light with the Stokes parameters</li>
+</ul></div>
+<h2 id="the-atmosphere-sets-the-rules">The atmosphere sets the rules</h2>
+<p>Water vapour and oxygen absorb and emit strongly at microwave frequencies. Ground-based telescopes therefore go to high, dry sites (Atacama, South Pole) and observe in <strong>atmospheric windows</strong> around roughly 30, 40, 90, 150, 220 and 270 GHz. Full frequency coverage, and the largest angular scales, require balloons or satellites.</p>
+<figure class="fig"><img loading="lazy" src="slides/02/09.webp" alt="Atmospheric transmission at microwave frequencies. Telescope bands are placed in the windows between absorption lines."><figcaption>Atmospheric transmission at microwave frequencies. Telescope bands are placed in the windows between absorption lines. <span>· Lecture 2, slide 9</span></figcaption></figure>
+<h2 id="two-families-of-detector">Two families of detector</h2>
+<div class="box def"><div class="lab">Definition · Bolometer (incoherent detector)</div><p>An absorber with heat capacity $C$, weakly connected to a cold bath through a thermal conductance $G$. Incoming power $P$ raises its temperature by $\Delta T=P/G$, with a response time $\tau=C/G$. A sensitive thermometer reads out $\Delta T$. It measures <strong>power only</strong>: the phase of the wave is lost.</p></div>
+<div class="box def"><div class="lab">Definition · Coherent receiver (HEMT radiometer)</div><p>The incoming electromagnetic wave is amplified by a high-electron-mobility transistor while preserving its amplitude <strong>and phase</strong>, then detected. Phase preservation allows interferometry and correlation receivers, but any phase-preserving amplifier must add noise of at least about $T_q\approx h\nu/k$ (the quantum limit).</p></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Bolometers</th>
+<th>HEMT receivers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best frequency range</td>
+<td>$\gtrsim90$ GHz</td>
+<td>$\lesssim100$ GHz</td>
+</tr>
+<tr>
+<td>Operating temperature</td>
+<td>0.1–0.3 K</td>
+<td>about 20 K</td>
+</tr>
+<tr>
+<td>Limiting noise</td>
+<td>photon noise of the incoming light</td>
+<td>amplifier noise</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>wide</td>
+<td>moderate</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Planck HFI, ACT, SPT, BICEP</td>
+<td>Planck LFI, WMAP</td>
+</tr>
+</tbody>
+</table>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/02/15.webp" alt="How a bolometer converts absorbed power into a measurable temperature rise."><figcaption>How a bolometer converts absorbed power into a measurable temperature rise. <span>· Lecture 2, slide 15</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/02/19.webp" alt="How a coherent receiver chain works."><figcaption>How a coherent receiver chain works. <span>· Lecture 2, slide 19</span></figcaption></figure></div>
+<h2 id="modern-sensors-and-arrays">Modern sensors and arrays</h2>
+<p>Two technologies dominate today:</p>
+<ul>
+<li><strong>Transition-edge sensors (TES)</strong> sit on the steep part of a superconductor's resistance–temperature curve, so a minute temperature change produces a large change in resistance.</li>
+<li><strong>Microwave kinetic inductance detectors (MKID)</strong> use the fact that absorbed photons break Cooper pairs, changing the inductance of a superconducting resonator. Thousands of resonators at slightly different frequencies can be read out on one line.</li>
+</ul>
+<p>Once a detector is limited by photon noise, making it better individually gains little. Sensitivity is bought by making <strong>more of them</strong>, and detector counts have grown exponentially, a Moore's law for CMB experiments.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/02/23.webp" alt="TES and MKID operating principles."><figcaption>TES and MKID operating principles. <span>· Lecture 2, slide 23</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/02/27.webp" alt="Growth of CMB detector counts and mapping speed over time."><figcaption>Growth of CMB detector counts and mapping speed over time. <span>· Lecture 2, slide 27</span></figcaption></figure></div>
+<h2 id="describing-radiation">Describing radiation</h2>
+<p>These five quantities are easily confused. Keep track of what has been integrated over.</p>
+<div class="box def"><div class="lab">Definition · Specific intensity (surface brightness)</div><p>The energy $dE$ crossing area $dA$, in time $dt$, within solid angle $d\Omega$ and frequency interval $d\nu$, at angle $\theta$ to the surface normal, defines $I_\nu$:
+$$dE=I_\nu\,\cos\theta\,dA\,dt\,d\Omega\,d\nu$$
+Units: W m⁻² Hz⁻¹ sr⁻¹. It is <strong>conserved along a ray</strong> in empty, static space, so it does not depend on the distance to the source.</p></div>
+<div class="box def"><div class="lab">Definition · Flux density</div><p>Intensity integrated over the solid angle of the source:
+$$S_\nu=\int_{\rm source}I_\nu\cos\theta\,d\Omega$$
+Units: W m⁻² Hz⁻¹, usually quoted in jansky (1 Jy $=10^{-26}$ W m⁻² Hz⁻¹). It <strong>falls as $1/d^2$</strong> with distance $d$, because the source's solid angle shrinks.</p></div>
+<div class="box def"><div class="lab">Definition · Luminosity</div><p>Total power emitted per unit frequency by an isotropic source at distance $d$:
+$$L_\nu=4\pi d^2S_\nu$$
+Units: W Hz⁻¹. It is a property of the source alone.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/02/37.webp" alt="Geometry behind the definition of specific intensity."><figcaption>Geometry behind the definition of specific intensity. <span>· Lecture 2, slide 37</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/02/39.webp" alt="Flux density: intensity integrated over the source."><figcaption>Flux density: intensity integrated over the source. <span>· Lecture 2, slide 39</span></figcaption></figure></div>
+<h2 id="the-planck-function-and-its-limits">The Planck function and its limits</h2>
+<p>A blackbody at temperature $T$ has intensity
+$$B_\nu(T)=\frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/kT}-1}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$B_\nu$</td>
+<td>specific intensity of blackbody radiation</td>
+</tr>
+<tr>
+<td>$\nu$</td>
+<td>frequency (Hz)</td>
+</tr>
+<tr>
+<td>$T$</td>
+<td>thermodynamic temperature (K)</td>
+</tr>
+<tr>
+<td>$h,\ k,\ c$</td>
+<td>Planck constant, Boltzmann constant, speed of light</td>
+</tr>
+</tbody>
+</table>
+<p>Two limits, depending on $x=h\nu/kT$:
+$$\underbrace{B_\nu\approx\frac{2\nu^2kT}{c^2}}_{\text{Rayleigh–Jeans, }x\ll1},\qquad\qquad\underbrace{B_\nu\approx\frac{2h\nu^3}{c^2}e^{-h\nu/kT}}_{\text{Wien, }x\gg1}.$$</p>
+<div class="widget" data-widget="planck"></div>
+<figure class="fig"><img loading="lazy" src="slides/02/43.webp" alt="The Planck law with its Rayleigh–Jeans and Wien limits."><figcaption>The Planck law with its Rayleigh–Jeans and Wien limits. <span>· Lecture 2, slide 43</span></figcaption></figure>
+<h2 id="brightness-temperature-and-antenna-temperature">Brightness temperature and antenna temperature</h2>
+<div class="box def"><div class="lab">Definition · Brightness temperature</div><p>The temperature $T_b$ that makes the Rayleigh–Jeans formula reproduce a measured intensity:
+$$T_b\equiv\frac{c^2}{2k\nu^2}I_\nu$$
+It is just intensity in units of kelvin. For a blackbody, $T_b=T$ only when $h\nu\ll kT$. For the CMB, $kT_0/h\approx57$ GHz, so at most CMB observing frequencies $T_b$ and $T$ differ appreciably:
+$$T_b=T\,\frac{x}{e^x-1}.$$</p></div>
+<div class="box ex"><div class="lab">Worked example · Brightness temperature of the CMB at 150 GHz</div><p>$x=150/56.8=2.64$, so $x/(e^x-1)=2.64/13.0=0.203$. The 2.7255 K blackbody has $T_b\approx0.55$ K at 150 GHz. Forgetting this distinction is a factor-of-five error.</p></div>
+<div class="box def"><div class="lab">Definition · Antenna temperature</div><p>The power per unit bandwidth collected by the antenna, divided by $k$: $T_A\equiv P/(k\,\Delta\nu)$. It equals $T_b$ averaged over the antenna's beam pattern. If a source of solid angle $\Omega_s$ is smaller than the beam $\Omega_b$, the signal is <strong>beam diluted</strong>: $T_A\approx T_b\,\Omega_s/\Omega_b$.</p></div>
+<h2 id="noise-and-the-radiometer-equation">Noise and the radiometer equation</h2>
+<p>Everything that puts power into the detector contributes to the <strong>system temperature</strong>:
+$$T_{\rm sys}=T_{\rm CMB}+T_{\rm fg}+T_{\rm atm}+T_{\rm ground}+T_{\rm optics}+T_{\rm rx}$$
+(foregrounds, atmosphere, ground pickup, the telescope optics and the receiver itself). The noise on a measurement is then given by the <strong>radiometer equation</strong>
+$$\boxed{\Delta T\simeq\frac{k_{\rm r}\,T_{\rm sys}}{\sqrt{\Delta\nu\,\tau}}}$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\Delta T$</td>
+<td>rms noise on the measured temperature</td>
+<td>K</td>
+</tr>
+<tr>
+<td>$T_{\rm sys}$</td>
+<td>total system temperature</td>
+<td>K</td>
+</tr>
+<tr>
+<td>$\Delta\nu$</td>
+<td>bandwidth</td>
+<td>Hz</td>
+</tr>
+<tr>
+<td>$\tau$</td>
+<td>integration time</td>
+<td>s</td>
+</tr>
+<tr>
+<td>$k_{\rm r}$</td>
+<td>factor of order 1 that depends on the receiver design</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>A signal of bandwidth $\Delta\nu$ provides about $\Delta\nu\,\tau$ independent samples in time $\tau$, and averaging $N$ independent samples reduces noise by $\sqrt N$. See <a href="p3-statistics.html#combining-random-variables">the error on a mean</a>.</p></div>
+<div class="box ex"><div class="lab">Worked example · How long to see a 10⁻⁵ fluctuation?</div><p>Take $T_{\rm sys}=30$ K, $\Delta\nu=10$ GHz, $k_{\rm r}=1$ and a target noise of $30\ \mu$K in one pixel. Then
+$$\tau=\frac1{\Delta\nu}\left(\frac{T_{\rm sys}}{\Delta T}\right)^2=\frac{1}{10^{10}}\left(\frac{30}{3\times10^{-5}}\right)^2=100\ \mathrm{s}.$$
+That is for one pixel. A million pixels need $10^8$ s, about three years, with a single detector. Hence detector arrays.</p></div>
+<h2 id="beams-and-resolution">Beams and resolution</h2>
+<p>The angular resolution of a dish of diameter $D$ at wavelength $\lambda$ is set by diffraction. The half-power beam width is approximately
+$$\theta_{\rm HPBW}\approx1.02\,\frac{\lambda}{D}\quad\text{(radians)}.$$</p>
+<div class="box ex"><div class="lab">Worked example · Planck versus ACT at 150 GHz</div><p>$\lambda=2$ mm. A 1.5 m mirror gives $1.02\times0.002/1.5=1.36\times10^{-3}$ rad $\approx4.7'$. A 6 m mirror gives $\approx1.2'$. (Real beams also depend on how the mirror is illuminated.)</p></div>
+<figure class="fig"><img loading="lazy" src="slides/02/50.webp" alt="Beam patterns and the diffraction limit."><figcaption>Beam patterns and the diffraction limit. <span>· Lecture 2, slide 50</span></figcaption></figure>
+<h2 id="radiative-transfer">Radiative transfer</h2>
+<p>As light crosses a medium, material can remove photons and add them. Along a path $s$,
+$$\frac{dI_\nu}{ds}=-\alpha_\nu I_\nu+j_\nu .$$</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\alpha_\nu$</td>
+<td>linear absorption coefficient: probability of absorption per unit length</td>
+<td>m⁻¹</td>
+</tr>
+<tr>
+<td>$\kappa_\nu=\alpha_\nu/\rho$</td>
+<td>mass absorption coefficient (opacity), with $\rho$ the mass density</td>
+<td>m² kg⁻¹</td>
+</tr>
+<tr>
+<td>$j_\nu$</td>
+<td>emission coefficient: power emitted per unit volume, solid angle and frequency</td>
+<td>W m⁻³ sr⁻¹ Hz⁻¹</td>
+</tr>
+</tbody>
+</table>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 52 uses $\kappa$ for the linear coefficient and $\alpha$ for the mass coefficient, but then writes $\alpha_\nu=\rho\kappa_\nu$, which is the other way round. The convention on this page ($\alpha_\nu=\rho\kappa_\nu$, with $\alpha_\nu$ in m⁻¹) is self-consistent. Always check the units.</p></div>
+<p>Define the <strong>optical depth</strong> $d\tau_\nu=\alpha_\nu ds$ (a dimensionless count of mean free paths) and the <strong>source function</strong> $S_\nu=j_\nu/\alpha_\nu$. The equation becomes
+$$\frac{dI_\nu}{d\tau_\nu}=S_\nu-I_\nu .$$</p>
+<details class="deriv"><summary>Derivation: Solution for a uniform slab</summary><div class="in"><p>Multiply both sides by $e^{\tau_\nu}$ and notice that the left side becomes a total derivative:
+$$\frac{d}{d\tau_\nu}\left(I_\nu e^{\tau_\nu}\right)=S_\nu e^{\tau_\nu}.$$
+Integrate from $0$ to $\tau_\nu$ with constant $S_\nu$: $I_\nu e^{\tau_\nu}-I_\nu(0)=S_\nu(e^{\tau_\nu}-1)$. Therefore
+$$I_\nu(\tau_\nu)=I_\nu(0)\,e^{-\tau_\nu}+S_\nu(1-e^{-\tau_\nu}).$$
+The first term is the background light that survives; the second is light emitted in the slab that escapes.</p></div></details>
+<p>The two limits are worth memorising:</p>
+<ul>
+<li><strong>Optically thin</strong> ($\tau\ll1$): $I_\nu\approx I_\nu(0)+\tau_\nu[S_\nu-I_\nu(0)]$. You see through the medium, with a small change proportional to $\tau$.</li>
+<li><strong>Optically thick</strong> ($\tau\gg1$): $I_\nu\approx S_\nu$. You see only the medium's surface.</li>
+</ul>
+<div class="widget" data-widget="transfer"></div>
+<figure class="fig"><img loading="lazy" src="slides/02/53.webp" alt="The emission coefficient and the equation of radiative transfer."><figcaption>The emission coefficient and the equation of radiative transfer. <span>· Lecture 2, slide 53</span></figcaption></figure>
+<h2 id="kirchhoff-s-law">Kirchhoff's law</h2>
+<p>In thermal equilibrium at temperature $T$, the radiation inside an enclosure must be a blackbody and cannot change with position, so $dI_\nu/ds=0$ with $I_\nu=B_\nu$. This forces
+$$S_\nu=\frac{j_\nu}{\alpha_\nu}=B_\nu(T).$$
+A good absorber at some frequency is an equally good emitter at that frequency. This is why a warm atmosphere that absorbs 5% of the incoming light also adds about $0.05\,T_{\rm atm}$ to the system temperature.</p>
+<figure class="fig"><img loading="lazy" src="slides/02/54.webp" alt="Kirchhoff&#x27;s law of thermal radiation."><figcaption>Kirchhoff's law of thermal radiation. <span>· Lecture 2, slide 54</span></figcaption></figure>
+<h2 id="scattering-mean-free-path-and-polarisation">Scattering, mean free path and polarisation</h2>
+<p>Scattering removes photons from one direction and puts them into another. For particles of number density $n$ and cross-section $\sigma$,
+$$\tau=\int n\sigma\,ds,\qquad\ell_{\rm mfp}=\frac1{n\sigma}.$$
+For CMB physics the key process is <strong>Thomson scattering</strong> off free electrons, with cross-section $\sigma_T=6.65\times10^{-29}$ m² and angular dependence
+$$\frac{d\sigma}{d\Omega}=\frac{3\sigma_T}{8\pi}\,\lvert\hat{\boldsymbol\epsilon}\cdot\hat{\boldsymbol\epsilon}'\rvert^2,$$
+where $\hat{\boldsymbol\epsilon},\hat{\boldsymbol\epsilon}'$ are the incoming and outgoing polarisation directions. Light scattered through $90^\circ$ is fully linearly polarised.</p>
+<div class="box warn"><div class="lab">Note on the slide</div><p>Slide 56 describes Thomson scattering as inelastic. Thomson scattering is <strong>elastic</strong>: in the limit $h\nu\ll m_ec^2$ the photon's energy is unchanged in the electron's rest frame. When recoil matters the process is Compton scattering, which is inelastic.</p></div>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/02/58.webp" alt="Thomson and Compton scattering compared."><figcaption>Thomson and Compton scattering compared. <span>· Lecture 2, slide 58</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/02/59.webp" alt="How scattering produces linearly polarised light."><figcaption>How scattering produces linearly polarised light. <span>· Lecture 2, slide 59</span></figcaption></figure></div>
+<h2 id="polarisation-and-the-stokes-parameters">Polarisation and the Stokes parameters</h2>
+<p>Write the electric field of a wave travelling along $z$ as
+$$E_x=E_1\cos(\omega t),\qquad E_y=E_2\cos(\omega t-\delta),$$
+with amplitudes $E_1,E_2$, angular frequency $\omega$ and relative phase $\delta$. With $\delta=0$ the tip of the field traces a line (<strong>linear</strong> polarisation); with $E_1=E_2$ and $\delta=\pm90^\circ$ it traces a circle (<strong>circular</strong>); in general it traces an ellipse.</p>
+<p>Amplitudes and phases are not directly measurable at these frequencies, but time-averaged intensities are. The four <strong>Stokes parameters</strong> are</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Definition</th>
+<th>Measures</th>
+<th>In terms of polariser readings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$I$</td>
+<td>$E_1^2+E_2^2$</td>
+<td>total intensity</td>
+<td>$I_{0^\circ}+I_{90^\circ}$</td>
+</tr>
+<tr>
+<td>$Q$</td>
+<td>$E_1^2-E_2^2$</td>
+<td>horizontal versus vertical</td>
+<td>$I_{0^\circ}-I_{90^\circ}$</td>
+</tr>
+<tr>
+<td>$U$</td>
+<td>$2E_1E_2\cos\delta$</td>
+<td>$+45^\circ$ versus $-45^\circ$</td>
+<td>$I_{45^\circ}-I_{135^\circ}$</td>
+</tr>
+<tr>
+<td>$V$</td>
+<td>$2E_1E_2\sin\delta$</td>
+<td>right versus left circular</td>
+<td>$I_{R}-I_{L}$</td>
+</tr>
+</tbody>
+</table>
+<p>The linear polarisation fraction is $\sqrt{Q^2+U^2}/I$ and the polarisation angle is $\psi=\frac12\arctan(U/Q)$. For fully polarised light $I^2=Q^2+U^2+V^2$; in general $I^2\ge Q^2+U^2+V^2$. Thomson scattering produces no $V$, so CMB work uses $I,Q,U$.</p>
+<div class="pair"><figure class="fig"><img loading="lazy" src="slides/02/61.webp" alt="Linear, circular and elliptical polarisation. Note that delta=0 gives a line at exactly 45^circ only when E_1=E_2."><figcaption>Linear, circular and elliptical polarisation. Note that $\delta=0$ gives a line at exactly $45^\circ$ only when $E_1=E_2$. <span>· Lecture 2, slide 61</span></figcaption></figure><figure class="fig"><img loading="lazy" src="slides/02/63.webp" alt="Stokes Q and U under rotation, and a coordinate-independent description."><figcaption>Stokes Q and U under rotation, and a coordinate-independent description. <span>· Lecture 2, slide 63</span></figcaption></figure></div>
+<div class="box link"><div class="lab">Maths connection · Maths connection</div><p>$Q$ and $U$ are not vector components. They transform with twice the rotation angle, as derived in <a href="p2-linear-algebra.html#rotations">Linear algebra: rotations</a>. That fact drives all of <a href="08-polarization-1.html">Lecture 8</a>.</p></div>
+<div class="box key"><div class="lab">Key takeaways</div><ul>
+<li>Bolometers measure power and dominate above ~90 GHz; coherent receivers keep phase and dominate at lower frequencies.</li>
+<li>Noise falls as $1/\sqrt{\Delta\nu\,\tau}$, so modern sensitivity comes from very large detector arrays.</li>
+<li>$I_\nu=I_\nu(0)e^{-\tau}+S_\nu(1-e^{-\tau})$ for a uniform slab, with $S_\nu=B_\nu$ in equilibrium.</li>
+<li>$I,Q,U,V$ fully describe the polarisation state using only intensity measurements.</li>
+</ul></div>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<details class="qa"><summary><span>You double both the bandwidth and the integration time. By what factor does the noise fall?</span></summary><div class="in"><p>$\Delta T\propto1/\sqrt{\Delta\nu\,\tau}$, so by a factor $\sqrt4=2$.</p></div></details>
+<details class="qa"><summary><span>Why does surface brightness not fall with distance while flux does?</span></summary><div class="in"><p>Flux falls as $1/d^2$, but so does the solid angle subtended by the source. Intensity is flux per solid angle, so the two factors cancel (ignoring cosmological redshift).</p></div></details>
+<details class="qa"><summary><span>A detector measures 10 units through a 0° polariser, 6 through 90°, 8 through 45° and 8 through 135°. Find I, Q, U and the polarisation fraction.</span></summary><div class="in"><p>$I=16$, $Q=4$, $U=0$. The linear polarisation fraction is $4/16=25\%$, at angle $\psi=0^\circ$.</p></div></details><h2 id="all-65-slides-from-this-lecture">All 65 slides from this lecture</h2><p>Every slide, with all its plots, diagrams and photographs. Click one to open it full screen; use ← → to move through the deck.</p><div class="gallery"><button aria-label="Slide 1"><img loading="lazy" src="slides/02/01.webp" alt="Lecture 2 slide 1"><span>1</span></button><button aria-label="Slide 2"><img loading="lazy" src="slides/02/02.webp" alt="Lecture 2 slide 2"><span>2</span></button><button aria-label="Slide 3"><img loading="lazy" src="slides/02/03.webp" alt="Lecture 2 slide 3"><span>3</span></button><button aria-label="Slide 4"><img loading="lazy" src="slides/02/04.webp" alt="Lecture 2 slide 4"><span>4</span></button><button aria-label="Slide 5"><img loading="lazy" src="slides/02/05.webp" alt="Lecture 2 slide 5"><span>5</span></button><button aria-label="Slide 6"><img loading="lazy" src="slides/02/06.webp" alt="Lecture 2 slide 6"><span>6</span></button><button aria-label="Slide 7"><img loading="lazy" src="slides/02/07.webp" alt="Lecture 2 slide 7"><span>7</span></button><button aria-label="Slide 8"><img loading="lazy" src="slides/02/08.webp" alt="Lecture 2 slide 8"><span>8</span></button><button aria-label="Slide 9"><img loading="lazy" src="slides/02/09.webp" alt="Lecture 2 slide 9"><span>9</span></button><button aria-label="Slide 10"><img loading="lazy" src="slides/02/10.webp" alt="Lecture 2 slide 10"><span>10</span></button><button aria-label="Slide 11"><img loading="lazy" src="slides/02/11.webp" alt="Lecture 2 slide 11"><span>11</span></button><button aria-label="Slide 12"><img loading="lazy" src="slides/02/12.webp" alt="Lecture 2 slide 12"><span>12</span></button><button aria-label="Slide 13"><img loading="lazy" src="slides/02/13.webp" alt="Lecture 2 slide 13"><span>13</span></button><button aria-label="Slide 14"><img loading="lazy" src="slides/02/14.webp" alt="Lecture 2 slide 14"><span>14</span></button><button aria-label="Slide 15"><img loading="lazy" src="slides/02/15.webp" alt="Lecture 2 slide 15"><span>15</span></button><button aria-label="Slide 16"><img loading="lazy" src="slides/02/16.webp" alt="Lecture 2 slide 16"><span>16</span></button><button aria-label="Slide 17"><img loading="lazy" src="slides/02/17.webp" alt="Lecture 2 slide 17"><span>17</span></button><button aria-label="Slide 18"><img loading="lazy" src="slides/02/18.webp" alt="Lecture 2 slide 18"><span>18</span></button><button aria-label="Slide 19"><img loading="lazy" src="slides/02/19.webp" alt="Lecture 2 slide 19"><span>19</span></button><button aria-label="Slide 20"><img loading="lazy" src="slides/02/20.webp" alt="Lecture 2 slide 20"><span>20</span></button><button aria-label="Slide 21"><img loading="lazy" src="slides/02/21.webp" alt="Lecture 2 slide 21"><span>21</span></button><button aria-label="Slide 22"><img loading="lazy" src="slides/02/22.webp" alt="Lecture 2 slide 22"><span>22</span></button><button aria-label="Slide 23"><img loading="lazy" src="slides/02/23.webp" alt="Lecture 2 slide 23"><span>23</span></button><button aria-label="Slide 24"><img loading="lazy" src="slides/02/24.webp" alt="Lecture 2 slide 24"><span>24</span></button><button aria-label="Slide 25"><img loading="lazy" src="slides/02/25.webp" alt="Lecture 2 slide 25"><span>25</span></button><button aria-label="Slide 26"><img loading="lazy" src="slides/02/26.webp" alt="Lecture 2 slide 26"><span>26</span></button><button aria-label="Slide 27"><img loading="lazy" src="slides/02/27.webp" alt="Lecture 2 slide 27"><span>27</span></button><button aria-label="Slide 28"><img loading="lazy" src="slides/02/28.webp" alt="Lecture 2 slide 28"><span>28</span></button><button aria-label="Slide 29"><img loading="lazy" src="slides/02/29.webp" alt="Lecture 2 slide 29"><span>29</span></button><button aria-label="Slide 30"><img loading="lazy" src="slides/02/30.webp" alt="Lecture 2 slide 30"><span>30</span></button><button aria-label="Slide 31"><img loading="lazy" src="slides/02/31.webp" alt="Lecture 2 slide 31"><span>31</span></button><button aria-label="Slide 32"><img loading="lazy" src="slides/02/32.webp" alt="Lecture 2 slide 32"><span>32</span></button><button aria-label="Slide 33"><img loading="lazy" src="slides/02/33.webp" alt="Lecture 2 slide 33"><span>33</span></button><button aria-label="Slide 34"><img loading="lazy" src="slides/02/34.webp" alt="Lecture 2 slide 34"><span>34</span></button><button aria-label="Slide 35"><img loading="lazy" src="slides/02/35.webp" alt="Lecture 2 slide 35"><span>35</span></button><button aria-label="Slide 36"><img loading="lazy" src="slides/02/36.webp" alt="Lecture 2 slide 36"><span>36</span></button><button aria-label="Slide 37"><img loading="lazy" src="slides/02/37.webp" alt="Lecture 2 slide 37"><span>37</span></button><button aria-label="Slide 38"><img loading="lazy" src="slides/02/38.webp" alt="Lecture 2 slide 38"><span>38</span></button><button aria-label="Slide 39"><img loading="lazy" src="slides/02/39.webp" alt="Lecture 2 slide 39"><span>39</span></button><button aria-label="Slide 40"><img loading="lazy" src="slides/02/40.webp" alt="Lecture 2 slide 40"><span>40</span></button><button aria-label="Slide 41"><img loading="lazy" src="slides/02/41.webp" alt="Lecture 2 slide 41"><span>41</span></button><button aria-label="Slide 42"><img loading="lazy" src="slides/02/42.webp" alt="Lecture 2 slide 42"><span>42</span></button><button aria-label="Slide 43"><img loading="lazy" src="slides/02/43.webp" alt="Lecture 2 slide 43"><span>43</span></button><button aria-label="Slide 44"><img loading="lazy" src="slides/02/44.webp" alt="Lecture 2 slide 44"><span>44</span></button><button aria-label="Slide 45"><img loading="lazy" src="slides/02/45.webp" alt="Lecture 2 slide 45"><span>45</span></button><button aria-label="Slide 46"><img loading="lazy" src="slides/02/46.webp" alt="Lecture 2 slide 46"><span>46</span></button><button aria-label="Slide 47"><img loading="lazy" src="slides/02/47.webp" alt="Lecture 2 slide 47"><span>47</span></button><button aria-label="Slide 48"><img loading="lazy" src="slides/02/48.webp" alt="Lecture 2 slide 48"><span>48</span></button><button aria-label="Slide 49"><img loading="lazy" src="slides/02/49.webp" alt="Lecture 2 slide 49"><span>49</span></button><button aria-label="Slide 50"><img loading="lazy" src="slides/02/50.webp" alt="Lecture 2 slide 50"><span>50</span></button><button aria-label="Slide 51"><img loading="lazy" src="slides/02/51.webp" alt="Lecture 2 slide 51"><span>51</span></button><button aria-label="Slide 52"><img loading="lazy" src="slides/02/52.webp" alt="Lecture 2 slide 52"><span>52</span></button><button aria-label="Slide 53"><img loading="lazy" src="slides/02/53.webp" alt="Lecture 2 slide 53"><span>53</span></button><button aria-label="Slide 54"><img loading="lazy" src="slides/02/54.webp" alt="Lecture 2 slide 54"><span>54</span></button><button aria-label="Slide 55"><img loading="lazy" src="slides/02/55.webp" alt="Lecture 2 slide 55"><span>55</span></button><button aria-label="Slide 56"><img loading="lazy" src="slides/02/56.webp" alt="Lecture 2 slide 56"><span>56</span></button><button aria-label="Slide 57"><img loading="lazy" src="slides/02/57.webp" alt="Lecture 2 slide 57"><span>57</span></button><button aria-label="Slide 58"><img loading="lazy" src="slides/02/58.webp" alt="Lecture 2 slide 58"><span>58</span></button><button aria-label="Slide 59"><img loading="lazy" src="slides/02/59.webp" alt="Lecture 2 slide 59"><span>59</span></button><button aria-label="Slide 60"><img loading="lazy" src="slides/02/60.webp" alt="Lecture 2 slide 60"><span>60</span></button><button aria-label="Slide 61"><img loading="lazy" src="slides/02/61.webp" alt="Lecture 2 slide 61"><span>61</span></button><button aria-label="Slide 62"><img loading="lazy" src="slides/02/62.webp" alt="Lecture 2 slide 62"><span>62</span></button><button aria-label="Slide 63"><img loading="lazy" src="slides/02/63.webp" alt="Lecture 2 slide 63"><span>63</span></button><button aria-label="Slide 64"><img loading="lazy" src="slides/02/64.webp" alt="Lecture 2 slide 64"><span>64</span></button><button aria-label="Slide 65"><img loading="lazy" src="slides/02/65.webp" alt="Lecture 2 slide 65"><span>65</span></button></div><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="01-introduction.html"><small>← Previous</small>History, context & experiments</a><a href="03-thermal-spectrum-1.html"><small>Next →</small>Thermal spectrum I: blackbody & distortions</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#the-atmosphere-sets-the-rules">The atmosphere sets the rules</a><a class="h2" href="#two-families-of-detector">Two families of detector</a><a class="h2" href="#modern-sensors-and-arrays">Modern sensors and arrays</a><a class="h2" href="#describing-radiation">Describing radiation</a><a class="h2" href="#the-planck-function-and-its-limits">The Planck function and its limits</a><a class="h2" href="#brightness-temperature-and-antenna-temperature">Brightness temperature and antenna temperature</a><a class="h2" href="#noise-and-the-radiometer-equation">Noise and the radiometer equation</a><a class="h2" href="#beams-and-resolution">Beams and resolution</a><a class="h2" href="#radiative-transfer">Radiative transfer</a><a class="h2" href="#kirchhoff-s-law">Kirchhoff&#x27;s law</a><a class="h2" href="#scattering-mean-free-path-and-polarisation">Scattering, mean free path and polarisation</a><a class="h2" href="#polarisation-and-the-stokes-parameters">Polarisation and the Stokes parameters</a><a class="h2" href="#check-your-understanding">Check your understanding</a><a class="h2" href="#all-65-slides-from-this-lecture">All 65 slides from this lecture</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

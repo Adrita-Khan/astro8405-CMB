@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossary &amp; notation · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="glossary" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary" class="on"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Revision</div><h1>Glossary & notation</h1><p>Use the search box (press <code>/</code>) to jump to the full discussion of any term.</p>
+<h2 id="terms">Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acoustic peaks</td>
+<td>maxima in the power spectrum from standing sound waves caught at extreme compression or rarefaction</td>
+</tr>
+<tr>
+<td>Adiabatic perturbation</td>
+<td>a perturbation in which all species are compressed by the same factor</td>
+</tr>
+<tr>
+<td>AME</td>
+<td>anomalous microwave emission, probably from spinning dust</td>
+</tr>
+<tr>
+<td>Anisotropy</td>
+<td>variation with direction on the sky</td>
+</tr>
+<tr>
+<td>Antenna temperature</td>
+<td>received power per unit bandwidth divided by $k$</td>
+</tr>
+<tr>
+<td>BAO</td>
+<td>baryon acoustic oscillations: the sound-horizon scale imprinted in the galaxy distribution</td>
+</tr>
+<tr>
+<td>Baryon loading</td>
+<td>the effect of baryon inertia on acoustic oscillations</td>
+</tr>
+<tr>
+<td>Beam dilution</td>
+<td>reduction of the measured signal when a source is smaller than the telescope beam</td>
+</tr>
+<tr>
+<td>Bispectrum</td>
+<td>Fourier or harmonic transform of the three-point correlation function</td>
+</tr>
+<tr>
+<td>Bolometer</td>
+<td>detector that measures absorbed power through a temperature rise</td>
+</tr>
+<tr>
+<td>CIB</td>
+<td>cosmic infrared background, from unresolved dusty galaxies</td>
+</tr>
+<tr>
+<td>Comoving</td>
+<td>measured in coordinates that expand with the universe</td>
+</tr>
+<tr>
+<td>Cosmic variance</td>
+<td>irreducible uncertainty from having one sky to observe</td>
+</tr>
+<tr>
+<td>Decoupling (photon)</td>
+<td>the epoch when the photon scattering rate falls below the expansion rate</td>
+</tr>
+<tr>
+<td>Delensing</td>
+<td>removal of lensing-induced B modes using an estimate of the lensing field</td>
+</tr>
+<tr>
+<td>E mode</td>
+<td>parity-even part of the polarisation field</td>
+</tr>
+<tr>
+<td>B mode</td>
+<td>parity-odd part of the polarisation field</td>
+</tr>
+<tr>
+<td>Foreground</td>
+<td>any emission between us and the CMB that contaminates the measurement</td>
+</tr>
+<tr>
+<td>HEALPix</td>
+<td>a scheme for dividing the sphere into equal-area pixels</td>
+</tr>
+<tr>
+<td>HEMT</td>
+<td>high-electron-mobility transistor, the amplifier in coherent receivers</td>
+</tr>
+<tr>
+<td>ILC</td>
+<td>internal linear combination, a blind component-separation method</td>
+</tr>
+<tr>
+<td>Inflation</td>
+<td>an early epoch of accelerated, near-exponential expansion</td>
+</tr>
+<tr>
+<td>ISW</td>
+<td>integrated Sachs–Wolfe effect, from time-varying potentials</td>
+</tr>
+<tr>
+<td>Last-scattering surface</td>
+<td>the shell from which CMB photons last scattered, at $z\approx1090$</td>
+</tr>
+<tr>
+<td>MKID</td>
+<td>microwave kinetic inductance detector</td>
+</tr>
+<tr>
+<td>Multipole $\ell$</td>
+<td>index of spherical harmonic; angular scale is about $180^\circ/\ell$</td>
+</tr>
+<tr>
+<td>Optical depth</td>
+<td>expected number of absorption or scattering events along a path</td>
+</tr>
+<tr>
+<td>Peculiar velocity</td>
+<td>velocity relative to the uniform expansion</td>
+</tr>
+<tr>
+<td>Recombination</td>
+<td>formation of neutral hydrogen from protons and electrons</td>
+</tr>
+<tr>
+<td>Reionisation</td>
+<td>re-ionisation of the intergalactic gas by the first luminous sources</td>
+</tr>
+<tr>
+<td>Sachs–Wolfe effect</td>
+<td>large-scale anisotropy from potentials at last scattering</td>
+</tr>
+<tr>
+<td>Silk damping</td>
+<td>erasure of small-scale fluctuations by photon diffusion</td>
+</tr>
+<tr>
+<td>Sound horizon</td>
+<td>comoving distance a sound wave travelled before last scattering</td>
+</tr>
+<tr>
+<td>Spectral distortion</td>
+<td>departure of the CMB spectrum from a Planck curve</td>
+</tr>
+<tr>
+<td>SZ effect</td>
+<td>Sunyaev–Zeldovich effect: CMB scattering off free electrons in clusters and other structures</td>
+</tr>
+<tr>
+<td>Tensor modes</td>
+<td>gravitational-wave perturbations of the metric</td>
+</tr>
+<tr>
+<td>TES</td>
+<td>transition-edge sensor, a superconducting bolometer thermometer</td>
+</tr>
+<tr>
+<td>TOD</td>
+<td>time-ordered data</td>
+</tr>
+<tr>
+<td>Visibility function</td>
+<td>probability distribution of the redshift of last scattering</td>
+</tr>
+<tr>
+<td>WHIM</td>
+<td>warm–hot intergalactic medium</td>
+</tr>
+</tbody>
+</table>
+<h2 id="symbols">Symbols</h2>
+<p>Some letters are reused in different lectures. The last column says where each meaning applies.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Typical value or units</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$a$</td>
+<td>scale factor</td>
+<td>1 today</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$\mathbf a$</td>
+<td>CMB spectral response vector</td>
+<td>all ones in thermodynamic units</td>
+<td>L10</td>
+</tr>
+<tr>
+<td>$a_{\ell m}$</td>
+<td>spherical harmonic coefficient</td>
+<td>μK or dimensionless</td>
+<td>L5 onwards</td>
+</tr>
+<tr>
+<td>$A_s,\ A_t$</td>
+<td>scalar, tensor primordial amplitude</td>
+<td>$A_s\approx2.1\times10^{-9}$</td>
+<td>L6, L9</td>
+</tr>
+<tr>
+<td>$\alpha_\nu$</td>
+<td>linear absorption coefficient</td>
+<td>m⁻¹</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>$\boldsymbol\alpha$</td>
+<td>lensing deflection angle</td>
+<td>$\sim2'$</td>
+<td>L12</td>
+</tr>
+<tr>
+<td>$\beta$</td>
+<td>$v/c$</td>
+<td>$1.23\times10^{-3}$ for the Sun</td>
+<td>L5, L13</td>
+</tr>
+<tr>
+<td>$\beta_d,\ \beta_s$</td>
+<td>dust emissivity index, synchrotron index</td>
+<td>$1.5$, $-3$</td>
+<td>L10</td>
+</tr>
+<tr>
+<td>$B_\nu$</td>
+<td>Planck function</td>
+<td>W m⁻² Hz⁻¹ sr⁻¹</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>$c_s$</td>
+<td>sound speed</td>
+<td>$\le c/\sqrt3$</td>
+<td>L6, L7</td>
+</tr>
+<tr>
+<td>$C_\ell$</td>
+<td>angular power spectrum</td>
+<td>μK²</td>
+<td>L5 onwards</td>
+</tr>
+<tr>
+<td>$C$ (matrix)</td>
+<td>channel covariance matrix</td>
+<td>μK²</td>
+<td>L10</td>
+</tr>
+<tr>
+<td>$\mathcal D_\ell$</td>
+<td>$\ell(\ell+1)C_\ell/2\pi$</td>
+<td>μK²</td>
+<td>L5 onwards</td>
+</tr>
+<tr>
+<td>$D_A$</td>
+<td>angular diameter distance</td>
+<td>Mpc</td>
+<td>L12, L14</td>
+</tr>
+<tr>
+<td>$\delta$</td>
+<td>density contrast</td>
+<td>dimensionless</td>
+<td>L6, L13, L14</td>
+</tr>
+<tr>
+<td>$\delta$ (in polarisation)</td>
+<td>phase difference between field components</td>
+<td>radians</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>$\delta$ (in synchrotron)</td>
+<td>electron energy index</td>
+<td>$\approx3$</td>
+<td>L10</td>
+</tr>
+<tr>
+<td>$\epsilon,\ \eta$</td>
+<td>slow-roll parameters</td>
+<td>$\ll1$</td>
+<td>L6, L9</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>conformal time</td>
+<td>Gyr or Mpc$/c$</td>
+<td>L5, L6</td>
+</tr>
+<tr>
+<td>$\eta_b$</td>
+<td>baryon-to-photon ratio</td>
+<td>$6\times10^{-10}$</td>
+<td>L3, L4</td>
+</tr>
+<tr>
+<td>$f$</td>
+<td>linear growth rate</td>
+<td>$\approx\Omega_m^{0.545}$</td>
+<td>L13, L14</td>
+</tr>
+<tr>
+<td>$f(x),\ g(x)$</td>
+<td>tSZ spectral functions</td>
+<td>dimensionless</td>
+<td>L13</td>
+</tr>
+<tr>
+<td>$f_{\rm NL}$</td>
+<td>non-Gaussianity amplitude</td>
+<td>consistent with 0</td>
+<td>L11</td>
+</tr>
+<tr>
+<td>$f_{\rm sky}$</td>
+<td>observed fraction of the sky</td>
+<td>$0$–$1$</td>
+<td>L5</td>
+</tr>
+<tr>
+<td>$g(z)$</td>
+<td>visibility function</td>
+<td>per unit $z$</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>$\Gamma$</td>
+<td>interaction rate</td>
+<td>s⁻¹</td>
+<td>L3, L4</td>
+</tr>
+<tr>
+<td>$H,\ H_0$</td>
+<td>Hubble parameter, Hubble constant</td>
+<td>$H_0\approx67$–$73$ km s⁻¹ Mpc⁻¹</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$I_\nu$</td>
+<td>specific intensity</td>
+<td>W m⁻² Hz⁻¹ sr⁻¹</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>$j_\nu$</td>
+<td>emission coefficient</td>
+<td>W m⁻³ Hz⁻¹ sr⁻¹</td>
+<td>L2, L10</td>
+</tr>
+<tr>
+<td>$k$</td>
+<td>Boltzmann constant, or comoving wavenumber (from context)</td>
+<td>J K⁻¹, or Mpc⁻¹</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$k_*$</td>
+<td>pivot wavenumber</td>
+<td>$0.002$ or $0.05$ Mpc⁻¹</td>
+<td>L6, L9</td>
+</tr>
+<tr>
+<td>$\kappa$</td>
+<td>lensing convergence</td>
+<td>dimensionless</td>
+<td>L12</td>
+</tr>
+<tr>
+<td>$\ell$</td>
+<td>multipole</td>
+<td>integer</td>
+<td>L5 onwards</td>
+</tr>
+<tr>
+<td>$\mu$</td>
+<td>chemical potential distortion parameter</td>
+<td>$&lt;9\times10^{-5}$</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>photon occupation number, or a number density</td>
+<td>dimensionless, or m⁻³</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>$n_s,\ n_t$</td>
+<td>scalar, tensor spectral index</td>
+<td>$0.965$, unknown</td>
+<td>L6, L9</td>
+</tr>
+<tr>
+<td>$\nu$</td>
+<td>frequency (peak height in L14)</td>
+<td>Hz</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$\Omega_i$</td>
+<td>density parameter of component $i$</td>
+<td>dimensionless</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$\phi$</td>
+<td>azimuth, inflaton field, or lensing potential</td>
+<td>depends</td>
+<td>L5, L6, L12</td>
+</tr>
+<tr>
+<td>$\Phi$</td>
+<td>Newtonian gravitational potential</td>
+<td>$\Phi/c^2\sim10^{-5}$</td>
+<td>L6, L12</td>
+</tr>
+<tr>
+<td>$P(k),\ \mathcal P(k)$</td>
+<td>power spectrum, dimensionless power spectrum</td>
+<td></td>
+<td>L6, L11</td>
+</tr>
+<tr>
+<td>$Q$</td>
+<td>Stokes parameter, or hydrogen binding energy in L4</td>
+<td>μK, or 13.6 eV</td>
+<td>L2, L4, L8</td>
+</tr>
+<tr>
+<td>$r$</td>
+<td>tensor-to-scalar ratio</td>
+<td>$&lt;0.036$</td>
+<td>L9</td>
+</tr>
+<tr>
+<td>$r_s$</td>
+<td>sound horizon</td>
+<td>$\approx145$ Mpc</td>
+<td>L6, L7</td>
+</tr>
+<tr>
+<td>$R$</td>
+<td>baryon loading $3\rho_b/4\rho_\gamma$</td>
+<td>$\approx0.6$ at $z_*$</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>$\mathcal R$</td>
+<td>primordial curvature perturbation</td>
+<td>dimensionless</td>
+<td>L6</td>
+</tr>
+<tr>
+<td>$\sigma_T$</td>
+<td>Thomson cross-section</td>
+<td>$6.65\times10^{-29}$ m²</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$\sigma_8$</td>
+<td>rms matter fluctuation in $8h^{-1}$ Mpc spheres</td>
+<td>$\approx0.81$</td>
+<td>L12, L14</td>
+</tr>
+<tr>
+<td>$T_0$</td>
+<td>CMB temperature today</td>
+<td>$2.7255$ K</td>
+<td>throughout</td>
+</tr>
+<tr>
+<td>$\tau$</td>
+<td>optical depth (integration time in the radiometer equation)</td>
+<td>$0.054$ for reionisation</td>
+<td>L2, L4, L7, L8</td>
+</tr>
+<tr>
+<td>$\tau_e$</td>
+<td>cluster Thomson optical depth</td>
+<td>$10^{-3}$–$10^{-2}$</td>
+<td>L13, L14</td>
+</tr>
+<tr>
+<td>$\theta_*$</td>
+<td>angular size of the sound horizon</td>
+<td>$0.0104$ rad</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>$U,\ V$</td>
+<td>Stokes parameters</td>
+<td>μK</td>
+<td>L2, L8</td>
+</tr>
+<tr>
+<td>$x$</td>
+<td>$h\nu/kT$, dimensionless frequency</td>
+<td>$\nu/56.8$ GHz today</td>
+<td>L3, L13</td>
+</tr>
+<tr>
+<td>$X,\ X_e$</td>
+<td>ionised fraction</td>
+<td>$0$–$1$</td>
+<td>L4</td>
+</tr>
+<tr>
+<td>$y$</td>
+<td>Compton-y parameter</td>
+<td>$10^{-6}$–$10^{-4}$</td>
+<td>L3, L13</td>
+</tr>
+<tr>
+<td>$Y_{\ell m}$</td>
+<td>spherical harmonic</td>
+<td>dimensionless</td>
+<td>L5</td>
+</tr>
+<tr>
+<td>$z$</td>
+<td>redshift</td>
+<td>$z_*\approx1090$</td>
+<td>throughout</td>
+</tr>
+</tbody>
+</table><nav class="pager"><a href="formulas.html"><small>← Previous</small>Formula sheet</a><a href="slide-notes.html"><small>Next →</small>Notes on the slides</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#terms">Terms</a><a class="h2" href="#symbols">Symbols</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

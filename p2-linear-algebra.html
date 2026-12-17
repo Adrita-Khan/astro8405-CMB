@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear algebra · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="p2-linear-algebra" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track class="on"><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Prerequisite 2 of 6</div><h1>Linear algebra</h1><p class="lede">Vectors, matrices, rotations, eigenvalues, covariance, Lagrange multipliers</p><p>Linear algebra enters the course in three places: rotating polarisation measurements, turning telescope data into maps, and separating the CMB from foregrounds. All three need only the material below.</p>
+<h2 id="vectors-and-inner-products">Vectors and inner products</h2>
+<p>A vector $\mathbf x$ is an ordered list of $n$ numbers. In CMB work those numbers might be the temperatures of $n$ pixels, or the signal in one pixel at $n$ frequencies. The <strong>inner product</strong> (dot product) of two vectors is
+$$\mathbf x^{T}\mathbf y=\sum_{i=1}^n x_iy_i=\lvert\mathbf x\rvert\lvert\mathbf y\rvert\cos\theta,$$
+where the superscript $T$ (transpose) turns a column into a row and $\theta$ is the angle between them. Two vectors are <strong>orthogonal</strong> if their inner product is zero.</p>
+<p>The same idea extends to functions, with the sum replaced by an integral: $\int f(x)g^*(x)\,dx$. This is why one can speak of sine waves or spherical harmonics as orthogonal <em>basis vectors</em>.</p>
+<h2 id="matrices">Matrices</h2>
+<p>An $m\times n$ matrix $A$ maps an $n$-vector to an $m$-vector: $(A\mathbf x)_i=\sum_jA_{ij}x_j$. Read the dimensions first; they tell you what the object does.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Definition</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product</td>
+<td>$(AB)_{ik}=\sum_jA_{ij}B_{jk}$</td>
+<td>order matters: $AB\neq BA$ in general</td>
+</tr>
+<tr>
+<td>Transpose</td>
+<td>$(A^T)_{ij}=A_{ji}$</td>
+<td>$(AB)^T=B^TA^T$</td>
+</tr>
+<tr>
+<td>Inverse</td>
+<td>$A^{-1}A=I$</td>
+<td>square matrices with non-zero determinant only</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>$I_{ij}=\delta_{ij}$</td>
+<td>$\delta_{ij}$ is the Kronecker delta: 1 if $i=j$, else 0</td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td>$A^T=A$</td>
+<td>covariance matrices are symmetric</td>
+</tr>
+<tr>
+<td>Orthogonal</td>
+<td>$R^TR=I$</td>
+<td>rotations; lengths are preserved</td>
+</tr>
+</tbody>
+</table>
+<div class="box ex"><div class="lab">Worked example · A pointing matrix</div><p>A telescope observes a sky of 3 pixels, $\mathbf x=(x_1,x_2,x_3)^T$, and takes 4 samples while looking at pixels 1, 2, 3, 2. The data are $\mathbf y=A\mathbf x$ with
+$$A=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}.$$
+Each row has a single 1 saying where the telescope was pointing. $A^TA=\mathrm{diag}(1,2,1)$ counts the hits per pixel, and $(A^TA)^{-1}A^T\mathbf y$ averages the samples that fell in each pixel. That is map-making in miniature.</p></div>
+<h2 id="rotations">Rotations</h2>
+<p>Rotating the coordinate axes anticlockwise by $\alpha$ changes the components of a vector by
+$$\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}\cos\alpha&amp;\sin\alpha\\-\sin\alpha&amp;\cos\alpha\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.$$</p>
+<p>A <strong>rank-2 tensor</strong> $M$ (a $2\times2$ matrix describing, for example, the field correlations of a light wave) has two indices, so it picks up the rotation twice: $M'=RMR^T$. A symmetric traceless tensor
+$$M=\begin{pmatrix}Q&amp;U\\U&amp;-Q\end{pmatrix}$$
+therefore transforms with angle $2\alpha$.</p>
+<details class="deriv"><summary>Derivation: Why Q and U rotate with twice the angle</summary><div class="in"><p>Write $c=\cos\alpha$, $s=\sin\alpha$ and compute the top-left entry of $RMR^T$:
+$$Q'=c^2Q+2scU-s^2Q=(c^2-s^2)Q+2scU=Q\cos2\alpha+U\sin2\alpha.$$
+The top-right entry gives
+$$U'=-scQ+c^2U-s^2U-scQ=-Q\sin2\alpha+U\cos2\alpha.$$
+The double-angle identities have appeared by themselves. A rotation by $45^\circ$ turns $Q$ into $-U$ and $U$ into $Q$.</p></div></details>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>The Stokes parameters in <a href="02-detectors-radiation.html">Lecture 2</a> and the E/B decomposition in <a href="08-polarization-1.html">Lecture 8</a>, where the rotation angle is $2\phi_{\boldsymbol\ell}$.</p></div>
+<h2 id="eigenvalues-and-eigenvectors">Eigenvalues and eigenvectors</h2>
+<p>A non-zero vector $\mathbf v$ is an <strong>eigenvector</strong> of $A$ with <strong>eigenvalue</strong> $\lambda$ if $A\mathbf v=\lambda\mathbf v$: the matrix only stretches it. Eigenvalues solve $\det(A-\lambda I)=0$. A real symmetric matrix always has real eigenvalues and orthogonal eigenvectors, so in the basis of its eigenvectors it is diagonal.</p>
+<div class="box ex"><div class="lab">Worked example · Principal axes of a polarisation tensor</div><p>For $M=\begin{pmatrix}Q&amp;U\\U&amp;-Q\end{pmatrix}$, $\det(M-\lambda I)=\lambda^2-Q^2-U^2=0$, so $\lambda=\pm\sqrt{Q^2+U^2}=\pm P$. The eigenvector for $+P$ points at angle $\psi=\frac12\arctan(U/Q)$. So $P$ is the polarised intensity and $\psi$ the polarisation angle.</p></div>
+<h2 id="quadratic-forms-and-the-covariance-matrix">Quadratic forms and the covariance matrix</h2>
+<p>For a symmetric matrix $N$, the scalar $\mathbf r^TN\mathbf r=\sum_{ij}r_iN_{ij}r_j$ is a <strong>quadratic form</strong>. The most important matrix of this kind is the covariance matrix of a random vector $\mathbf x$:
+$$C_{ij}=\big\langle(x_i-\langle x_i\rangle)(x_j-\langle x_j\rangle)\big\rangle .$$
+Diagonal entries $C_{ii}$ are variances; off-diagonal entries say how strongly two components fluctuate together. For any fixed weight vector $\mathbf w$, the combination $\mathbf w^T\mathbf x$ has variance
+$$\mathrm{Var}(\mathbf w^T\mathbf x)=\mathbf w^TC\mathbf w.$$</p>
+<div class="box ex"><div class="lab">Worked example · Averaging two correlated channels</div><p>Two channels have unit variance and correlation $\rho$, so $C=\begin{pmatrix}1&amp;\rho\\\rho&amp;1\end{pmatrix}$. Their plain average has $\mathbf w=(\frac12,\frac12)^T$ and variance $\mathbf w^TC\mathbf w=(1+\rho)/2$. If the noise is independent ($\rho=0$) averaging halves the variance. If it is fully correlated ($\rho=1$, like a common atmosphere) averaging gains nothing.</p></div>
+<h2 id="differentiating-with-respect-to-a-vector">Differentiating with respect to a vector</h2>
+<p>Minimising a function of many variables means setting its gradient to zero. Two rules cover the course ($C$ symmetric):
+$$\nabla_{\mathbf w}(\mathbf a^T\mathbf w)=\mathbf a,\qquad \nabla_{\mathbf w}(\mathbf w^TC\mathbf w)=2C\mathbf w.$$</p>
+<h2 id="least-squares">Least squares</h2>
+<p>Suppose data $\mathbf y$ are a linear function of unknowns $\mathbf x$ plus noise, $\mathbf y=A\mathbf x+\mathbf n$, and the noise has covariance $N$. The best estimate minimises
+$$\chi^2(\mathbf x)=(\mathbf y-A\mathbf x)^TN^{-1}(\mathbf y-A\mathbf x).$$
+The factor $N^{-1}$ gives noisy samples less say.</p>
+<details class="deriv"><summary>Derivation: The generalised least-squares solution</summary><div class="in"><p>Expand: $\chi^2=\mathbf y^TN^{-1}\mathbf y-2\mathbf x^TA^TN^{-1}\mathbf y+\mathbf x^TA^TN^{-1}A\mathbf x$.
+Differentiate with respect to $\mathbf x$ and set to zero:
+$$-2A^TN^{-1}\mathbf y+2A^TN^{-1}A\mathbf x=0\quad\Longrightarrow\quad\boxed{\hat{\mathbf x}=(A^TN^{-1}A)^{-1}A^TN^{-1}\mathbf y}$$
+Substituting $\mathbf y=A\mathbf x+\mathbf n$ shows $\langle\hat{\mathbf x}\rangle=\mathbf x$ (unbiased), and the covariance of the estimate is $(A^TN^{-1}A)^{-1}$.</p></div></details>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>This is the optimal map-maker of <a href="11-map-making-anomalies.html">Lecture 11</a>, and the inversion of $\mathbf x=A\mathbf s+\mathbf n$ in <a href="10-component-separation.html">Lecture 10</a>.</p></div>
+<h2 id="constrained-optimisation-lagrange-multipliers">Constrained optimisation: Lagrange multipliers</h2>
+<p>To minimise $f(\mathbf w)$ subject to a constraint $g(\mathbf w)=0$, note that at the answer you cannot lower $f$ by moving <em>along</em> the constraint. So the gradient of $f$ must be perpendicular to the constraint surface, which means it is parallel to $\nabla g$:
+$$\nabla f=\lambda\nabla g.$$
+The unknown constant $\lambda$ is the <strong>Lagrange multiplier</strong>. Solve this together with $g=0$.</p>
+<div class="box ex"><div class="lab">Worked example · Minimum-variance weights for two thermometers</div><p>Two independent thermometers read the same temperature with variances $\sigma_1^2,\sigma_2^2$. Minimise $f=w_1^2\sigma_1^2+w_2^2\sigma_2^2$ subject to $g=w_1+w_2-1=0$ (so the average is unbiased). The conditions $2w_i\sigma_i^2=\lambda$ give $w_i\propto1/\sigma_i^2$, and the constraint fixes
+$$w_1=\frac{1/\sigma_1^2}{1/\sigma_1^2+1/\sigma_2^2}.$$
+With $\sigma_1=1$ and $\sigma_2=2$, the weights are $0.8$ and $0.2$.</p></div>
+<div class="box link"><div class="lab">Maths connection · Where this is used</div><p>Replace "thermometers" by "frequency channels", allow correlated errors, and this example <em>is</em> the Internal Linear Combination of <a href="10-component-separation.html">Lecture 10</a>: $\mathbf w=C^{-1}\mathbf a/(\mathbf a^TC^{-1}\mathbf a)$. A full derivation is in the <a href="p6-derivations.html">Derivations workbook</a>.</p></div>
+<h2 id="self-test">Self-test</h2>
+<details class="qa"><summary><span>A map has $10^6$ pixels. How many independent entries does its pixel covariance matrix have?</span></summary><div class="in"><p>It is symmetric, so $n(n+1)/2\approx5\times10^{11}$. This is why CMB analyses work with power spectra or exploit structure instead of inverting dense covariance matrices.</p></div></details>
+<details class="qa"><summary><span>A pure $+Q$ polarisation is viewed in axes rotated by $45^\circ$. What are $Q'$ and $U'$?</span></summary><div class="in"><p>$Q'=Q\cos90^\circ=0$ and $U'=-Q\sin90^\circ=-Q$.</p></div></details>
+<details class="qa"><summary><span>Why does the ILC need the constraint $\mathbf w^T\mathbf a=1$?</span></summary><div class="in"><p>Without it the minimum-variance solution would be $\mathbf w=0$, which removes the foregrounds by removing everything, CMB included.</p></div></details><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="p1-mathematics.html"><small>← Previous</small>Calculus & core mathematics</a><a href="p3-statistics.html"><small>Next →</small>Probability & statistics</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#vectors-and-inner-products">Vectors and inner products</a><a class="h2" href="#matrices">Matrices</a><a class="h2" href="#rotations">Rotations</a><a class="h2" href="#eigenvalues-and-eigenvectors">Eigenvalues and eigenvectors</a><a class="h2" href="#quadratic-forms-and-the-covariance-matrix">Quadratic forms and the covariance matrix</a><a class="h2" href="#differentiating-with-respect-to-a-vector">Differentiating with respect to a vector</a><a class="h2" href="#least-squares">Least squares</a><a class="h2" href="#constrained-optimisation-lagrange-multipliers">Constrained optimisation: Lagrange multipliers</a><a class="h2" href="#self-test">Self-test</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

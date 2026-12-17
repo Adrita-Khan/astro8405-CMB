@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes on the slides · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="slide-notes" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes" class="on"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Revision</div><h1>Notes on the slides</h1><p>While building this guide from the slide decks, a few places turned up where a slide has a typo, a swapped symbol or a simplification that could trip you up in revision. They are collected here. The chapters use the corrected versions and flag each one where it occurs. If something here matters for your exam, it is worth confirming with the lecturer.</p>
+<table>
+<thead>
+<tr>
+<th>Lecture, slide</th>
+<th>The slide says</th>
+<th>Should be, or note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="02-detectors-radiation.html#radiative-transfer">2, slide 52</a></td>
+<td>$\kappa_\nu$ is the linear coefficient, $\alpha_\nu$ the mass coefficient, and $\alpha_\nu=\rho\kappa_\nu$</td>
+<td>The names and the relation contradict each other. With $\alpha_\nu=\rho\kappa_\nu$, $\alpha_\nu$ is the linear coefficient (m⁻¹) and $\kappa_\nu$ the mass coefficient (m² kg⁻¹)</td>
+</tr>
+<tr>
+<td><a href="02-detectors-radiation.html#scattering-mean-free-path-and-polarisation">2, slide 56</a></td>
+<td>Thomson scattering is inelastic</td>
+<td>Thomson scattering is elastic; Compton scattering with recoil is inelastic</td>
+</tr>
+<tr>
+<td><a href="02-detectors-radiation.html#polarisation-and-the-stokes-parameters">2, slide 61</a></td>
+<td>$\delta=0$ gives linear polarisation at 45°</td>
+<td>$\delta=0$ gives linear polarisation; the angle is 45° only if $E_1=E_2$</td>
+</tr>
+<tr>
+<td><a href="03-thermal-spectrum-1.html#properties-of-blackbody-radiation">3, slide 17</a></td>
+<td>$T_{\rm CMB}=3.726$ K</td>
+<td>$2.726$ K</td>
+</tr>
+<tr>
+<td><a href="03-thermal-spectrum-1.html#y-type-distortions">3, slide 32</a> and 4, slide 9</td>
+<td>Comptonisation is inefficient when $\Gamma&gt;H^{-1}$</td>
+<td>When $t_C&gt;H^{-1}$, equivalently $\Gamma&lt;H$</td>
+</tr>
+<tr>
+<td><a href="04-thermal-spectrum-2.html#the-saha-equation">4, slide 22</a></td>
+<td>$\eta\equiv n_\gamma/n_b\approx1.6\times10^9$, then $\eta$ is used in the Saha formula</td>
+<td>The Saha formula as written needs the baryon-to-photon ratio $n_b/n_\gamma\approx6\times10^{-10}$</td>
+</tr>
+<tr>
+<td><a href="05-temperature-anisotropies-1.html#a-cosmology-recap">5, slide 6</a></td>
+<td>de Sitter expansion $a\propto\exp(\Lambda t/3)$</td>
+<td>$a\propto\exp(\sqrt{\Lambda/3}\,t)$</td>
+</tr>
+<tr>
+<td><a href="05-temperature-anisotropies-1.html#cosmic-variance">5, slide 42</a></td>
+<td>cosmic variance and the $\chi^2$ distribution of $\hat C_\ell$</td>
+<td>For reference: it is $(2\ell+1)\hat C_\ell/C_\ell$ that follows $\chi^2_{2\ell+1}$</td>
+</tr>
+<tr>
+<td><a href="06-temperature-anisotropies-2.html#the-primordial-power-spectrum">6, slide 6</a> and 9, slide 17</td>
+<td>pivot scale $k_*=500$ Mpc⁻¹</td>
+<td>$k_*=0.002$ Mpc⁻¹, i.e. $1/(500\ \mathrm{Mpc})$</td>
+</tr>
+<tr>
+<td><a href="06-temperature-anisotropies-2.html#why-the-spectrum-is-slightly-tilted">6, slide 9</a></td>
+<td>"tile"</td>
+<td>tilt</td>
+</tr>
+<tr>
+<td><a href="06-temperature-anisotropies-2.html#the-integrated-sachs-wolfe-effect">6, slide 17</a></td>
+<td>ISW integrand $\partial\phi/\partial r$</td>
+<td>The ISW effect depends on the time derivative $\partial\phi/\partial t$ along the path</td>
+</tr>
+<tr>
+<td><a href="07-temperature-anisotropies-3.html">7, title slide</a></td>
+<td>"Lecture 6"</td>
+<td>This is Lecture 7</td>
+</tr>
+<tr>
+<td><a href="07-temperature-anisotropies-3.html#the-sound-horizon">7, slide 12</a></td>
+<td>sound speed $0.5$–$0.6c$</td>
+<td>At most $c/\sqrt3\approx0.577c$, and about $0.46c$ at recombination</td>
+</tr>
+<tr>
+<td><a href="07-temperature-anisotropies-3.html#from-theory-to-data-and-back">7, slide 26</a></td>
+<td>CMBFAST's speed-up is called the Limber approximation</td>
+<td>CMBFAST uses line-of-sight integration, which is distinct from the Limber approximation</td>
+</tr>
+<tr>
+<td><a href="09-polarization-2.html#the-road-ahead">9, slide 34</a></td>
+<td>LiteBIRD launch in 2027</td>
+<td>Now expected in the 2030s, as in Lecture 1</td>
+</tr>
+<tr>
+<td><a href="10-component-separation.html">10</a> and <a href="11-map-making-anomalies.html">11</a></td>
+<td>slide headers say Lecture 11 and Lecture 10 respectively</td>
+<td>This site follows the file order: component separation is 10, map-making is 11</td>
+</tr>
+<tr>
+<td><a href="14-sz-effect-2.html#finding-clusters">14, slides 6 and 11</a></td>
+<td>different Planck cluster counts (about 1600 and about 1200)</td>
+<td>Both are used in the literature: about 1600 detections in total, about 1200 confirmed</td>
+</tr>
+</tbody>
+</table>
+<p>The explanatory text on this site also adds standard background that is not on the slides (derivation steps, worked examples, practice questions, and some more recent reference values such as the Planck 2018 parameters).</p><nav class="pager"><a href="glossary.html"><small>← Previous</small>Glossary & notation</a></nav></article></main><aside class="toc"></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>

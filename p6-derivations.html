@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Derivations workbook · CMB Study Guide</title>
+<script>try{var t=JSON.parse(localStorage.getItem('cmb:theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:,">
+</head><body data-page="p6-derivations" class="">
+<header class="topbar"><button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><i></i><span>CMB Study Guide</span></a><div class="spacer"></div>
+<div class="search"><input id="q" type="search" placeholder="Search…  ( / )" autocomplete="off" aria-label="Search"><div class="results" id="results"></div></div>
+<button class="iconbtn fsbtn" id="fsDown" aria-label="Smaller text">A−</button><button class="iconbtn fsbtn" id="fsUp" aria-label="Larger text">A+</button>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">◐</button></header>
+<nav class="sidebar"><a href="index.html"><span class="n">⌂</span><span class="t">Home</span></a><h4>Prerequisites</h4><a href="p1-mathematics.html" data-id="p1-mathematics" data-track><span class="n">P1</span><span class="t">Calculus & core mathematics</span></a><a href="p2-linear-algebra.html" data-id="p2-linear-algebra" data-track><span class="n">P2</span><span class="t">Linear algebra</span></a><a href="p3-statistics.html" data-id="p3-statistics" data-track><span class="n">P3</span><span class="t">Probability & statistics</span></a><a href="p4-fourier-harmonics.html" data-id="p4-fourier-harmonics" data-track><span class="n">P4</span><span class="t">Fourier analysis & spherical harmonics</span></a><a href="p5-physics-cosmology.html" data-id="p5-physics-cosmology" data-track><span class="n">P5</span><span class="t">Physics & cosmology toolkit</span></a><a href="p6-derivations.html" data-id="p6-derivations" data-track class="on"><span class="n">P6</span><span class="t">Derivations workbook</span></a><h4>Lectures</h4><a href="01-introduction.html" data-id="01-introduction" data-track><span class="n">01</span><span class="t">History, context & experiments</span></a><a href="02-detectors-radiation.html" data-id="02-detectors-radiation" data-track><span class="n">02</span><span class="t">Detectors & radiation fundamentals</span></a><a href="03-thermal-spectrum-1.html" data-id="03-thermal-spectrum-1" data-track><span class="n">03</span><span class="t">Thermal spectrum I: blackbody & distortions</span></a><a href="04-thermal-spectrum-2.html" data-id="04-thermal-spectrum-2" data-track><span class="n">04</span><span class="t">Thermal spectrum II: recombination</span></a><a href="05-temperature-anisotropies-1.html" data-id="05-temperature-anisotropies-1" data-track><span class="n">05</span><span class="t">Temperature anisotropies I: power spectrum</span></a><a href="06-temperature-anisotropies-2.html" data-id="06-temperature-anisotropies-2" data-track><span class="n">06</span><span class="t">Temperature anisotropies II: physical origin</span></a><a href="07-temperature-anisotropies-3.html" data-id="07-temperature-anisotropies-3" data-track><span class="n">07</span><span class="t">Temperature anisotropies III: cosmology</span></a><a href="08-polarization-1.html" data-id="08-polarization-1" data-track><span class="n">08</span><span class="t">Polarisation I: E and B modes</span></a><a href="09-polarization-2.html" data-id="09-polarization-2" data-track><span class="n">09</span><span class="t">Polarisation II: gravitational waves</span></a><a href="10-component-separation.html" data-id="10-component-separation" data-track><span class="n">10</span><span class="t">Foregrounds & component separation</span></a><a href="11-map-making-anomalies.html" data-id="11-map-making-anomalies" data-track><span class="n">11</span><span class="t">Map-making, anomalies & non-Gaussianity</span></a><a href="12-gravitational-lensing.html" data-id="12-gravitational-lensing" data-track><span class="n">12</span><span class="t">Gravitational lensing of the CMB</span></a><a href="13-sz-effect-1.html" data-id="13-sz-effect-1" data-track><span class="n">13</span><span class="t">Sunyaev–Zeldovich effect I: physics</span></a><a href="14-sz-effect-2.html" data-id="14-sz-effect-2" data-track><span class="n">14</span><span class="t">Sunyaev–Zeldovich effect II: applications</span></a><h4>Revision</h4><a href="formulas.html" data-id="formulas"><span class="n">§</span><span class="t">Formula sheet</span></a><a href="glossary.html" data-id="glossary"><span class="n">§</span><span class="t">Glossary & notation</span></a><a href="slide-notes.html" data-id="slide-notes"><span class="n">§</span><span class="t">Notes on the slides</span></a><div class="prog"><span id="progTxt"></span><div><span id="progBar"></span></div></div></nav>
+<div class="wrap"><main><article><div class="eyebrow">Prerequisite 6 of 6</div><h1>Derivations workbook</h1><p class="lede">Ten central results of the course, derived line by line</p><p>These are the derivations most worth being able to reproduce on a blank sheet of paper. For each one: read the goal, try it yourself, then open the steps. Assumptions are stated up front, because knowing what was assumed is usually the exam question.</p>
+<h2 id="1-temperature-scales-as-1-z">1. Temperature scales as 1 + z</h2>
+<p><strong>Goal.</strong> Show that a blackbody stays a blackbody in an expanding universe, with $T\propto1/a$.</p>
+<p><strong>Assumptions.</strong> Photons propagate freely (no creation, destruction or scattering).</p>
+<details class="deriv"><summary>Derivation: T = T₀(1 + z)</summary><div class="in"><ol>
+<li>Free propagation conserves the occupation number of each mode: $n$ is the same before and after.</li>
+<li>Expansion redshifts each photon: a photon with frequency $\nu$ at scale factor $a$ has $\nu'=\nu a/a'$ at scale factor $a'$.</li>
+<li>Start from a Planck distribution $n=1/(e^{h\nu/kT}-1)$.</li>
+<li>Express it in terms of the new frequency, $\nu=\nu'a'/a$:
+$$n=\frac{1}{\exp\!\left(\dfrac{h\nu'}{k\,Ta/a'}\right)-1}.$$</li>
+<li>This is again a Planck distribution, with temperature $T'=Ta/a'$. Setting $a'=1$ today gives $T(z)=T_0(1+z)$.</li>
+</ol></div></details>
+<h2 id="2-photon-number-and-energy-density">2. Photon number and energy density</h2>
+<p><strong>Goal.</strong> Show $n_\gamma\propto T^3$, $\rho_\gamma\propto T^4$, and get the prefactors.</p>
+<details class="deriv"><summary>Derivation: Integrate the Planck distribution</summary><div class="in"><ol>
+<li>The number of photon states per unit volume in $d\nu$, including two polarisations, is $8\pi\nu^2d\nu/c^3$.</li>
+<li>Multiply by the occupation number and integrate:
+$$n_\gamma=\int_0^\infty\frac{8\pi\nu^2}{c^3}\frac{d\nu}{e^{h\nu/kT}-1}.$$</li>
+<li>Substitute $x=h\nu/kT$:
+$$n_\gamma=8\pi\left(\frac{kT}{hc}\right)^3\int_0^\infty\frac{x^2dx}{e^x-1}=16\pi\zeta(3)\left(\frac{kT}{hc}\right)^3\approx410\ \mathrm{cm}^{-3}\ \text{at }T_0.$$</li>
+<li>Weight by $h\nu$ for the energy density:
+$$u_\gamma=8\pi hc\left(\frac{kT}{hc}\right)^4\int_0^\infty\frac{x^3dx}{e^x-1}=\frac{8\pi^5k^4}{15h^3c^3}T^4\approx0.26\ \mathrm{eV\,cm^{-3}}\ \text{at }T_0.$$</li>
+</ol></div></details>
+<h2 id="3-why-adding-energy-alone-spoils-a-blackbody">3. Why adding energy alone spoils a blackbody</h2>
+<p><strong>Goal.</strong> Show that keeping a blackbody shape requires $\Delta N/N=\frac34\Delta\rho/\rho$.</p>
+<details class="deriv"><summary>Derivation: The number–energy condition</summary><div class="in"><ol>
+<li>For a blackbody $N\propto T^3$, so $\Delta N/N=3\Delta T/T$.</li>
+<li>For a blackbody $\rho\propto T^4$, so $\Delta\rho/\rho=4\Delta T/T$.</li>
+<li>Eliminate $\Delta T/T$: $\dfrac{\Delta N}{N}=\dfrac34\dfrac{\Delta\rho}{\rho}$.</li>
+<li>If energy is injected with the wrong number of photons, scattering alone (which conserves photon number) can only reach a Bose–Einstein distribution with $\mu\neq0$. Reaching $\mu=0$ needs photon-producing processes: double Compton scattering or bremsstrahlung.</li>
+</ol></div></details>
+<h2 id="4-the-saha-equation">4. The Saha equation</h2>
+<p><strong>Goal.</strong> Find the ionised fraction $X$ of hydrogen in equilibrium.</p>
+<p><strong>Assumptions.</strong> Chemical equilibrium for $p+e^-\leftrightarrow H+\gamma$, non-relativistic particles, pure hydrogen.</p>
+<details class="deriv"><summary>Derivation: Ionisation equilibrium</summary><div class="in"><ol>
+<li>Equilibrium means $\mu_p+\mu_e=\mu_H$, since $\mu_\gamma=0$.</li>
+<li>Each species has $n_i=g_i\left(\dfrac{m_ikT}{2\pi\hbar^2}\right)^{3/2}e^{(\mu_i-m_ic^2)/kT}$.</li>
+<li>Form the ratio $n_en_p/n_H$. The chemical potentials cancel by step 1, the spin factors cancel, $m_p\approx m_H$ in the prefactor, and the rest masses leave the binding energy $Q=(m_p+m_e-m_H)c^2=13.6$ eV:
+$$\frac{n_en_p}{n_H}=\left(\frac{m_ekT}{2\pi\hbar^2}\right)^{3/2}e^{-Q/kT}.$$</li>
+<li>Neutrality gives $n_e=n_p$. Define $X=n_p/n_b$, where $n_b=n_p+n_H$. Then
+$$\frac{X^2}{1-X}=\frac1{n_b}\left(\frac{m_ekT}{2\pi\hbar^2}\right)^{3/2}e^{-Q/kT}.$$</li>
+<li>Write $n_b=\eta_b n_\gamma$, with $\eta_b\approx6\times10^{-10}$ the baryon-to-photon ratio and $n_\gamma=\dfrac{2\zeta(3)}{\pi^2}\left(\dfrac{kT}{\hbar c}\right)^3$:
+$$\frac{1-X}{X^2}\approx3.84\,\eta_b\left(\frac{kT}{m_ec^2}\right)^{3/2}e^{Q/kT}.$$</li>
+<li>The tiny $\eta_b$ must be beaten by the exponential before $X$ can fall, so $X=1/2$ is reached only at $kT\approx0.32$ eV.</li>
+</ol></div></details>
+<h2 id="5-cosmic-variance">5. Cosmic variance</h2>
+<p><strong>Goal.</strong> Show $\Delta\hat C_\ell/C_\ell=\sqrt{2/(2\ell+1)}$.</p>
+<p><strong>Assumptions.</strong> Gaussian, statistically isotropic sky, full coverage, no noise.</p>
+<details class="deriv"><summary>Derivation: Counting modes</summary><div class="in"><ol>
+<li>A real field has $a_{\ell,-m}=(-1)^ma^*_{\ell m}$, so at fixed $\ell$ there are $2\ell+1$ independent real numbers: $a_{\ell0}$, plus the real and imaginary parts for $m=1,\dots,\ell$.</li>
+<li>Arranged suitably, these are $2\ell+1$ independent Gaussians of variance $C_\ell$, and $\sum_m\lvert a_{\ell m}\rvert^2$ is the sum of their squares.</li>
+<li>Therefore $(2\ell+1)\hat C_\ell/C_\ell\sim\chi^2_{2\ell+1}$.</li>
+<li>A $\chi^2_k$ variable has mean $k$ and variance $2k$, so $\langle\hat C_\ell\rangle=C_\ell$ and
+$$\mathrm{Var}(\hat C_\ell)=\frac{C_\ell^2}{(2\ell+1)^2}\cdot2(2\ell+1)=\frac{2C_\ell^2}{2\ell+1}.$$</li>
+<li>Taking the square root gives the result. With sky fraction $f_{\rm sky}$ and noise power $N_\ell$ this generalises to
+$$\Delta C_\ell=\sqrt{\frac{2}{(2\ell+1)f_{\rm sky}}}\,(C_\ell+N_\ell).$$</li>
+</ol></div></details>
+<h2 id="6-the-cmb-dipole-from-our-motion">6. The CMB dipole from our motion</h2>
+<p><strong>Goal.</strong> Show that moving at speed $\beta c$ through an isotropic blackbody produces $\Delta T/T\approx\beta\cos\theta$, plus a smaller quadrupole.</p>
+<details class="deriv"><summary>Derivation: Doppler-shifted blackbody</summary><div class="in"><ol>
+<li>$I_\nu/\nu^3$ is Lorentz invariant, so a Doppler-shifted Planck spectrum is still a Planck spectrum, with temperature
+$$T(\theta)=\frac{T_0\sqrt{1-\beta^2}}{1-\beta\cos\theta},$$
+where $\theta$ is measured from the direction of motion.</li>
+<li>Expand $(1-\beta\cos\theta)^{-1}=1+\beta\cos\theta+\beta^2\cos^2\theta+\dots$ and $\sqrt{1-\beta^2}=1-\beta^2/2+\dots$</li>
+<li>Multiply, keeping terms to second order:
+$$\frac{T(\theta)}{T_0}=1+\beta\cos\theta+\beta^2\left(\cos^2\theta-\tfrac12\right)+O(\beta^3).$$</li>
+<li>Write $\cos^2\theta-\frac12=\frac23P_2(\cos\theta)-\frac16$ to separate multipoles: a dipole of amplitude $\beta$, a kinematic quadrupole of amplitude $\frac23\beta^2$, and a tiny monopole shift.</li>
+<li>For $\beta=1.23\times10^{-3}$ (370 km s⁻¹), the dipole is $\beta T_0\approx3.36$ mK.</li>
+</ol></div></details>
+<h2 id="7-the-sachs-wolfe-factor-of-1-3">7. The Sachs–Wolfe factor of 1/3</h2>
+<p><strong>Goal.</strong> Show that on super-horizon scales at last scattering, $\Delta T/T=\Phi/3c^2$.</p>
+<p><strong>Assumptions.</strong> Adiabatic initial conditions, matter domination at last scattering, static potential, Newtonian potential $\Phi$ (negative in a well).</p>
+<details class="deriv"><summary>Derivation: Redshift against time dilation</summary><div class="in"><ol>
+<li><strong>Gravitational redshift.</strong> A photon climbing out of a potential well loses energy: $(\Delta T/T)_{\rm grav}=\Phi/c^2$. In a well ($\Phi&lt;0$) this makes it colder.</li>
+<li><strong>Time dilation.</strong> Clocks run slow in the well: $\Delta t/t=\Phi/c^2$. A region of given temperature is therefore seen at an <em>earlier</em> stage of the cooling history, when it was hotter.</li>
+<li><strong>Convert time to temperature.</strong> In matter domination $a\propto t^{2/3}$ and $T\propto1/a$, so $T\propto t^{-2/3}$ and
+$$\left(\frac{\Delta T}T\right)_{\rm intrinsic}=-\frac23\frac{\Delta t}{t}=-\frac23\frac\Phi{c^2}.$$</li>
+<li><strong>Add them:</strong>
+$$\frac{\Delta T}{T}=\frac\Phi{c^2}-\frac23\frac\Phi{c^2}=\frac13\frac\Phi{c^2}.$$
+On large scales, potential wells (overdensities) appear as cold spots.</li>
+</ol></div></details>
+<h2 id="8-acoustic-oscillations-and-the-sound-horizon">8. Acoustic oscillations and the sound horizon</h2>
+<p><strong>Goal.</strong> Show that peaks occur at $kr_s=n\pi$ and that baryons make odd peaks taller.</p>
+<p><strong>Assumptions.</strong> Tight coupling, constant potential $\Phi$, constant baryon loading $R=3\rho_b/4\rho_\gamma$ over an oscillation.</p>
+<details class="deriv"><summary>Derivation: A driven oscillator</summary><div class="in"><ol>
+<li>Let $\Theta=\Delta T/T$ for one Fourier mode and use conformal time $\eta$. Continuity plus Euler for the photon–baryon fluid give (with $c=1$)
+$$\ddot\Theta+k^2c_s^2\Theta=-\frac{k^2}3\Phi,\qquad c_s^2=\frac1{3(1+R)}.$$</li>
+<li>This is a harmonic oscillator with constant forcing. Its equilibrium point is $\Theta_{\rm eq}=-(1+R)\Phi$.</li>
+<li>The effective temperature a distant observer sees includes the gravitational redshift: $\Theta+\Phi$, whose equilibrium is $-R\Phi$.</li>
+<li>Adiabatic initial conditions start the mode at rest, so only the cosine survives:
+$$(\Theta+\Phi)(\eta)=\left[(\Theta+\Phi)(0)+R\Phi\right]\cos(kr_s)-R\Phi,\qquad r_s=\int_0^\eta c_s\,d\eta'.$$</li>
+<li>The power goes as the square, so peaks occur at the extrema of the cosine: $kr_s(\eta_*)=n\pi$, equally spaced in $k$ and hence in $\ell$.</li>
+<li>With the Sachs–Wolfe initial value $(\Theta+\Phi)(0)=\Phi/3$ and $R=0$, the extrema have equal size $\lvert\Phi\rvert/3$. With $R&gt;0$ the offset $-R\Phi$ is positive in a well, so <strong>compressions</strong> ($n=1,3,5$) have amplitude $\lvert\Phi\rvert(1/3+2R)$ while <strong>rarefactions</strong> ($n=2,4$) keep $\lvert\Phi\rvert/3$. Odd peaks are enhanced.</li>
+</ol></div></details>
+<h2 id="9-minimum-variance-ilc-weights">9. Minimum-variance ILC weights</h2>
+<p><strong>Goal.</strong> Given multi-frequency maps $\mathbf x=\mathbf a s+\mathbf f$, find the weights $\mathbf w$ that return the CMB $s$ with the least contamination.</p>
+<p><strong>Assumptions.</strong> The CMB spectral response $\mathbf a$ is known; foregrounds plus noise $\mathbf f$ are uncorrelated with the CMB.</p>
+<details class="deriv"><summary>Derivation: Lagrange multiplier solution</summary><div class="in"><ol>
+<li>The estimate is $\hat s=\mathbf w^T\mathbf x=(\mathbf w^T\mathbf a)s+\mathbf w^T\mathbf f$. Requiring unit response to the CMB gives the constraint $\mathbf w^T\mathbf a=1$.</li>
+<li>Under that constraint, $\mathrm{Var}(\hat s)=\mathbf w^TC\mathbf w=\mathrm{Var}(s)+\mathrm{Var}(\mathbf w^T\mathbf f)$, so minimising total variance minimises the residual contamination. $C=\langle\mathbf x\mathbf x^T\rangle$ can be measured from the data.</li>
+<li>Form the Lagrangian $\mathcal L=\mathbf w^TC\mathbf w-\lambda(\mathbf w^T\mathbf a-1)$.</li>
+<li>Set $\nabla_{\mathbf w}\mathcal L=2C\mathbf w-\lambda\mathbf a=0$, so $\mathbf w=\frac\lambda2C^{-1}\mathbf a$.</li>
+<li>Impose the constraint: $\frac\lambda2\mathbf a^TC^{-1}\mathbf a=1$. Hence
+$$\boxed{\mathbf w=\frac{C^{-1}\mathbf a}{\mathbf a^TC^{-1}\mathbf a}}$$
+In thermodynamic temperature units the CMB is the same in every channel, so $\mathbf a=(1,1,\dots,1)^T$.</li>
+</ol></div></details>
+<h2 id="10-the-thermal-sz-spectral-shape">10. The thermal SZ spectral shape</h2>
+<p><strong>Goal.</strong> Obtain the $y$-distortion $\Delta I_\nu\propto\dfrac{x^4e^x}{(e^x-1)^2}\left[x\dfrac{e^x+1}{e^x-1}-4\right]$.</p>
+<p><strong>Assumptions.</strong> Non-relativistic electrons much hotter than the photons ($T_e\gg T_\gamma$), few scatterings ($y\ll1$).</p>
+<details class="deriv"><summary>Derivation: Kompaneets equation, one iteration</summary><div class="in"><ol>
+<li>In this limit the Kompaneets equation for the occupation number $n(x)$ reduces to
+$$\frac{\partial n}{\partial y}=\frac1{x^2}\frac{\partial}{\partial x}\left(x^4\frac{\partial n}{\partial x}\right),\qquad dy=\frac{kT_e}{m_ec^2}\,n_e\sigma_Tc\,dt.$$</li>
+<li>Because $y\ll1$, substitute the undistorted $n_0=1/(e^x-1)$ on the right: $\Delta n=y\,x^{-2}\partial_x(x^4\partial_xn_0)$.</li>
+<li>Compute $\partial_xn_0=-\dfrac{e^x}{(e^x-1)^2}$.</li>
+<li>Differentiate:
+$$\partial_x\!\left(-\frac{x^4e^x}{(e^x-1)^2}\right)=-\frac{4x^3e^x}{(e^x-1)^2}-\frac{x^4e^x}{(e^x-1)^2}+\frac{2x^4e^{2x}}{(e^x-1)^3}=\frac{x^3e^x}{(e^x-1)^2}\left[x\frac{e^x+1}{e^x-1}-4\right].$$</li>
+<li>Divide by $x^2$:
+$$\Delta n=y\,\frac{xe^x}{(e^x-1)^2}\left[x\frac{e^x+1}{e^x-1}-4\right].$$</li>
+<li>Intensity is $I_\nu=I_0x^3n$ with $I_0=2(kT)^3/(hc)^2$, so
+$$\Delta I_\nu=I_0\,y\,\frac{x^4e^x}{(e^x-1)^2}\left[x\frac{e^x+1}{e^x-1}-4\right].$$</li>
+<li>The bracket vanishes at $x\approx3.830$, which is 217 GHz. Below it the CMB is dimmed, above it brightened.</li>
+<li>Dividing by $\partial I_\nu/\partial\ln T=I_0x^4e^x/(e^x-1)^2$ gives the temperature form $\Delta T/T=y\left[x\dfrac{e^x+1}{e^x-1}-4\right]$, which tends to $-2y$ as $x\to0$.</li>
+</ol></div></details><div class="donebtn"><button id="doneBtn">Mark as studied</button></div><nav class="pager"><a href="p5-physics-cosmology.html"><small>← Previous</small>Physics & cosmology toolkit</a><a href="01-introduction.html"><small>Next →</small>History, context & experiments</a></nav></article></main><aside class="toc"><h5>On this page</h5><a class="h2" href="#1-temperature-scales-as-1-z">1. Temperature scales as 1 + z</a><a class="h2" href="#2-photon-number-and-energy-density">2. Photon number and energy density</a><a class="h2" href="#3-why-adding-energy-alone-spoils-a-blackbody">3. Why adding energy alone spoils a blackbody</a><a class="h2" href="#4-the-saha-equation">4. The Saha equation</a><a class="h2" href="#5-cosmic-variance">5. Cosmic variance</a><a class="h2" href="#6-the-cmb-dipole-from-our-motion">6. The CMB dipole from our motion</a><a class="h2" href="#7-the-sachs-wolfe-factor-of-1-3">7. The Sachs–Wolfe factor of 1/3</a><a class="h2" href="#8-acoustic-oscillations-and-the-sound-horizon">8. Acoustic oscillations and the sound horizon</a><a class="h2" href="#9-minimum-variance-ilc-weights">9. Minimum-variance ILC weights</a><a class="h2" href="#10-the-thermal-sz-spectral-shape">10. The thermal SZ spectral shape</a></aside></div>
+<div class="lb" id="lb"><img alt="Enlarged slide"><div class="bar"><button id="lbPrev">← Prev</button><span id="lbCap"></span><button id="lbNext">Next →</button><button id="lbClose">Close</button></div></div>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/js/search-index.js"></script><script src="assets/js/app.js"></script><script src="assets/js/widgets.js"></script>
+</body></html>
